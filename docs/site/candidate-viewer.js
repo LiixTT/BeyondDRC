@@ -103,7 +103,7 @@ function section({embedded=false,limit=Infinity}={}){
  if(embedded)return `<div class="candidate-rows">${visible.map(row).join('')}</div>`;
  const summary=`${publishedAnalogTasks().length} selected analog block layout tasks`;
  const content=`<div class="candidate-rows">${visible.map(row).join('')}</div>`;
- return `<section class="sec" id="analog-blocks"><div class="sec-head"><div><h2>Analog Block Layout</h2><p class="lede">${summary}. Reference layouts and public instructions. Completed What results appear in the main leaderboard.</p></div></div>${content}</section>`;
+ return `<section class="sec" id="analog-blocks"><div class="sec-head"><div><h2>Analog Block Layout</h2><p class="lede">${summary}. Reference layouts and public instructions. See the main leaderboard for evaluation results.</p></div></div>${content}</section>`;
 }
 function mountCards(root,{register=true}={}){
  const nodes=root.querySelectorAll('[data-candidate-geometry]');
