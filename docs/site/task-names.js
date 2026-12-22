@@ -49,31 +49,21 @@
   'sar-adc-4bit-afe':'SAR ADC Analog Front End (4-Bit)',
   'folded-cascode-ota':'Folded-Cascode OTA'
  };
- const circuits={a21oi:'AOI21',a22oi:'AOI22',a22o:'AO22',o21ai:'OAI21',o22ai:'OAI22',and2:'AND2',or2:'OR2',nand2:'NAND2',nand4:'NAND4',nor2:'NOR2',nor3:'NOR3',xor2:'XOR2',xor3:'XOR3',xnor2:'XNOR2',inv:'INV',buf:'BUF',mux2:'MUX2',mux4:'MUX4',fa:'Full Adder',ha:'Half Adder',dfrbp:'DFRBP',dfrtp:'DFRTP',dlxtp:'DLXTP',ebufn:'EBUFN',sdfbbp:'SDFBBP',sdlclkp:'SDLCLKP',sedfxtp:'SEDFXTP',dlclkp:'DLCLKP'};
- function digital(value){
-  const m=String(value).match(/^(?:sky130-)?(hd|hdll|hvl)-([a-z0-9]+?)([14])(?:-layout-tt-v\d+)?$/i);
-  if(!m||!circuits[m[2].toLowerCase()])return value;
-  return `${m[1].toUpperCase()} · ${circuits[m[2].toLowerCase()]} ×${m[3]}`;
- }
  function task(t){
   const id=t.id||t.task_id||t.name||'';
-  const d=digital(id);if(d!==id)return d;
   if(id==='sky130-adb41-two-stage-miller-opamp-layout-v1')return analog['cascoded-two-stage-miller-opamp'];
   const a=id.match(/^sky130-adb\d+-(.+)-layout-v\d+$/i);
   if(a&&analog[a[1].toLowerCase()])return analog[a[1].toLowerCase()];
-  return digital(t.name||id);
+  return t.name||id;
  }
  // Short labels on report/workbench surfaces; full machine IDs and file paths are excluded.
  function text(value){return String(value)
-  .replace(/(?<![\w/.-])(hd|hdll|hvl)-([a-z0-9]+)(?![\w/.-])/gi,m=>digital(m))
   .replace(/(?<![\w/.-])adb(\d+)(?:[-_](l[01]))?(?![\w/.-])/gi,(_,n,l)=>l?l.toUpperCase():'')
   .replace(/恒\s*gm\s*/g,'恒跨导').replace(/\bstrongarm\b/gi,'StrongARM')
   .replace(/(\d)(MHz|GHz|dB|MS\/s)\b/g,'$1 $2');}
  const workbenchSlugs={adb03:'gmr-degen',adb04:'gmr-degenerated-diff',adb06:'ring-amp8',adb07:'ldo-ota5',adb08:'buf-ppsf-bs',adb09:'cml-div2',adb10:'tia',adb13:'cgm-amp',adb16:'two-stage-miller-opamp',adb22_l0:'l0-bootstrap-gate-driver',adb22_l1:'l1-bootstrap-track-hold-cell',adb39:'low-power-line-driver',adb41:'cascoded-two-stage-miller-opamp',adb42:'sar-comparator',adb44:'ota-5t'};
  function workbench(key){return analog[workbenchSlugs[key]]||null;}
- const featured=new Set(['sky130-hd-nand24-layout-tt-v1','sky130-hvl-nand21-layout-tt-v1','sky130-hdll-o21ai1-layout-tt-v1','sky130-hd-ebufn1-layout-tt-v1','sky130-hd-sdlclkp1-layout-tt-v1']);
- function galleryTasks(tasks,expanded=false){return tasks.filter(t=>!t.scored||expanded||featured.has(t.id));}
- window.ALB_TASK_NAMES={digital,task,text,workbench,galleryTasks};
+ window.ALB_TASK_NAMES={task,text,workbench};
  if(!document.documentElement.classList.contains('alb-portal'))return;
  const selectors='h1,h2,h3,h4,.cell-strip-title,select option,td:first-child,.task-name,.cell-name,.alb-library-table td>a';
  const skip='script,style,pre,textarea,svg,canvas,[contenteditable],a[download]';

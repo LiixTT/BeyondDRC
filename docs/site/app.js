@@ -28,48 +28,7 @@ const LAYERS = [
 const LAYER_INDEX = Object.fromEntries(LAYERS.map((l, i) => [l.id, i]));
 
 /* ---------- verified admission data ---------- */
-function applyReverification(snapshot) {
-  if(!snapshot)return;
-  const targets=snapshot.records.map(record=>{
-    const task=(record.group==='candidate'?window.ALB_CANDIDATES?.tasks:window.ALB_DATA.tasks)?.find(t=>t.id===record.task);
-    const target=record.kind==='reference'?task:window.ALB_DATA.runs.find(r=>r.id===record.key&&r.task===record.task);
-    if(!target||target.gds_sha256!==record.gds_sha256)throw new Error('Reverification GDS identity mismatch: '+record.key);
-    if(!record.evaluation?.commit||!record.evaluation?.image?.includes('@sha256:'))throw new Error('Missing frozen evaluator identity');
-    return {record,target};
-  });
-  for(const {record,target}of targets){
-    const dest=record.kind==='reference'?(target.oracle??={}):target;
-    dest.original_verification=Object.fromEntries(['reward','partial','quality_score','status','gates','quality_metrics','source','source_sha256'].map(k=>[k,dest[k]]));
-    for(const key of ['reward','partial','quality_score','status','area_um2','placement_area_um2','sites','gates','electrical_counts','quality_metrics','evaluation'])dest[key]=record[key];
-    if(record.kind==='reference')dest.finished_at=record.evaluation.finished_at;
-  }
-  for(const record of snapshot.unavailable||[]){
-    const task=window.ALB_CANDIDATES?.tasks.find(t=>t.id===record.task&&t.gds_sha256===record.gds_sha256&&(t.pr?.head_sha||t.local_source?.commit)===record.commit);
-    if(task){task.oracle??={};task.oracle.evaluation_unavailable=record;}
-  }
-}
-applyReverification(window.ALB_REVERIFICATION);
-function applyFrozenReferences(snapshot) {
- if(!snapshot)return;
- for(const {kind,task,patch} of snapshot.tasks){
-  const target=(kind==='digital'?window.ALB_DATA.tasks:window.ALB_CANDIDATES.tasks).find(t=>t.id===task);
-  if(!target||target.gds_sha256!==patch.gds_sha256||!patch.frozen_source?.commit)throw new Error('Frozen reference identity mismatch: '+task);
-  Object.assign(target,patch);
- }
-}
-applyFrozenReferences(window.ALB_FROZEN_REFERENCES);
-function applyCurrentEvaluation(snapshot) {
- if(!snapshot)return;
- if(snapshot.schema!=='analog-layout.current-evaluation.v1'||snapshot.scope!=='digital'||snapshot.variant!=='general')throw new Error('Unsupported current evaluation snapshot');
- const digital=new Set(window.ALB_DATA.tasks.filter(t=>t.library!=='analog').map(t=>t.id));
- const records=[...snapshot.runs,...snapshot.pending],keys=records.map(r=>r.task+'::'+r.model_key);
- if(new Set(keys).size!==records.length||records.some(r=>!digital.has(r.task)||r.variant!=='general'))throw new Error('Current evaluation identity mismatch');
- if(snapshot.runs.some(r=>!['reward','partial','quality_score'].every(k=>Number.isFinite(r[k]))))throw new Error('Unfinished result cannot enter the leaderboard');
- window.ALB_DATA.superseded_digital_what=window.ALB_DATA.runs.filter(r=>digital.has(r.task)&&r.variant==='general');
- window.ALB_DATA.runs=window.ALB_DATA.runs.filter(r=>!digital.has(r.task)||r.variant!=='general').concat(snapshot.runs);
- window.ALB_DATA.current_evaluation=snapshot;
-}
-applyCurrentEvaluation(window.ALB_CURRENT_EVALUATION);
+window.ALB_DATA = {runs: []};
 function applyAnalogEvaluation(snapshot) {
  if(!snapshot)return;
  if(snapshot.schema!=='analog-layout.current-evaluation.v1'||snapshot.scope!=='analog'||snapshot.variant!=='general')throw new Error('Unsupported analog evaluation snapshot');
@@ -80,26 +39,15 @@ function applyAnalogEvaluation(snapshot) {
   const task=window.ALB_CANDIDATES.tasks.find(t=>t.id===r.task);
   if(![0,1].includes(r.reward)||r.digest!==task.digest||r.contract_sha256!==task.contract_sha256||r.instruction_sha256!==task.instruction_sha256)throw new Error('Analog result is unfinished or differs from its frozen reference');
  }
- const replaced=new Set(snapshot.runs.map(r=>r.task+'::'+r.model_key));
- window.ALB_DATA.runs=window.ALB_DATA.runs.filter(r=>!replaced.has(r.task+'::'+r.model_key)).concat(snapshot.runs);
+ window.ALB_DATA.runs=snapshot.runs;
  window.ALB_DATA.current_analog_evaluation=snapshot;
 }
 applyAnalogEvaluation(window.ALB_CURRENT_ANALOG_EVALUATION);
 const DATA = window.ALB_DATA;
-const ALL_TASKS = DATA.tasks.map(t => ({...t, slug:t.id, short:window.ALB_TASK_NAMES.task(t), name:window.ALB_TASK_NAMES.task(t),
-  family:t.library === 'analog' ? 'analog' : 'cell', scored:true, status:'ready',
-  hv:t.library==='hvl', summary:t.description, refArea:t.reference_area_um2,
-  maxArea:t.interface.max_area_um2, cases:t.electrical.case_count, checks:t.electrical.checked_metrics,
-  devices:[], specs:[], gates:t.requirements.map(key=>({key,name:key.toUpperCase(),desc:key})),
-}));
 const ANALOG_RELEASE_IDS=DATA.current_analog_evaluation.task_ids;
 const ANALOG_SUPPORTING={};
 const publishedAnalogTasks=()=>ANALOG_RELEASE_IDS.map(id=>window.ALB_CANDIDATES?.tasks.find(t=>t.id===id)).filter(Boolean).map(window.ALB_CANDIDATE_VIEW.displayTask);
-const TASKS = ALL_TASKS.filter(t=>t.family==='analog');
-const CELLS = ALL_TASKS.filter(t=>t.family==='cell');
-const SCORED = ALL_TASKS;
-const taskById = id => ALL_TASKS.find(t=>t.id===id);
-const evaluationTaskById = id => taskById(id)||compareCandidates({all:true}).find(t=>t.id===id);
+const evaluationTaskById = id => compareCandidates({all:true}).find(t=>t.id===id);
 const RUNS = DATA.runs.map(r=>({...r, source_model:r.model, model:r.model_key, pass:r.reward===1, submitted:!!(r.geometry||r.geometry_assets?.length), gate:firstRecordedFailure(r)}));
 const MODELS = [...new Set(RUNS.map(r=>r.model))].map(id=>{const r=RUNS.find(x=>x.model===id);return {id,source:r.source_model,name:(r.display_model||r.source_model)+' · '+(r.variant==='general'?'What':'What+How'),lab:r.prompt_version||'Recorded prompt',effort:r.effort||'not recorded',variant:r.variant};});
 const TRIALS = 1;
@@ -108,7 +56,7 @@ const runById = id => RUNS.find(r=>r.id===id);
 const GATE_LABEL = {submission:'Submission',interface:'Interface',drc:'DRC',lvs:'LVS',antenna:'Antenna',pin_access:'Pin access',pex:'PEX',electrical:'Electrical',unknown:'Cause not recorded'};
 const FAIL_ORDER = Object.keys(GATE_LABEL);
 const fmtNum = (v,d=1) => Number.isFinite(v) ? v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}) : '—';
-for(const t of [...DATA.tasks,...DATA.runs.filter(r=>r.geometry)]) for(const layer of t.geometry.cell.layers) {
+for(const t of DATA.runs.filter(r=>r.geometry)) for(const layer of t.geometry.cell.layers) {
  if(!LAYERS.some(l=>l.gds===layer.id)) {
    const [n,dt]=layer.id.split('/').map(Number);
    LAYERS.push({id:layer.id,gds:layer.id,name:layer.id,color:'#7a9cab',pat:'dots',off:dt!==20});
@@ -694,12 +642,8 @@ function referenceBaselineDetails(baseline) {
   if(!baseline.n)return '<p class="small muted">REF baseline unavailable for the selected tasks.</p>';
   return `<details class="reference-baseline-details"><summary>REF baseline · Q ${fmtNum(baseline.score,3)} · ${baseline.n}/${baseline.total} verified tasks</summary><p class="small muted">Frozen reference layouts scored by the same verifier. Each task contributes once. Only passed references with matching package identities are included. Model Q covers each model’s passing tasks; matched REF means appear below model Q in the leaderboard.</p><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Reference task</th><th>Q</th><th>Evidence</th></tr></thead><tbody>${baseline.measured.map(({task,ref})=>`<tr><td>${esc(task.short||window.ALB_TASK_NAMES.task(task))}</td><td>${fmtNum(ref.quality_score,6)}</td><td><a href="${esc(ref.evaluation.source)}" target="_blank" rel="noopener">Result</a></td></tr>`).join('')}</tbody></table></div></details>`;
 }
-function mainFailurePanel(stats,total) {
-  const ids=lbStats().ids,baseline=referenceQualityBaseline(lbTaskPool().filter(t=>ids.includes(t.id)));
-  return `<div class="charts main-verification-charts"><section class="panel panel-pad chart" id="ch-scatter"><h3>Acceptance against layout quality</h3><p class="sub">Pass@1 against mean Q of passing trials · ${total}-task main suite · Completed results only.</p>${scatterChart(stats,baseline)}<div class="legend"><span><i style="background:var(--accent)"></i>Evaluated agents with passing trials</span><span class="reference-line-key">Dashed line: REF baseline</span></div>${referenceBaselineDetails(baseline)}</section><section class="panel panel-pad chart" id="ch-fail"><h3>Verification · Failure breakdown</h3><p class="sub">${total}-task main suite · 25 analog + 5 digital · Failed trials per model. Hover for check coverage.</p>${failMatrix(stats,SUMMARY_CHECKS,total)}<p class="small muted">GDS counts missing files only. Missing checks and unfinished tasks are excluded from failure counts.</p></section></div>`;
-}
 function failedTrialDetails(stats) {
-  return `<details class="diag-details"><summary>Failed trials · recorded causes</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Agent / Task</th><th>Recorded failure</th><th>Evidence</th></tr></thead><tbody>${stats.flatMap(s=>s.runs.filter(r=>!r.pass).map(r=>`<tr><td>${modelBadge(s.m)}<small>${esc((typeof evaluationTaskById==='function'?evaluationTaskById(r.task):taskById(r.task))?.short||r.task)}</small></td><td>${esc(diagnosticIssue(r))}${r.gate==='unknown'?'<small>Check-level evidence is unavailable; no physical or electrical cause is inferred.</small>':''}</td><td><a href="#/run/${esc(r.id)}">Trial details</a></td></tr>`)).join('')||'<tr><td colspan="3">No failed trials in this selection.</td></tr>'}</tbody></table></div></details>`;
+  return `<details class="diag-details"><summary>Failed trials · recorded causes</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Agent / Task</th><th>Recorded failure</th><th>Evidence</th></tr></thead><tbody>${stats.flatMap(s=>s.runs.filter(r=>!r.pass).map(r=>`<tr><td>${modelBadge(s.m)}<small>${esc((typeof evaluationTaskById==='function'?evaluationTaskById(r.task):evaluationTaskById(r.task))?.short||r.task)}</small></td><td>${esc(diagnosticIssue(r))}${r.gate==='unknown'?'<small>Check-level evidence is unavailable; no physical or electrical cause is inferred.</small>':''}</td><td><a href="#/run/${esc(r.id)}">Trial details</a></td></tr>`)).join('')||'<tr><td colspan="3">No failed trials in this selection.</td></tr>'}</tbody></table></div></details>`;
 }
 const SUMMARY_CHECKS=[['submission','GDS'],['drc','DRC'],['lvs','LVS'],['area','AREA'],['electrical','ELEC']];
 function gdsPresence(r) {
@@ -715,12 +659,6 @@ function summaryCheck(r,key) {
   if(key==='submission')return gdsPresence(r);
   const status=diagnosticGate(r,key);
   if(status!=='unknown')return status;
-  if(key==='area'){
-    // A passed standard-cell interface includes width/area limits; failure alone
-    // does not establish that the area check failed.
-    const gate=r.gates?.interface;
-    if(gate===true||gate?.passed===true)return 'pass';
-  }
   if(key==='electrical'){
     const keys=Object.keys(r.gates||{}).filter(k=>k.startsWith('pvt_'));
     const states=keys.map(k=>diagnosticGate(r,k));
@@ -729,7 +667,6 @@ function summaryCheck(r,key) {
   }
   return status;
 }
-const DIGITAL_DIMENSIONS=[['area_ratio','Area'],['electrical_performance_ratio','Electrical'],['electrical_family_ratios.delay','Delay'],['electrical_family_ratios.slew','Slew'],['electrical_family_ratios.cin','Input C'],['electrical_family_ratios.energy','Energy'],['pin_access_ratio','Pin access'],['m1_obs_porosity_ratio','M1 openness']];
 function diagnosticValue(r,path){return path.split('.').reduce((a,k)=>a?.[k],r.quality_metrics);}
 function qualityGap(r) {
   const q=r.quality_metrics||{};
@@ -741,15 +678,6 @@ function qualityGap(r) {
 }
 function ratioCell(value) {
   return Number.isFinite(value)?`<td class="diag-ratio ${value<.9995?'diag-bad':value>1.0005?'diag-good':''}" title="${((value-1)*100).toFixed(1)}% relative to the reference index">${value.toFixed(3)}<small>${value<1?'−':'+'}${Math.abs((value-1)*100).toFixed(1)}%</small></td>`:'<td class="diag-ratio muted">—</td>';
-}
-function digitalQualityTable(stats) {
-  const rows=stats.map(s=>{
-    // Use the same complete evidence subset for every dimension in this row.
-    const measured=s.runs.filter(r=>DIGITAL_DIMENSIONS.every(([key])=>Number.isFinite(diagnosticValue(r,key))));
-    return `<tr><th scope="row">${modelBadge(s.m)}<small>${measured.length}/${s.n} measured</small></th>${DIGITAL_DIMENSIONS.map(([key])=>ratioCell(median(measured.map(r=>diagnosticValue(r,key))))).join('')}</tr>`;
-  }).join('');
-  const detail=stats.flatMap(s=>s.runs.map(r=>`<tr><td><a href="#/run/${esc(r.id)}">${modelBadge(s.m)}</a><small>${esc((typeof evaluationTaskById==='function'?evaluationTaskById(r.task):taskById(r.task))?.short||r.task)}</small></td><td>${r.pass?'Pass':'Fail'}<small>Q ${fmtNum(r.quality_score,3)}</small></td>${DIGITAL_DIMENSIONS.map(([key])=>ratioCell(diagnosticValue(r,key))).join('')}<td>${esc(qualityGap(r))}</td></tr>`)).join('');
-  return `<section class="panel panel-pad quality-panel"><h3>Standard cells · Quality dimensions</h3><p class="sub">Reference = 1.000; higher is better. Medians use the same measured trials per agent, including failed signoff. Hover for relative gaps.</p><div class="tbl-wrap"><table class="tbl diagnostics"><thead><tr><th>Agent / Coverage</th>${DIGITAL_DIMENSIONS.map(([,label])=>`<th>${label}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="9">No completed standard-cell results in this selection.</td></tr>'}</tbody></table></div><details class="diag-details"><summary>Per-trial quality gaps</summary><p class="small muted">Largest deficit compares the three quality pillars: area, electrical performance and routability. Delay, slew, input capacitance and energy expand the electrical pillar; pin access and M1 openness expand routability. Q remains zero when signoff fails.</p><div class="tbl-wrap"><table class="tbl diagnostics"><thead><tr><th>Agent / Task</th><th>Signoff</th>${DIGITAL_DIMENSIONS.map(([,label])=>`<th>${label}</th>`).join('')}<th>Largest pillar deficit</th></tr></thead><tbody>${detail}</tbody></table></div></details></section>`;
 }
 const ANALOG_DIMENSIONS=[['I_area','Area'],['I_elec','Electrical'],['I_match','Matching'],['I_dfm','DFM'],['F_ctx','Context']];
 const ANALOG_DETAILS=[['Y_licon','Contact redundancy'],['Y_open','Open-area yield'],['F_tap','Tap distribution'],['F_moment','Device moments'],['F_shield','Shielding'],['F_stress','Stress'],['F_couple','Coupling'],['F_via_voronoi','Via distribution']];
@@ -783,7 +711,6 @@ function analogQualityTable() {
   return `<section class="panel panel-pad quality-panel"><h3>Analog modules · Quality dimensions</h3><p class="sub">The selected analog suite has no published model evaluation yet. Reference geometry is available; model-to-reference quality gaps and post-layout specification margins are not measured.</p><div class="tbl-wrap"><table class="tbl diagnostics"><thead><tr><th>Scope</th><th>Area</th><th>Post-layout specifications</th><th>PVT coverage</th><th>Quality gap</th></tr></thead><tbody><tr><th scope="row">${tasks.length} analog modules</th><td>Reference available</td><td>Awaiting model evaluation</td><td>Not measured</td><td>Not measured</td></tr></tbody></table></div><details class="diag-details"><summary>Reference areas by module</summary><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Module</th><th>Reference area (µm²)</th><th>Model area / Electrical gap</th></tr></thead><tbody>${tasks.map(t=>`<tr><td><a href="#/candidate/${esc(t.id)}">${esc(window.ALB_TASK_NAMES.task(t))}</a></td><td>${fmtArea(t.reference_area_um2)}</td><td class="muted">Not measured</td></tr>`).join('')}</tbody></table></div></details></section>`;
 }
 const ANALOG_QUALITY_SUMMARY=[['I_area','AREA','Area'],['I_elec','ELEC','Electrical performance'],['I_match','MATCH','Matching']];
-const DIGITAL_QUALITY_SUMMARY=[['area_ratio','AREA','Area'],['electrical_performance_ratio','ELEC','Electrical performance'],['pr_dfm_ratio','ROUTE','Routability']];
 function qualitySummaryMatrix(stats,dimensions,total,reference=null) {
   const rows=stats.map(s=>{
     const measured=s.runs.filter(r=>dimensions.every(([key])=>Number.isFinite(diagnosticValue(r,key))));
@@ -799,13 +726,6 @@ function qualitySummaryMatrix(stats,dimensions,total,reference=null) {
   }).join('');
   return `<div class="tbl-wrap"><table class="tbl diagnostics quality-summary"><thead><tr><th>Model</th>${dimensions.map(([,label,title])=>`<th title="${esc(title)}">${label}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
-function qualitySummaryPair(stats,digital) {
-  const tasks=publishedAnalogTasks(),ids=new Set(tasks.map(t=>t.id));
-  const analog=stats.map(s=>({...s,runs:s.runs.filter(r=>ids.has(r.task))}));
-  const reference=r=>analogReference(r,tasks.find(t=>t.id===r.task));
-  return `<div class="charts main-quality-charts"><section class="panel panel-pad quality-summary-panel"><h3>Analog · Quality</h3><p class="sub">Area, electrical performance and matching · Median rescored indices.</p>${qualitySummaryMatrix(analog,ANALOG_QUALITY_SUMMARY,MAIN_SUITE.analog,reference)}<details class="diag-details"><summary>Detailed analog quality</summary>${analogQualityTable()}</details></section><section class="panel panel-pad quality-summary-panel"><h3>Standard cells · Quality</h3><p class="sub">Area, electrical performance and routability · Reference = 1.000.</p>${qualitySummaryMatrix(digital,DIGITAL_QUALITY_SUMMARY,MAIN_SUITE.digital.length)}<details class="diag-details"><summary>Detailed standard-cell quality</summary>${digitalQualityTable(digital)}</details></section></div>`;
-}
-/* ALB evidence diagnostics end */
 function bindTips(host) {
   host.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]'); if (t) showTip(t.dataset.tip, e.clientX, e.clientY); else hideTip(); });
   host.addEventListener('mouseleave', hideTip);
@@ -813,7 +733,7 @@ function bindTips(host) {
 
 /* ---------- shared view pieces ---------- */
 let app = $('#app');
-const taskHref = t => t.library==='analog'?`#/candidate/${t.id}`:`#/task/${t.id}`;
+const taskHref = t => `#/candidate/${t.id}`;
 function statusChip(t) { return `<span class="st st-${t.status}">${t.status === 'ready' ? 'Ready' : 'Draft'}</span>`; }
 function devTip(task, r, layer) {
   if(r.items)return `<b>Ambiguous device group</b><br>${r.items.map(x=>esc(x.dev)).join(' / ')}`;
@@ -946,13 +866,11 @@ function taskRow(t) {
     <div class="tl"><canvas data-ref="${t.id}" aria-label="Reference layout thumbnail"></canvas></div>
   </a>`;
 }
-function paintRefThumbs(root) { $$('canvas[data-ref]', root).forEach(c => renderThumb(c, refLayout(taskById(c.dataset.ref)), { pad: 0.06 })); }
 
 /* ---------- leaderboard ---------- */
 const LB = { track: 'main', task: 'all', sort: 'rate', dir: -1, open: new Set() };
-const MAIN_SUITE = {total:ANALOG_RELEASE_IDS.length, analog:ANALOG_RELEASE_IDS.length, analogIds:ANALOG_RELEASE_IDS, digital:[]};
-function lbVariant(){return LB.track==='digital'?'specific':'general';}
-function lbTaskPool(){return LB.track==='digital'?CELLS:[...MAIN_SUITE.digital.map(t=>taskById(t.id)),...publishedAnalogTasks().map(t=>({...t,short:window.ALB_TASK_NAMES.task(t),refArea:t.reference_area_um2}))].filter(Boolean);}
+function lbVariant(){return 'general';}
+function lbTaskPool(){return publishedAnalogTasks().map(t=>({...t,short:window.ALB_TASK_NAMES.task(t),refArea:t.reference_area_um2}));}
 function lbTrackLinks(){return `<nav class="row-acts" aria-label="Leaderboard tracks"><a class="btn btn-sm ${LB.track==='main'?'btn-primary':''}" href="#leaderboard" aria-current="${LB.track==='main'?'page':'false'}">Main · 30</a></nav>`;}
 // Model families are display placeholders only: no runs, scores or ranks are fabricated.
 const LB_PLACEHOLDERS=[
@@ -1005,18 +923,12 @@ function agentCell(m){
  const icon=m.icon?`<img src="docs/site/model-icons/${m.icon}.png?v=paper" width="36" height="36" alt="" decoding="async">`:`<span class="model-monogram" aria-hidden="true">${esc(disp.slice(0,2).toUpperCase())}</span>`;
  return `<div class="agent-identity"><span class="model-icon">${icon}</span><div><b>${esc(disp)}</b><span class="agent-meta">${esc([m.agent,m.provider].filter(Boolean).join(' · '))}</span></div></div>`;
 }
-function currentCampaignNote() {
- const c=DATA.current_evaluation;if(!c)return 'Latest verified result per admitted task.';
- const running=c.pending.filter(r=>r.status==='running');
- return `Current What campaign: ${c.runs.length} / ${c.runs.length+c.pending.length} completed across ${c.task_ids.length} tasks · ${running.length} running. Completed results only; running cases have no score. Budget: ${c.budget.seconds/3600} h, ${c.budget.cpus} CPU, ${c.budget.memory_mib/1024} GiB; network retries count toward native wall time. Updated ${esc(c.generated_at)}.${c.infrastructure_recoveries.length?' One infrastructure recovery is included; its original failed attempt is retained in the result evidence.':''}${running.length?' Running: '+running.map(r=>esc(r.display_model)+' / '+esc(window.ALB_TASK_NAMES.task(taskById(r.task)))).join('; ')+'.':''}`;
-}
 function currentModelProgress(model,ids) {
  const completed=RUNS.filter(r=>r.model===model&&ids.includes(r.task)&&r.variant===lbVariant()).length;
- const pending=LB.track==='main'?[...(DATA.current_evaluation?.pending||[]),...(DATA.current_analog_evaluation?.pending||[])].filter(r=>r.model_key===model&&ids.includes(r.task)&&r.status==='running').length:0;
+ const pending=LB.track==='main'?[...(DATA.current_analog_evaluation?.pending||[])].filter(r=>r.model_key===model&&ids.includes(r.task)&&r.status==='running').length:0;
  return `<span class="agent-meta">${completed} / ${ids.length} tasks completed${pending?' · '+pending+' running':''}</span>`;
 }
 function leaderboardNote(){
- if(LB.track==='digital')return 'Standard Cell Layout · Historical What+How evaluation. Original recorded trials and execution budgets are retained.';
  const a=DATA.current_analog_evaluation,passed=a.runs.filter(r=>r.reward===1).length;
  return `Stage-1 Pass@1 · ${a.models.length} models × ${a.task_ids.length} analog circuits · ${a.runs.length} trials · ${passed} Pass / ${a.runs.length-passed} Fail`;
 }
@@ -1118,7 +1030,7 @@ function lbExpandHuman(tasks) {
 }
 function paintRunThumbs(root) {
   $$('canvas[data-run]', root).forEach(c => {const p=window.ALB_COMPARE_PREVIEWS?.entries['run:'+c.dataset.run];if(p){const img=document.createElement('img');img.src=p.thumbnail;img.alt='Submitted layout';img.loading='lazy';img.decoding='async';img.style.cssText='width:100%;height:100%;object-fit:contain';c.replaceWith(img);}else renderThumb(c,runLayout(runById(c.dataset.run)));});
-  $$('canvas[data-ref]', root).forEach(c => {const p=window.ALB_COMPARE_PREVIEWS?.entries['ref:'+c.dataset.ref];if(p){const img=document.createElement('img');img.src=p.thumbnail;img.alt='Human reference layout';img.loading='lazy';img.decoding='async';img.style.cssText='width:100%;height:100%;object-fit:contain';c.replaceWith(img);}else{const tk=taskById(c.dataset.ref);if(tk)renderThumb(c,refLayout(tk));}});
+  $$('canvas[data-ref]', root).forEach(c => {const p=window.ALB_COMPARE_PREVIEWS?.entries['ref:'+c.dataset.ref];if(p){const img=document.createElement('img');img.src=p.thumbnail;img.alt='Human reference layout';img.loading='lazy';img.decoding='async';img.style.cssText='width:100%;height:100%;object-fit:contain';c.replaceWith(img);}else{const tk=evaluationTaskById(c.dataset.ref);if(tk)renderThumb(c,refLayout(tk));}});
 }
 const CHART_COLORS=['#1d4ed8','#0284c7','#0d9488','#7c3aed','#9333ea','#d97706','#ea580c','#dc2626','#be123c'];
 function shortAgentName(name){
@@ -1314,7 +1226,6 @@ function stage2Heatmap(){
   </section>`;
 }
 function lbCharts() {
-  if(LB.track==='main'){
     const { st } = lbStats(), ordered = [...st].sort((a, b) => a.rank - b.rank);
     const sm=LB.scatterMode||'pass1';
     return `<section class="panel panel-pad chart" id="ch-scatter" style="margin:20px 0 16px">
@@ -1329,14 +1240,6 @@ function lbCharts() {
       <section class="panel panel-pad chart" id="ch-anytime"><h3>Anytime performance · Stage-1 Pass@1 over time</h3><p class="sub">Cumulative Stage-1 Pass@1 across 30 analog circuits as wall-clock budget increases up to 180 min.</p>${anytimeChart(ordered)}</section>
       <section class="panel panel-pad chart" id="ch-persist"><h3>Failure persistence · Premature termination</h3><p class="sub">Unsolved trials still debugging over time (Kaplan–Meier survival). Drops before 150 min show early self-termination.</p>${persistenceChart(ordered)}</section>
     </div>${window.ALB_MODEL?.overview?.(st,{agentOnly:true})||''}`;
-  }
-  const { st } = lbStats(), ordered = [...st].sort((a, b) => a.rank - b.rank);
-  return `<div class="charts">
-    <div class="panel panel-pad chart" id="ch-scatter"><h3>Acceptance against layout quality</h3><p class="sub">Each point is one evaluated agent. Higher means better mean recorded quality across all trials; farther right means more tasks passed.</p>${scatterChart(st)}
-      <div class="legend"><span><i style="background:var(--accent)"></i>Evaluated agents</span></div></div>
-    <div class="panel panel-pad chart diagnostic-panel" id="ch-fail"><h3>Verification · Failure breakdown</h3><p class="sub">Failed trials per model across the selected tasks. Hover for check coverage.</p>${failMatrix(ordered,SUMMARY_CHECKS,lbStats().ids.length)}
-      <p class="small muted">AREA checks the width/area limit; Electrical Performance uses the recorded electrical acceptance result. Other failure causes remain in the expanded evidence.</p></div>
-  </div>${digitalQualityTable(ordered)}${window.ALB_MODEL?.overview?.(st,{agentOnly:true})||''}`;
 }
 function bindLeaderboard(root) {
   const host = $('#lb', root), charts = $('#lb-charts', root);
@@ -1567,7 +1470,6 @@ function viewHome() {
   }).catch(error=>{if(!disposed){host.textContent='OTA5 preview unavailable: '+error.message;motion?.unavailable?.();}}):Promise.resolve().then(()=>{if(!disposed){host.textContent='OTA5 example is not available in the current task catalog.';motion?.unavailable?.();}});
   const catalog=$('#home-task-catalog');
   catalog.innerHTML=homeTaskCatalog();
-  paintCells(catalog);
   const cardView=window.ALB_CANDIDATE_VIEW.mountCards(catalog,{register:false});
   const copyBib=$('#copy-bib');
   if(copyBib)copyBib.addEventListener('click',()=>{navigator.clipboard?.writeText?.($('#bib-code')?.textContent||'');copyBib.textContent='Copied';setTimeout(()=>copyBib.textContent='Copy BibTeX',1600);});
@@ -1577,16 +1479,6 @@ function viewHome() {
 }
 
 /* ---------- tasks ---------- */
-const CF = { f: 'all' };
-function cellTiles(tasks=CELLS) {
-  const list = tasks.filter(c => CF.f === 'all' || c.library === CF.f);
-  return list.map(c => { const L = refLayout(c), wide = L.w > 5.2; return `<a class="cell" href="${taskHref(c)}" style="${wide ? 'grid-column: span 2' : ''}"><div class="cv"><canvas data-cell="${c.id}" data-w="${L.w + 0.6}" aria-label="Reference cell layout"></canvas></div><div class="cm"><b>${c.top}</b><span>${esc(c.name)}</span>${statusChip(c)}</div></a>`; }).join('') || `<div class="empty">No cells match this filter. Choose All to see the full set.</div>`;
-}
-function paintCells(root) { const s = 25; $$('canvas[data-cell]', root).forEach(c => { c.style.width = (+c.dataset.w * s) + 'px'; renderThumb(c, refLayout(taskById(c.dataset.cell)), { s, vis: DEFAULT_VIS() }); }); }
-function standardCellCatalog(){
-  const selected=MAIN_SUITE.digital.map(t=>taskById(t.id));
-  return `<section class="sec" id="standard-cell-library"><div class="sec-head"><div><h2>Standard Cell Layout</h2><p class="lede">${selected.length} selected standard cell layout tasks · HD NAND2 ×4, HVL NAND2 ×1, HDLL OAI21 ×1, HD EBUFN ×1 and HD SDLCLKP ×1.</p></div></div><div class="cells">${cellTiles(selected)}</div></section>`;
-}
 function viewTasks() {
   app.innerHTML = `<div class="wrap page overview-page">
     <h1 class="h1">Tasks</h1>
@@ -1594,7 +1486,6 @@ function viewTasks() {
     <section class="sec" style="margin-top:40px"><div class="sec-head"><h2>Analog Block Layout</h2></div>${window.ALB_CANDIDATE_VIEW.section({embedded:true})}</section>
   </div>`;
   window.ALB_CANDIDATE_VIEW.mountCards(app);
-  paintCells(app);
 }
 
 /* ---------- task detail ---------- */
@@ -1603,19 +1494,6 @@ function metricRows(t) {
 }
 function referenceMetrics(t) {
   return `<div class="tbl-wrap" style="max-height:480px;overflow:auto"><table class="tbl"><thead><tr><th>Case</th><th>Metric (unit in name)</th><th class="r">Reference value</th></tr></thead><tbody>${metricRows(t)}</tbody></table></div>`;
-}
-function viewTask(id) {const t=taskById(id);if(!t)return viewMissing();viewCell(t);}
-function viewCell(c) {
-  const L=refLayout(c);
-  app.innerHTML=`<div class="wrap page">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="#/tasks">Tasks</a><span aria-hidden="true">/</span><span>Standard Cell Layout</span><span aria-hidden="true">/</span><span>${esc(c.top)}</span></nav>
-    <h1 class="h1">${esc(c.top)}</h1>
-    <div class="meta" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">${statusChip(c)}<span class="chip">v${esc(c.version)}</span><span class="chip">${esc(c.library.toUpperCase())}</span></div>
-    <section class="sec"><div class="sec-head"><h2>RNL schematic and reference layout</h2></div><div id="bench"></div></section>
-    <section class="sec"><div class="sec-head"><h2>Public task instructions</h2></div><div class="panel panel-pad" id="task-instruction" data-package="${esc(c.id)}"><p class="muted">Loading task instructions…</p></div></section>
-  </div>`;
-  window.ALB_PACKAGE_VIEW.mountInstruction($('#task-instruction'),c);
-  mountBench($('#bench'),c,L,{title:c.top,subtitle:'Original reference GDS',tall:true});
 }
 const runGeometryLoads=new Map(),runGeometryUsers=new Map();
 function acquireRunGeometry(run){
@@ -1634,7 +1512,7 @@ async function loadRunGeometry(run) {
         if(!/^docs\/site\/evaluation-geometry\/[\w.-]+\.js$/.test(asset.file))return Promise.reject(new Error('Invalid geometry asset'));
         return new Promise((resolve,reject)=>{const script=document.createElement('script');const done=error=>{clearTimeout(timer);script.remove();error?reject(error):resolve();};const timer=setTimeout(()=>done(new Error('Geometry load timed out')),30000);script.src=asset.file;script.async=false;script.onload=()=>done();script.onerror=()=>done(new Error('Cannot load run geometry'));document.head.append(script);});
       }));
-      const source=[window.ALB_DATA,window.ALB_CURRENT_EVALUATION,window.ALB_CURRENT_ANALOG_EVALUATION].flatMap(s=>s?.runs||[]).find(r=>r.id===run.id);
+      const source=[window.ALB_DATA,window.ALB_CURRENT_ANALOG_EVALUATION].flatMap(s=>s?.runs||[]).find(r=>r.id===run.id);
       if(!source?.geometry)throw new Error('Run geometry unavailable');
       run.geometry=source.geometry;return run.geometry;
     })();
@@ -1645,7 +1523,7 @@ async function loadRunGeometry(run) {
 function releaseRunGeometry(run) {
   if(!run.geometry_assets?.length||runGeometryUsers.has(run.id))return;
   run.geometry=null;_layoutCache.delete('run:'+run.id);
-  for(const snapshot of [window.ALB_DATA,window.ALB_CURRENT_EVALUATION,window.ALB_CURRENT_ANALOG_EVALUATION]){const record=snapshot?.runs.find(r=>r.id===run.id);if(record)record.geometry=null;}
+  for(const snapshot of [window.ALB_DATA,window.ALB_CURRENT_ANALOG_EVALUATION]){const record=snapshot?.runs.find(r=>r.id===run.id);if(record)record.geometry=null;}
   if(window.ALB_GEOMETRY_CHUNKS)delete window.ALB_GEOMETRY_CHUNKS[run.id];
 }
 function viewRun(id) {
@@ -1777,7 +1655,8 @@ function createCompareProbe() {
 const compareCandidates=({all=false}={})=> (all?(window.ALB_CANDIDATES?.tasks||[]):publishedAnalogTasks()).map(window.ALB_CANDIDATE_VIEW.displayTask).map(t=>({...t,short:t.name,refArea:t.reference_area_um2,mos:t.rnl?.leaf_devices??t.rnl?.devices,scored:false}));
 async function viewCompare(q) {
   if(q.get('view')==='gallery'||!q.get('task'))return renderGallery(q);
-  const t=taskById(q.get('task'))||compareCandidates({all:true}).find(t=>t.id===q.get('task'))||SCORED[0];
+  const t=compareCandidates({all:true}).find(t=>t.id===q.get('task'));
+  if(!t)return viewMissing();
   const host=app,leases=[];let disposed=false;
   const releaseReference=()=>{if(!t.scored){window.ALB_CANDIDATE_VIEW.releaseGeometry(t);t.geometry=null;}_layoutCache.delete(t.id);};
   VIEWS.push({destroy(){disposed=true;leases.forEach(lease=>lease.release());releaseReference();}});
@@ -1816,12 +1695,12 @@ function qualityRows(cols,val){
 function galleryColumns() {
   return [{id:'rnl',name:'RNL'},{id:'ref',name:'Ref'},...MODELS.filter(m=>m.variant==='general').sort((a,b)=>compareModelOrder(a)-compareModelOrder(b)).map(m=>({id:m.id,name:lbIdentity(m).name}))];
 }
-function galleryTasks({sort='name',direction='asc',filter='all',query='',digitalAll=false}={}) {
-  const tasks=window.ALB_TASK_NAMES.galleryTasks(compareCandidates().filter(t=>t.geometry_status==='available'),digitalAll);
+function galleryTasks({sort='name',direction='asc',filter='all',query=''}={}) {
+  const tasks=compareCandidates().filter(t=>t.geometry_status==='available');
   const value=t=>sort==='devices'?t.mos:sort==='q'?t.oracle?.quality_score:t.short;
   const gdsCount=t=>RUNS.filter(r=>r.task===t.id&&r.variant==='general'&&r.submitted).length;
   const evalCount=t=>RUNS.filter(r=>r.task===t.id&&r.variant==='general').length;
-  return tasks.filter(t=>(filter==='all'||(filter==='digital'?t.scored:!t.scored))&&`${t.id} ${t.short}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>{
+  return tasks.filter(t=>(filter==='all'||!t.scored)&&`${t.id} ${t.short}`.toLowerCase().includes(query.toLowerCase())).sort((a,b)=>{
     if(Boolean(a.scored)!==Boolean(b.scored))return a.scored?1:-1;
     if(!a.scored&&!b.scored){const dg=gdsCount(b)-gdsCount(a);if(dg)return dg;const dc=evalCount(b)-evalCount(a);if(dc)return dc;}
     const av=value(a),bv=value(b),missing=v=>v==null||(typeof v==='number'&&!Number.isFinite(v));
@@ -1840,13 +1719,6 @@ function evaluationNote(record) {
   const e=record?.evaluation;
   if(record?.evaluation_unavailable)return 'Q unavailable · pinned verifier image could not be retrieved';
   return e?`${e.kind==='native_harbor'?'Native Harbor':'Reverified'} · downstream ${esc(e.commit.slice(0,8))} · <a href="${esc(e.source)}" target="_blank" rel="noopener">Result</a>`:'Original recorded verification';
-}
-function evaluationSnapshotNote() {
-  const snapshot=window.ALB_REVERIFICATION;
-  if(!snapshot)return '';
-  const records=snapshot.records.filter(r=>r.group==='digital');
-  if(DATA.current_evaluation)return ' '+currentCampaignNote()+' References for current campaign tasks use the frozen evaluation packages. What+How retains its recorded execution evidence.';
- return ` Scores reverified on unchanged GDS with downstream ${esc(snapshot.digital_commit.slice(0,8))} (${records.filter(r=>r.kind==='reference').length} references, ${records.filter(r=>r.kind!=='reference').length} submissions). Original model execution and usage records are retained.`;
 }
 function evaluationDetails(record) {
   const e=record?.evaluation;
@@ -1888,13 +1760,13 @@ function mountGalleryRow(row,task,columns,onReady=()=>{}) {
 
 function renderGallery(q) {
   /* ALB independent gallery rows */
-  const state={sort:['name','devices','q'].includes(q.get('sort'))?q.get('sort'):'name',direction:q.get('direction')==='desc'?'desc':'asc',filter:['candidate'].includes(q.get('filter'))?q.get('filter'):'all',query:q.get('query')||'',digitalAll:false};
+  const state={sort:['name','devices','q'].includes(q.get('sort'))?q.get('sort'):'name',direction:q.get('direction')==='desc'?'desc':'asc',filter:['candidate'].includes(q.get('filter'))?q.get('filter'):'all',query:q.get('query')||''};
   const columns=galleryColumns();let disposed=false,observer=null,sizeObserver=null;const mounted=new Map(),rowControls=new Map(),positions=new Map();
   const clear=()=>{observer?.disconnect();sizeObserver?.disconnect();for(const stop of mounted.values())stop();mounted.clear();for(const control of rowControls.values())control.destroy();rowControls.clear();};
   VIEWS.push({destroy(){disposed=true;clear();}});
-  const firstInteractiveTask = (compareCandidates()[0] || SCORED[0])?.id || 'sky130-adb09-cml-div2-layout-v1';
+  const firstInteractiveTask = compareCandidates()[0]?.id || 'sky130-adb09-cml-div2-layout-v1';
   app.innerHTML=`<div class="wrap page gallery-page overview-page"><h1 class="h1">Compare</h1><div class="seg" role="group" aria-label="Compare view" style="margin:12px 0 14px"><a class="btn btn-sm btn-primary" href="#/compare" aria-current="page">Gallery</a><a class="btn btn-sm" href="#/compare?task=${firstInteractiveTask}">Interactive Compare</a></div><p class="lede">Browse PNG previews · Switch to Interactive Compare for schematic and layout inspection.</p><div class="toolbar gallery-toolbar"><div class="seg" role="group" aria-label="Task order">${[['name','Task'],['devices','Device count']].map(([key,label])=>`<button type="button" data-gallery-sort="${key}" aria-pressed="${state.sort===key}">${label}</button>`).join('')}</div><button class="btn btn-sm" id="gallery-direction" aria-label="Reverse task order">${state.direction==='asc'?'↑ Ascending':'↓ Descending'}</button><input id="gallery-query" type="search" aria-label="Find task" placeholder="Find task" value="${esc(state.query)}"><span id="gallery-count" class="small muted"></span></div><div id="gallery-rows"></div></div>`;
-  const setURL=()=>{const params=new URLSearchParams({view:'gallery',sort:state.sort,direction:state.direction,filter:state.filter});if(state.query)params.set('query',state.query);if(state.digitalAll)params.set('digital','all');history.replaceState(null,'','#/compare?'+params);};
+  const setURL=()=>{const params=new URLSearchParams({view:'gallery',sort:state.sort,direction:state.direction,filter:state.filter});if(state.query)params.set('query',state.query);history.replaceState(null,'','#/compare?'+params);};
   const render=()=>{
     clear();setURL();const tasks=galleryTasks(state),host=$('#gallery-rows');
     $('#gallery-count').textContent=tasks.length+' tasks';
@@ -2160,13 +2032,6 @@ function viewMethod() {
       </aside>
     </div></div>`;
 }
-function viewDigitalLeaderboard(){
- LB.track='digital';LB.task='all';LB.open.clear();
- const stats=lbStats();
- app.innerHTML=`<div class="wrap page overview-page"><div class="sec-head"><div><h1 class="h1">Standard Cell Layout leaderboard <span class="lb-scope">What+How</span></h1><p class="lede">${CELLS.length} standard cell layout tasks · ${stats.st.length} evaluated agents · ${stats.st.reduce((n,s)=>n+s.n,0)} recorded trials</p></div>${lbTrackLinks()}</div>
- <section class="sec" id="digital-leaderboard"><div class="sec-head"><h2>Standard Cell Layout</h2><div class="seg" role="group" aria-label="Task filter"><button type="button" data-lbtask="all" aria-pressed="true">All standard cell layout tasks</button>${[['hd','HD'],['hdll','HDLL'],['hvl','HVL']].map(([id,label])=>`<button type="button" data-lblib="${id}" aria-pressed="false">${label}</button>`).join('')}</div></div><div id="lb">${lbTable()}</div><div id="lb-charts">${lbCharts()}</div></section></div>`;
- bindLeaderboard($('#digital-leaderboard'));
-}
 function viewMissing() { app.innerHTML = `<div class="wrap page"><h1 class="h1">Page not found</h1><p class="lede">That task or trial is not in the admitted catalog. Go back to the <a href="#/">leaderboard</a> or browse <a href="#/tasks">all tasks</a>.</p></div>`; }
 
 /* ---------- router ---------- */
@@ -2239,7 +2104,6 @@ const ROUTES = [
   [/^#?\/?$/, () => viewHome(), 'home', 'Leaderboard'],
   [/^#leaderboard$/, () => viewHome(), 'home', 'Leaderboard'],
   [/^#\/?tasks$/, () => viewTasks(), 'tasks', 'Tasks'],
-  [/^#\/task\/([\w-]+)$/, m => viewTask(m[1]), 'tasks', 'Task'],
   [/^#\/candidate\/([\w-]+)$/, m => window.ALB_CANDIDATE_VIEW.view(m[1]), 'tasks', 'Analog preview'],
   [/^#\/compare(?:\?(.*))?$/, m => viewCompare(new URLSearchParams(m[1] || '')), 'compare', 'Compare'],
   [/^#\/run\/(.+)$/, m => viewRun(decodeURIComponent(m[1])), 'home', 'Trial'],
