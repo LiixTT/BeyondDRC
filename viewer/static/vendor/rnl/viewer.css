@@ -1,0 +1,47 @@
+.schem.rnl-host {display:flex;flex-direction:column;padding:0;overflow:hidden;min-width:0;background:white}
+.rnl-tools {display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:9px 10px;border-bottom:1px solid var(--rule);flex:none;background:#f7f9fc}
+.rnl-tools .vbtn {font-size:12px;padding:3px 8px;color:var(--ink);background:white;border:1px solid var(--rule);border-radius:4px}
+.rnl-tools .vbtn[aria-pressed="true"] {background:var(--accent-wash);border-color:var(--accent);color:var(--accent)}
+.rnl-tools select {max-width:140px;font:12px system-ui;border:1px solid var(--rule);background:white;border-radius:4px;padding:3px}
+.rnl-host [hidden] {display:none!important}
+.rnl-viewport {flex:1;min-height:0;min-width:0;overflow:auto;padding:8px;text-align:center}
+.rnl-compact .rnl-viewport {position:relative;overflow:hidden;padding:0;touch-action:none}
+.rnl-compact .rnl-viewport > .rnl-svg {position:absolute;inset:0;display:block}
+.rnl-host .rnl-svg {display:inline-block;max-width:none;max-height:none;vertical-align:top}
+.rnl-svg .hl path:not(.rnl-wire-hit),.rnl-svg .hl line:not(.rnl-wire-hit),.rnl-svg .hl circle:not(.rnl-wire-hit),.rnl-svg .hl polyline:not(.rnl-wire-hit) {stroke:var(--accent)!important}
+.rnl-svg text.hl,.rnl-svg .hl text {fill:var(--accent)!important}
+.rnl-svg .rnl-hit {pointer-events:all;cursor:pointer}
+.rnl-svg .rnl-hit.hl {fill:rgba(41,69,214,.13)!important;stroke:var(--accent);stroke-width:1}
+.rnl-svg [data-net] {cursor:pointer}
+.rnl-source {margin:0;flex:1;min-height:0;overflow:auto;background:#101622;color:#d9e2ef;text-align:left;font:11px/1.7 ui-monospace,monospace;padding:10px 0;white-space:pre}
+.rnl-source-line {display:block;padding:0 14px;min-width:max-content}
+.rnl-source-line::before {content:attr(data-number);display:inline-block;width:4ch;padding-right:2ch;color:#778398;user-select:none;text-align:right}
+.rnl-source-line[data-dev] {cursor:pointer}
+.rnl-source-line.hl {background:#293b61}
+.rnl-status {flex:none;font:11px/1.4 system-ui;color:var(--ink-2);border-top:1px solid var(--rule);padding:7px 10px;min-height:31px;max-height:80px;overflow:auto;text-align:left;overflow-wrap:anywhere}
+.rnl-loading,.rnl-error {padding:20px;text-align:left;font-size:13px;overflow:auto}
+@media(max-width:640px){.rnl-tools {gap:4px}.rnl-status{max-height:68px}}
+.rnl-badge {font:600 10px/1 system-ui;letter-spacing:.05em;color:#738095;padding:4px 3px}
+.rnl-tools {flex-wrap:wrap;gap:5px}
+.rnl-tools select[aria-label="Schematic group"] {max-width:175px;min-width:100px}
+.rnl-preview {width:100%;height:100%;min-height:90px;display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:11px}
+.rnl-preview svg {width:100%;height:100%;max-width:100%;max-height:100%}
+.rnl-viewport {text-align:center;touch-action:pan-x pan-y}
+.rnl-dialog {width:min(1500px,96vw);height:92vh;max-width:96vw;max-height:94vh;padding:0;border:1px solid var(--rule);border-radius:12px;box-shadow:0 20px 80px #0004}
+.rnl-dialog::backdrop {background:#101b32a0}
+.schem.rnl-expanded {width:100%;height:100%;border:0;position:relative}
+.rnl-placeholder {display:grid;place-items:center;color:var(--ink-3);font-size:13px}
+.rnl-host .rnl-tools {position:relative;z-index:1}
+.rnl-host .rnl-tools .vbtn {white-space:nowrap}
+.rnl-host .rnl-source-line.hl {background:#293b61}
+@media(max-width:600px){.rnl-dialog{width:98vw;max-width:98vw;height:94vh}.rnl-tools{gap:3px;padding:7px}.rnl-tools .vbtn{padding:3px 6px}.rnl-badge{display:none}}
+
+.rnl-viewport {text-align:left}
+.rnl-host .rnl-svg {display:block;margin:0 auto}
+
+/* Hit strokes stay invisible, including while their net is highlighted. */
+.rnl-svg .rnl-wire-hit {opacity:0!important;fill:none!important;stroke:transparent!important;stroke-width:14px!important;stroke-linecap:round;stroke-linejoin:round;pointer-events:stroke;cursor:pointer}
+.rnl-tools .vbtn.mode-on {background:#2563eb!important;border-color:#60a5fa!important;color:#fff!important;font-weight:700}
+.rnl-svg [data-net].hl path:not(.rnl-wire-hit),.rnl-svg [data-net].hl line:not(.rnl-wire-hit),.rnl-svg [data-net].hl polyline:not(.rnl-wire-hit) {stroke:#0284c7!important;stroke-width:3.6px!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 0 2.5px rgba(2,132,199,.45))}
+.rnl-svg [data-net].hl circle:not(.rnl-wire-hit) {stroke:#0284c7!important;fill:#0284c7!important;stroke-width:2.4px!important}
+.rnl-svg [data-net].hl text {fill:#0369a1!important;font-weight:800!important}

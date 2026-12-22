@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>评测数据 · Analog Layout Bench</title>
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="tables.css?v=7">
+<script defer src="tables.js?v=8"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="../"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+        <rect x="3" y="8" width="22" height="12" fill="#00c853" opacity=".9"/>
+        <rect x="8" y="3" width="3.2" height="22" fill="#ff2a2a"/>
+        <rect x="16.8" y="3" width="3.2" height="22" fill="#ff2a2a"/>
+        <rect x="4.2" y="12.4" width="2.4" height="3.2" fill="#fff6d6"/>
+        <rect x="12.8" y="12.4" width="2.4" height="3.2" fill="#fff6d6"/>
+        <rect x="21.4" y="12.4" width="2.4" height="3.2" fill="#fff6d6"/>
+      </svg>Analog Layout Bench</a>
+<button id="lock" hidden>锁定</button>
+</div></header>
+<main class="wrap">
+<section id="gate">
+<div class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg></div>
+<h1>查看加密数据</h1>
+<p>输入共享密码后，在浏览器本地解密表格、图表和中文说明。</p>
+<form id="access" autocomplete="off">
+<label for="password">访问密码</label>
+<input type="password" id="password" autocomplete="off" required autocapitalize="off" spellcheck="false">
+<button class="primary" id="unlock">解锁数据</button>
+</form>
+<p id="error" role="alert"></p>
+</section>
+<section id="workspace" hidden>
+<div class="bar heading">
+<div><p id="snapshot"></p><h1>评测数据</h1></div>
+<button id="rankJump">抗压排名</button>
+<button id="blindJump">视觉盲评</button>
+<button id="jump" class="primary">论文配图与反超矩阵</button>
+<button id="all">下载全部表格与说明（ZIP）</button>
+</div>
+<div class="bar tools">
+<select id="table" aria-label="选择数据表"></select>
+<input type="search" id="filter" placeholder="搜索表内数据" aria-label="搜索表内数据" autocomplete="off" spellcheck="false">
+<button id="csv" class="primary">下载当前 CSV</button>
+</div>
+<section id="ranking" hidden aria-label="选择排名方式">
+  <div id="choices"></div>
+  <p id="rules" aria-live="polite"></p>
+</section>
+<section id="guide" aria-labelledby="subject">
+<div class="copy">
+  <h2 id="subject"></h2>
+  <p id="note"></p>
+  <h3>怎么看这张表</h3><p id="reading"></p>
+</div>
+<figure>
+  <h3 id="figure-title"></h3>
+  <div id="visual"></div>
+  <figcaption id="caption"></figcaption>
+</figure>
+</section>
+<section id="papers" hidden>
+  <div class="bar">
+    <h2>论文配图</h2>
+    <select id="which" aria-label="选择配图"></select>
+    <button id="zoom" aria-pressed="false">放大查看</button>
+    <button id="pdf">下载 PDF</button>
+    <button id="png">下载 PNG</button>
+  </div>
+  <p id="legend"></p>
+  <div id="paper-scroll" tabindex="0" aria-label="配图预览"><img hidden id="preview" alt=""></div>
+  <p id="progress" role="status"></p>
+  <p id="paperHint" class="hint">第 03 表的论文图列对应 10% 筛选版，标注「仅1%」的列对应完整矩阵。下载的图片和 PDF 为明文。</p>
+</section>
+<section id="exceptions" hidden>
+  <h2>11 组为什么无法比较？</h2>
+  <p>通过 L1 后，6 组仅缺测，另 5 组涉及 3 条独立的崩溃记录。崩溃标记表示固定应力下未获得有效指标。日志可以定位失败的测量环节，但无法单独证明器件损坏或仿真程序崩溃。</p>
+  <details><summary>展开 3 条崩溃记录</summary><dl id="causes"></dl></details>
+  <div class="bar">
+    <button data-kind="stress_unavailable">查看全部 11 组</button>
+    <button data-kind="有崩溃标记">有崩溃标记 · 5</button>
+    <button data-kind="仅缺测">仅缺测 · 6</button>
+    <button data-kind="">恢复全部记录</button>
+  </div>
+</section>
+<div class="bar pager">
+<span id="range" aria-live="polite"></span>
+<button id="prev">上一页</button><button id="next">下一页</button>
+</div>
+<div id="grid" tabindex="0" role="region" aria-label="数据预览">
+<table><thead></thead><tbody></tbody></table>
+</div>
+<p id="message" role="status"></p>
+<p class="hint">点击表头排序。预览保留七位有效数字，CSV 保留原始精度和英文字段名。搜索只筛选下方数据和当前 CSV，排名图随排名选项更新，ZIP 包含全部数据。下载文件为明文，请妥善保存。</p>
+</section>
+</main>
+</body>
+</html>

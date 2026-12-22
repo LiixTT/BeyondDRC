@@ -1,0 +1,129 @@
+/* Highlight with the source SVG colors, matching the layout's native-color probe. */
+.rnl-host .rnl-svg .hl path:not(.rnl-wire-hit),
+.rnl-host .rnl-svg .hl line:not(.rnl-wire-hit),
+.rnl-host .rnl-svg .hl circle:not(.rnl-wire-hit),
+.rnl-host .rnl-svg .hl polyline:not(.rnl-wire-hit),
+.rnl-host .rnl-svg .hl polygon,
+.rnl-host .rnl-svg .hl ellipse,
+.rnl-host .rnl-svg text.hl,
+.rnl-host .rnl-svg .hl text {
+  stroke: var(--rnl-source-stroke, none) !important;
+  fill: var(--rnl-source-fill, black) !important;
+  filter: none !important;
+}
+.rnl-host .rnl-svg .rnl-hit.hl {
+  fill: transparent !important;
+  stroke: none !important;
+}
+.rnl-host.has-probe .rnl-svg [data-dev]:not(.hl),
+.rnl-host.has-probe .rnl-svg [data-net]:not(.hl) {
+  opacity: .30;
+}
+.rnl-host .rnl-svg .hl path:not(.rnl-wire-hit),
+.rnl-host .rnl-svg .hl line:not(.rnl-wire-hit),
+.rnl-host .rnl-svg .hl polyline:not(.rnl-wire-hit) {
+  stroke-width: 3px !important;
+  vector-effect: non-scaling-stroke;
+}
+.rnl-host .rnl-svg .hl text {
+  font-weight: 600 !important;
+}
+.rnl-host .rnl-source-line.hl {
+  background: #25334b;
+}
+
+/* Keep the schematic canvas and its compact controls aligned with the GDS viewer. */
+.schem.rnl-host.rnl-dark,
+.rnl-preview[data-rnl-dark="true"] {
+  background: #000;
+  background-image: none;
+  color: var(--chrome-ink);
+}
+.rnl-dark .rnl-viewport {background:#000;color-scheme:dark}
+.rnl-dark .rnl-source {background:#000}
+.rnl-dark .rnl-tools {background:var(--chrome);border-color:var(--chrome-3)}
+.rnl-dark .rnl-tools .vbtn,
+.rnl-dark .rnl-tools select {
+  background:transparent;
+  color:var(--chrome-ink);
+  border-color:var(--chrome-3);
+}
+.rnl-dark .rnl-tools .vbtn:hover,
+.rnl-dark .rnl-tools .vbtn[aria-pressed="true"] {background:var(--chrome-3);color:#fff}
+.rnl-dark .rnl-tools select {background:var(--chrome-2);color-scheme:dark}
+.rnl-dark .rnl-badge {color:var(--chrome-ink-2)}
+.rnl-dark .rnl-status {background:var(--chrome);color:var(--chrome-ink-2);border-color:var(--chrome-3)}
+.rnl-compact .rnl-tools {flex-wrap:nowrap;gap:6px;padding:7px 10px}
+.rnl-compact .rnl-spacer {flex:1}
+.rnl-compact .rnl-status {
+  height:26px;min-height:26px;max-height:26px;
+  white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:5px 10px;
+}
+.rnl-compact .rnl-more {position:relative;flex:none}
+.rnl-compact .rnl-more>summary {cursor:pointer;list-style:none;user-select:none}
+.rnl-compact .rnl-more>summary::-webkit-details-marker {display:none}
+.rnl-compact .rnl-menu {
+  position:absolute;right:0;top:calc(100% + 8px);z-index:10;
+  width:min(232px,75vw);display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:10px;border:1px solid var(--chrome-3);border-radius:8px;
+  background:var(--chrome-2);box-shadow:0 10px 28px #0008;
+}
+.rnl-compact .rnl-menu select {grid-column:1/-1;max-width:100%;width:100%;min-width:0}
+.rnl-compact .rnl-menu .vbtn {text-align:left;white-space:normal}
+.rnl-compact .rnl-more:not([open]) .rnl-menu {display:none}
+
+.layout-dialog {
+  width:min(1500px,96vw);height:92vh;max-width:96vw;max-height:94vh;
+  padding:0;border:1px solid var(--chrome-3);border-radius:12px;
+  background:#000;color:var(--chrome-ink);overflow:hidden;
+}
+.layout-dialog[open] {display:flex;flex-direction:column}
+.layout-dialog::backdrop {background:#080c14b8}
+.layout-dialog .vbar {flex:none;background:var(--chrome)}
+.layout-spacer {flex:1}
+.layout-expanded-body {position:relative;flex:1;min-height:0;background:#000}
+.layout-expanded-body>.lv.layout-expanded {height:100%!important;width:100%}
+.layout-placeholder {background:#000}
+.layout-dialog .vbar {flex-wrap:nowrap}
+.layout-dialog .vbar strong {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layout-dialog .vbtn {flex:none}
+.slot .sh select {min-width:0;flex:1}
+.slot [data-expand-layout] {flex:none;padding:4px 8px}
+
+/* Both panes use their full shared height; schematic controls overlay the canvas. */
+.schem.rnl-host.rnl-compact {isolation:isolate}
+.rnl-host.rnl-compact > .rnl-tools {
+  position:absolute;inset:0 0 auto;z-index:2;
+  background:linear-gradient(#000b,transparent);border-bottom:0;
+  pointer-events:none;
+}
+.rnl-host.rnl-compact > .rnl-tools > :not(.rnl-spacer) {pointer-events:auto}
+.rnl-host.rnl-compact > .rnl-viewport {flex:1;padding:0}
+.rnl-host.rnl-compact > .rnl-status {
+  position:absolute;inset:auto 0 0;z-index:1;
+  background:linear-gradient(transparent,#000b);border-top:0;
+  pointer-events:none;
+}
+.rnl-host.rnl-compact > .rnl-tools > .vbtn,
+.rnl-host.rnl-compact > .rnl-tools > .rnl-more > summary {background:#0d1119e0}
+
+/* Shared row geometry keeps the two canvas toolbars on the same baseline. */
+.rnl-host.rnl-compact > .rnl-tools,
+.lv > .layout-tools {
+  position:absolute;inset:0 0 auto;z-index:2;
+  display:flex;align-items:center;flex-wrap:nowrap;gap:6px;padding:7px 10px;
+  background:linear-gradient(#000b,transparent);border:0;pointer-events:none;
+}
+.lv > .layout-tools > :not(.layout-spacer) {pointer-events:auto}
+.rnl-host.rnl-compact > .rnl-tools .vbtn,
+.lv > .layout-tools .vbtn {
+  font-size:12px;line-height:1.55;padding:3px 8px;border-radius:4px;
+}
+.lv > .layout-tools .vbtn {background:#0d1119e0;flex:none}
+.layout-badge {font:600 10px/1 system-ui;letter-spacing:.05em;color:var(--chrome-ink-2);padding:4px 3px}
+.bench > .bench-bar {min-height:49px}
+.bench-body > .layers {top:44px}
+.lv.layout-expanded > .layout-tools {display:none}
+
+/* Match Compare canvas heights without constraining the expanded RNL dialog. */
+.slot > .schem.rnl-host {height:420px}

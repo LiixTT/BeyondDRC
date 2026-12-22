@@ -1,0 +1,59 @@
+{
+  "note": "Organization avatars identify model families. Logos belong to their respective owners. Listing is not an evaluation result or an endorsement.",
+  "icons": [
+    {
+      "key": "claude",
+      "source": "https://github.com/anthropics",
+      "asset_source": "https://avatars.githubusercontent.com/u/76263028?s=96&v=4",
+      "file": "claude.png"
+    },
+    {
+      "key": "deepseek",
+      "source": "https://github.com/deepseek-ai",
+      "asset_source": "https://avatars.githubusercontent.com/u/148330874?s=96&v=4",
+      "file": "deepseek.png"
+    },
+    {
+      "key": "gemini",
+      "source": "https://github.com/google-deepmind",
+      "asset_source": "https://avatars.githubusercontent.com/u/8596759?s=96&v=4",
+      "file": "gemini.png"
+    },
+    {
+      "key": "glm",
+      "source": "https://github.com/zai-org",
+      "asset_source": "https://avatars.githubusercontent.com/u/223098841?s=96&v=4",
+      "file": "glm.png"
+    },
+    {
+      "key": "llama",
+      "source": "https://github.com/meta-llama",
+      "asset_source": "https://avatars.githubusercontent.com/u/153379578?s=96&v=4",
+      "file": "llama.png"
+    },
+    {
+      "key": "mistral",
+      "source": "https://github.com/mistralai",
+      "asset_source": "https://avatars.githubusercontent.com/u/132372032?s=96&v=4",
+      "file": "mistral.png"
+    },
+    {
+      "key": "openai",
+      "source": "https://github.com/openai",
+      "asset_source": "https://avatars.githubusercontent.com/u/14957082?s=96&v=4",
+      "file": "openai.png"
+    },
+    {
+      "key": "qwen",
+      "source": "https://github.com/QwenLM",
+      "asset_source": "https://avatars.githubusercontent.com/u/141221163?s=96&v=4",
+      "file": "qwen.png"
+    },
+    {
+      "key": "kimi",
+      "source": "https://github.com/MoonshotAI",
+      "asset_source": "https://avatars.githubusercontent.com/u/129152888?s=96&v=4",
+      "file": "kimi.png"
+    }
+  ]
+}
