@@ -2,12 +2,6 @@
   "note": "Organization avatars identify model families. Logos belong to their respective owners. Listing is not an evaluation result or an endorsement.",
   "icons": [
     {
-      "key": "claude",
-      "source": "https://github.com/anthropics",
-      "asset_source": "https://avatars.githubusercontent.com/u/76263028?s=96&v=4",
-      "file": "claude.png"
-    },
-    {
       "key": "deepseek",
       "source": "https://github.com/deepseek-ai",
       "asset_source": "https://avatars.githubusercontent.com/u/148330874?s=96&v=4",
@@ -24,18 +18,6 @@
       "source": "https://github.com/zai-org",
       "asset_source": "https://avatars.githubusercontent.com/u/223098841?s=96&v=4",
       "file": "glm.png"
-    },
-    {
-      "key": "llama",
-      "source": "https://github.com/meta-llama",
-      "asset_source": "https://avatars.githubusercontent.com/u/153379578?s=96&v=4",
-      "file": "llama.png"
-    },
-    {
-      "key": "mistral",
-      "source": "https://github.com/mistralai",
-      "asset_source": "https://avatars.githubusercontent.com/u/132372032?s=96&v=4",
-      "file": "mistral.png"
     },
     {
       "key": "openai",

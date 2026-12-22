@@ -1,52 +1,35 @@
 /* Presentation names only. Dataset keys, task IDs, URLs and netlist names stay literal. */
 (()=>{'use strict';
  const analog={
-  'class-d-halfbridge':'Class-D Half-Bridge',
   'programmable-current-mirror':'Programmable Current Mirror',
   'gmr-degen':'Constant-Gain GM-R Amplifier',
   'gmr-degenerated-diff':'Source-Degenerated GM-R Differential Amplifier',
-  'bootstrap-driver':'Bootstrap Gate Driver',
   'ring-amp8':'Ring Amplifier (Gain 8)',
   'ldo-ota5':'PMOS LDO Regulator',
   'buf-ppsf-bs':'Bootstrapped Push-Pull Source Follower',
   'cml-div2':'CML Divide-by-2',
-  'tia':'Optical Receiver TIA',
-  'bandgap-reference':'Bandgap Reference',
-  'beta-multiplier-reference':'Beta-Multiplier Reference',
   'cgm-amp':'Constant-gₘ Bias Differential Amplifier',
   'low-power-oscillator-2mhz':'Low-Power Oscillator (2 MHz)',
   'unregulated-charge-pump':'Unregulated Charge Pump',
   'two-stage-miller-opamp':'Two-Stage Miller Op Amp',
   'cascoded-two-stage-miller-opamp':'Cascoded Two-Stage Miller Op Amp',
-  'l1-ldo-error-amplifier':'LDO Error Amplifier · L1',
-  'regulated-charge-pump':'Regulated Charge Pump',
-  'switched-capacitor-2to1-converter':'Switched-Capacitor Converter (2:1)',
   'analog-input-mux-8to1':'Analog Input MUX (8:1)',
   'high-psrr-bandgap':'High-PSRR Bandgap Reference',
   'l0-bootstrap-gate-driver':'Bootstrap Gate Driver · L0',
-  'l1-bootstrap-track-hold-cell':'Bootstrapped Track-and-Hold · L1',
   'switched-resistor-dac-5bit':'Switched-Resistor DAC (5-Bit)',
   'current-starved-ring-vco':'Current-Starved Ring VCO',
   'complementary-folded-cascode-ab-opamp':'Complementary Folded-Cascode Class-AB Op Amp',
-  'l1-gmc-core':'Gm-C Core · L1',
-  'flash-adc-comp-sr':'Flash ADC Comparator and SR Latch',
-  'fct-residue-amplifier-900msps':'FCT Residue Amplifier (900 MS/s)',
   'ahuja-compensated-ota':'Ahuja-Compensated OTA',
   'gilbert-mixer':'Gilbert Mixer',
   'bottom-plate-sampler':'Bottom-Plate Sampler',
   'sampling-feedback-ota':'Sampling-Feedback OTA',
-  'fd-two-stage-miller-opamp':'Fully Differential Two-Stage Miller Op Amp',
   'telescopic-cascode-ota':'Telescopic Cascode OTA',
   'three-stage-nmc-ota':'Three-Stage NMC OTA',
-  'capless-ldo-1v0-20ma':'Capacitorless LDO (1.0 V, 20 mA)',
   'low-power-line-driver':'Low-Power Class-AB Line Driver',
   'sar-adc':'StrongARM Comparator',
-  'sar-comparator':'StrongARM Comparator',
   'ota-5t':'Five-Transistor OTA',
   'divide-by-2':'Divide-by-2 Frequency Divider',
-  'flash-adc-3bit':'Flash ADC (3-Bit)',
   'pll-charge-pump':'PLL Charge Pump',
-  'sar-adc-4bit-afe':'SAR ADC Analog Front End (4-Bit)',
   'folded-cascode-ota':'Folded-Cascode OTA'
  };
  function task(t){
@@ -61,7 +44,7 @@
   .replace(/(?<![\w/.-])adb(\d+)(?:[-_](l[01]))?(?![\w/.-])/gi,(_,n,l)=>l?l.toUpperCase():'')
   .replace(/恒\s*gm\s*/g,'恒跨导').replace(/\bstrongarm\b/gi,'StrongARM')
   .replace(/(\d)(MHz|GHz|dB|MS\/s)\b/g,'$1 $2');}
- const workbenchSlugs={adb03:'gmr-degen',adb04:'gmr-degenerated-diff',adb06:'ring-amp8',adb07:'ldo-ota5',adb08:'buf-ppsf-bs',adb09:'cml-div2',adb10:'tia',adb13:'cgm-amp',adb16:'two-stage-miller-opamp',adb22_l0:'l0-bootstrap-gate-driver',adb22_l1:'l1-bootstrap-track-hold-cell',adb39:'low-power-line-driver',adb41:'cascoded-two-stage-miller-opamp',adb42:'sar-comparator',adb44:'ota-5t'};
+ const workbenchSlugs={adb03:'gmr-degen',adb04:'gmr-degenerated-diff',adb06:'ring-amp8',adb07:'ldo-ota5',adb08:'buf-ppsf-bs',adb09:'cml-div2',adb13:'cgm-amp',adb16:'two-stage-miller-opamp',adb22_l0:'l0-bootstrap-gate-driver',adb39:'low-power-line-driver',adb41:'cascoded-two-stage-miller-opamp',adb42:'sar-adc',adb44:'ota-5t'};
  function workbench(key){return analog[workbenchSlugs[key]]||null;}
  window.ALB_TASK_NAMES={task,text,workbench};
  if(!document.documentElement.classList.contains('alb-portal'))return;
