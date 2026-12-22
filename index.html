@@ -450,9 +450,8 @@ details.more summary { cursor: pointer; color: var(--accent); font-size: 14px; f
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 /* ALB diagnostics styles */
-table.verification-summary td, table.quality-summary td { width: 52px; min-width: 52px; max-width: 52px; height: 52px; padding: 0; }
-table.verification-summary thead th:not(:first-child), table.quality-summary thead th:not(:first-child) { width: 52px; min-width: 52px; max-width: 52px; padding: 8px 0; white-space: nowrap; }
-.quality-panel { margin-top: 24px; }
+table.verification-summary td { width: 52px; min-width: 52px; max-width: 52px; height: 52px; padding: 0; }
+table.verification-summary thead th:not(:first-child) { width: 52px; min-width: 52px; max-width: 52px; padding: 8px 0; white-space: nowrap; }
 .tbl-wrap:has(> .diagnostics), #leaderboard .tbl-wrap:has(> .diagnostics) { border: 0; border-radius: 0; background: transparent; }
 table.tbl.diagnostics { width: auto; min-width: 0; border-collapse: separate; border-spacing: 4px; margin-top: 18px; }
 .diagnostics th, .diagnostics td { border: 0; padding: 8px 10px; font-size: 12px; vertical-align: middle; }
@@ -469,7 +468,6 @@ table.tbl.diagnostics { width: auto; min-width: 0; border-collapse: separate; bo
 .diag-details { margin-top: 18px; }
 .diag-details summary { cursor: pointer; color: var(--ink-2); font-size: 13px; font-weight: 500; }
 .diag-details[open] summary { margin-bottom: 14px; }
-.quality-summary-panel > details .quality-panel { border: 0; padding: 0; margin-top: 14px; }
 .model-badge { display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; white-space: nowrap; }
 .model-badge img, .model-badge-monogram { flex: 0 0 20px; width: 20px; height: 20px; object-fit: contain; border-radius: 4px; }
 .model-badge-monogram { display: inline-grid; place-items: center; background: #e5e9f1; color: #37445e; font-size: 9px; font-weight: 700; }
@@ -484,11 +482,6 @@ table.tbl.diagnostics { width: auto; min-width: 0; border-collapse: separate; bo
 #ch-scatter g.model-active .pt { r: 7px; }
 #ch-scatter g:focus-visible { outline: none; }
 #ch-scatter g:focus-visible .pt { stroke: var(--ink); stroke-width: 3px; }
-.reference-q-note { display: block; margin-top: 4px; color: var(--ink-3); font-size: 11px; font-weight: 400; }
-.reference-baseline-details { margin-top: 12px; font-size: 12px; }
-.reference-baseline-details summary { cursor: pointer; color: var(--ink-2); }
-.reference-baseline-details .tbl { font-size: 11px; }
-.reference-baseline-details .tbl th, .reference-baseline-details .tbl td { padding: 6px 8px; }
 .reference-line-key::before { content: ""; display: inline-block; width: 20px; border-top: 1px dashed var(--ink-3); margin-right: 6px; vertical-align: middle; }
 /* ALB diagnostics styles end */
 /* ALB compare interaction styles */
@@ -626,6 +619,6 @@ table.tbl.diagnostics { width: auto; min-width: 0; border-collapse: separate; bo
   </div>
 </footer>
 <div class="tip" id="tip" role="status" aria-live="polite"></div>
-<script defer src="docs/site/bundle.js?v=df9bdb1fc83f"></script>
+<script defer src="docs/site/bundle.js?v=4803d14baacf"></script>
 </body>
 </html>

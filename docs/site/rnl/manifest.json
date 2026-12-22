@@ -730,28 +730,6 @@
       "unplaced": 0
     },
     {
-      "task_id": "sky130-adb10-tia-layout-v1",
-      "top": "tia",
-      "source_sha256": "a0a1121ba76019028757cf6ed3a6cb1d2b053ab1431adc1d671446fe67ded393",
-      "rnl_source_sha256": "ffbe357b32718456c72137949c2bc89e08942d00f0c9dd642860b2cf0c0a06e1",
-      "svg_sha256": "d59e1fb3ac7134a1d82101024b2729e82e3601d1cd30b61a1ccf2bbe4961bab6",
-      "file": "docs/site/rnl/sky130-adb10-tia-layout-v1.2a6258b9542670bd.js",
-      "devices": 8,
-      "device_ids": [
-        "XM1",
-        "XM2",
-        "XM3",
-        "XM4",
-        "XM5",
-        "XR1",
-        "XR2",
-        "XR3"
-      ],
-      "groups": 0,
-      "diagnostics": [],
-      "unplaced": 0
-    },
-    {
       "task_id": "sky130-adb13-cgm-amp-layout-v1",
       "top": "cgm_amp",
       "source_sha256": "318b4b30142beb781ae8039525ac28628c1a6222b80be5d3061b1b6b30594158",
