@@ -1,0 +1,63 @@
+* Three-stage NMC amplifier single-DUT open-loop AC CMRR, PSRR (1 kHz, 100 kHz) and closed-loop integrated input noise.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.nodeset v(vout)=0.9
+.options sparse filetype=ascii reltol=2e-4 abstol=1e-12 vntol=1e-6
+.temp 27
+VSS vss 0 0
+VDD vdd vss 1.8 AC 0
+IREF vdd iref 5u
+VIP_SRC vip_src vss DC 0.9 AC 1
+RSIGP vip_src vinp 1m noisy=0
+LFB vout fb_node 1e12
+CFB fb_node vcm_src 1e6
+VCM_SRC vcm_src vss DC 0.9 AC 0
+RSIGN fb_node vinn 1m noisy=0
+XAMP vss iref vdd vinn vinp vout three_stage_nmc_ota
+CL vout vss 200p
+
+.control
+set noaskquit
+ac dec 20 1 100meg
+let adm = mag(v(vout))
+
+alter @vcm_src[acmag] = 1
+ac dec 20 1 100meg
+let acm = mag(v(vout))
+let cmrr_db = db(ac1.adm / max(acm, 1e-15))
+meas ac cmrr_1khz_db FIND cmrr_db AT=1k
+meas ac cmrr_100khz_db FIND cmrr_db AT=100k
+
+alter @rsigp[resistance] = 5k
+alter @rsign[resistance] = 5k
+alter @vcm_src[acmag] = 0
+ac dec 20 1 100meg
+let adm_rsig = mag(v(vout))
+alter @vcm_src[acmag] = 1
+ac dec 20 1 100meg
+let acm_rsig = mag(v(vout))
+let cmrr_rsig_db = db(ac3.adm_rsig / max(acm_rsig, 1e-15))
+meas ac cmrr_rsig_100khz_db FIND cmrr_rsig_db AT=100k
+
+alter @rsigp[resistance] = 1m
+alter @rsign[resistance] = 1m
+alter @vip_src[acmag] = 0
+alter @vcm_src[acmag] = 0
+alter @vdd[acmag] = 1
+ac dec 20 1 100meg
+let aps = mag(v(vout))
+let psrr_db = db(ac1.adm / max(aps, 1e-15))
+meas ac psrr_1khz_db FIND psrr_db AT=1k
+meas ac psrr_100khz_db FIND psrr_db AT=100k
+
+alter @vdd[acmag] = 0
+alter @vip_src[acmag] = 1
+alter @lfb[inductance] = 1e-12
+alter @cfb[capacitance] = 1e-18
+option sparse
+noise v(vout) VIP_SRC dec 10 10 1meg
+let input_noise_vrms = inoise_total
+print input_noise_vrms
+quit
+.endc
+.end

@@ -1,0 +1,66 @@
+{
+  "metrics": {
+    "closed_loop_settling:time_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 16.96
+    },
+    "pvt_common_mode_rejection:1khz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 76.17
+    },
+    "pvt_common_mode_rejection:1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 75.12
+    },
+    "pvt_common_mode_rejection:rsig5k_1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 75.05
+    },
+    "pvt_gain_bandwidth:worst": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 29.55
+    },
+    "pvt_input_noise:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 47.84
+    },
+    "pvt_supply_rejection:worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 76.04
+    },
+    "pvt_supply_rejection:worst__2": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 29.89
+    },
+    "slew_rate:worst": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "V/us",
+      "value": 26.63
+    },
+    "slew_rate:worst__2": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "V/us",
+      "value": 24.03
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb41-two-stage-miller-opamp-layout-v1"
+}

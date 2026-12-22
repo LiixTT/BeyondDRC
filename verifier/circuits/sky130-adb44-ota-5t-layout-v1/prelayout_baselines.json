@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "cmrr:1khz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 55.37
+    },
+    "cmrr:1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 54.72
+    },
+    "cmrr:rsig5k_1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 54.46
+    },
+    "noise:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 39.28
+    },
+    "psrr:1khz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 39.59
+    },
+    "psrr:1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 39.58
+    },
+    "ugb:worst": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 108.5
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb44-ota-5t-layout-v1"
+}

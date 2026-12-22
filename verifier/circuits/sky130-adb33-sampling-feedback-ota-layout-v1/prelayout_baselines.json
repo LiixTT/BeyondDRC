@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "cmfb_peak_deviation:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV",
+      "value": 9.24367
+    },
+    "pvt_fall_settling:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 64.3728
+    },
+    "pvt_output_noise:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 235.261
+    },
+    "pvt_rise_settling:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 65.2881
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb33-sampling-feedback-ota-layout-v1"
+}

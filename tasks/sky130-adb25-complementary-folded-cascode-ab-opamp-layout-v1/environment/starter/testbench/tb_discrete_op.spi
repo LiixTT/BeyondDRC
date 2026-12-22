@@ -1,0 +1,25 @@
+* Loaded rail-to-rail tracking, input range, and full-sweep static power.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/circuit.spi"
+.options klu rshunt=1e12 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.temp 27
+.param supply=1.8
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref 20u
+VIN vinp vss DC 0.99
+RFB vout vinn 1m
+XAMP vss iref vdd vinn vinp vout complementary_folded_cascode_ab_opamp
+CL vout vss 4p
+RL vout vmid 10k
+VMID vmid vss {supply/2}
+
+.control
+set noaskquit
+op
+let power_w=-v(vdd)*vdd#branch
+let out_v = v(vout)
+print power_w out_v
+quit
+.endc
+.end

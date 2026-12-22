@@ -1,0 +1,17 @@
+.subckt gilbert_mixer vss iref vdd lop lon rfp rfn ifoutp ifoutn
+XRR0 net0 net2 vss sky130_fd_pr__res_high_po_5p73 w=5.73 l=10.43 m=1
+XMXMRFP net3 rfp net2 vss sky130_fd_pr__nfet_01v8_lvt w=40 l=0.3 m=1
+XMXMRFN net1 rfn net0 vss sky130_fd_pr__nfet_01v8_lvt w=40 l=0.3 m=1
+XMXMQ4 ifoutp lon net1 vss sky130_fd_pr__nfet_01v8_lvt w=40 l=0.15 m=1
+XMXMQ3 ifoutn lop net1 vss sky130_fd_pr__nfet_01v8_lvt w=40 l=0.15 m=1
+XMXMQ2 ifoutn lon net3 vss sky130_fd_pr__nfet_01v8_lvt w=40 l=0.15 m=1
+XMXMQ1 ifoutp lop net3 vss sky130_fd_pr__nfet_01v8_lvt w=40 l=0.15 m=1
+XMXMTAILP net2 iref vss vss sky130_fd_pr__nfet_01v8 w=130 l=1 m=1
+XMXMTAILN net0 iref vss vss sky130_fd_pr__nfet_01v8 w=130 l=1 m=1
+XMXMREF iref iref vss vss sky130_fd_pr__nfet_01v8 w=20 l=1 m=1
+XRR2 vdd ifoutp vss sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=2.15 m=1
+XRR1 vdd ifoutn vss sky130_fd_pr__res_xhigh_po_1p41 w=1.41 l=2.15 m=1
+XCC4 vss ifoutp sky130_fd_pr__cap_mim_m3_1 w=6 l=6 m=1
+XCC5 vss iref sky130_fd_pr__cap_mim_m3_1 w=10 l=9.68 m=5
+XCC3 vss ifoutn sky130_fd_pr__cap_mim_m3_1 w=6 l=6 m=1
+.ends gilbert_mixer

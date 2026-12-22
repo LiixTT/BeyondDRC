@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "pvt_dnl_monotonic:max_abs": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "LSB",
+      "value": 0.2818
+    },
+    "pvt_inl:max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "LSB",
+      "value": 0.2244
+    },
+    "pvt_major_carry_excursion:excursion_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "LSB",
+      "value": 0.8987
+    },
+    "pvt_major_carry_excursion:glitch_impulse_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "V",
+      "value": 0.02261
+    },
+    "pvt_major_carry_settling:crossing_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 3.32
+    },
+    "pvt_output_resistance:pvt_output_resistance_range": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "kohm",
+      "value": 1.354
+    },
+    "pvt_rise_fall_time:rise_fall_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 3.15
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb23-switched-resistor-dac-5bit-layout-v1"
+}

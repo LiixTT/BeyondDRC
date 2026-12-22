@@ -1,0 +1,72 @@
+{
+  "metrics": {
+    "closed_loop_settling:settling_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "us",
+      "value": 3.39
+    },
+    "cmrr_psrr_noise:cmrr_100khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 53.39
+    },
+    "cmrr_psrr_noise:cmrr_1khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 53.39
+    },
+    "cmrr_psrr_noise:cmrr_rsig_100khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 53.39
+    },
+    "cmrr_psrr_noise:input_noise": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 186.83
+    },
+    "cmrr_psrr_noise:psrr_100khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 39.28
+    },
+    "cmrr_psrr_noise:psrr_1khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 39.36
+    },
+    "pvt_large_load_drive:drive_fom_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "kHz*pF/uW",
+      "value": 310.0
+    },
+    "pvt_large_load_drive:ugb_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 0.387
+    },
+    "slew_rate:fall_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "V/us",
+      "value": 0.173
+    },
+    "slew_rate:rise_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "V/us",
+      "value": 0.184
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb37-three-stage-nmc-ota-layout-v1"
+}

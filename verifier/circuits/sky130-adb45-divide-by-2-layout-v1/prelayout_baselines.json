@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "clock_to_output_delay:max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ps",
+      "value": 320.9
+    },
+    "reset:max_delay": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ps",
+      "value": 71.9
+    },
+    "slew_and_power:tfall_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ps",
+      "value": 26.8
+    },
+    "slew_and_power:trise_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ps",
+      "value": 52.7
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb45-divide-by-2-layout-v1"
+}

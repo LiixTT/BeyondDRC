@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "waveform_symmetry_and_timing:c2q_delay_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ps",
+      "value": 65.3
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb09-cml-div2-layout-v1"
+}

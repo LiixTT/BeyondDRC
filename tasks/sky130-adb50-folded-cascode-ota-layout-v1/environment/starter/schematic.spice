@@ -1,0 +1,65 @@
+* Reference solution: Sky130 gain-boosted folded-cascode two-stage OTA (5nm-grid finger edition).
+.subckt folded_cascode_ota vss iref vdd vinn vinp vout
+XREF iref iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=20 nf=4
+XTAIL tail iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=92 nf=16
+XNBP vbp iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=20 nf=4
+XPBP vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=96 nf=12
+XNPC vpc iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=20 nf=4
+XPPC vpc_hi vpc_hi vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=20 nf=4
+XR0 vpc_hi vpc vss sky130_fd_pr__res_xhigh_po_2p85 w=2.85 l=1.3
+XBCUR pcb iref vss vss sky130_fd_pr__nfet_01v8 l=1.4 w=30 nf=2
+XPCB pcb pcb vdd vdd sky130_fd_pr__pfet_01v8 l=1.5 w=150 nf=10
+XPB2 ncb pcb vdd vdd sky130_fd_pr__pfet_01v8 l=1.5 w=150 nf=10
+XNCB ncb ncb ncbs vss sky130_fd_pr__nfet_01v8 l=1.5 w=50 nf=5
+XR5 ncbs vss vss sky130_fd_pr__res_xhigh_po_2p85 w=2.85 l=6.66
+XBAUX pda iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=2
+XPDA pda pda vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=64 nf=16
+XNTAUX ntb iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=8 nf=2
+XPNTB ntb ntb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=128 nf=16
+XNRBI nref iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=2 nf=1
+XNRS vdd ncb nref vss sky130_fd_pr__nfet_01v8 l=0.5 w=8 nf=2
+XPRBI pref pda vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=8 nf=2
+XPRS vss vpc pref vdd sky130_fd_pr__pfet_01v8 l=0.5 w=256 nf=32
+XINP p1 vinn sinp vss sky130_fd_pr__nfet_01v8 l=0.5 w=200 nf=20
+XINN p2 vinp sinn vss sky130_fd_pr__nfet_01v8 l=0.5 w=200 nf=20
+XR6 sinp tail vss sky130_fd_pr__res_high_po_5p73 w=5.73 l=0.66
+XR7 sinn tail vss sky130_fd_pr__res_high_po_5p73 w=5.73 l=0.66
+XFP p1 vbp vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=384 nf=48
+XFN p2 vbp vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=390 nf=48
+XFCP mirror vpc p1 vdd sky130_fd_pr__pfet_01v8 l=0.5 w=144 nf=18
+XFCN nfirst gpc p2 vdd sky130_fd_pr__pfet_01v8 l=0.5 w=144 nf=18
+XMD mirror ncb n1 vss sky130_fd_pr__nfet_01v8 l=0.5 w=18 nf=3
+XMO nfirst gnc n2 vss sky130_fd_pr__nfet_01v8 l=0.5 w=54 nf=9
+XCD n1 mirror vss vss sky130_fd_pr__nfet_01v8 l=1 w=24 nf=4
+XCO n2 mirror vss vss sky130_fd_pr__nfet_01v8 l=1 w=24 nf=4
+XHS1I hs1 iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=3.2 nf=1
+XHS1F vdd p2 hs1 vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 nf=1
+XHR1I hr1 iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=3.2 nf=1
+XHR1F vdd pref hr1 vss sky130_fd_pr__nfet_01v8 l=0.5 w=0.5 nf=1
+XPT apt pda vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=20 nf=4
+XPA pgd hr1 apt vdd sky130_fd_pr__pfet_01v8 l=1 w=128 nf=16
+XPB gpc hs1 apt vdd sky130_fd_pr__pfet_01v8 l=1 w=128 nf=16
+XPMA pgd pgd vss vss sky130_fd_pr__nfet_01v8 l=2 w=3 nf=1
+XPMB gpc pgd vss vss sky130_fd_pr__nfet_01v8 l=2 w=0.6 nf=1
+XNRD nrh iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=2 nf=1
+XN2D n2h iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=2 nf=1
+XR2 nref net_r12 vss sky130_fd_pr__res_xhigh_po_2p85 w=2.85 l=14.1
+XR1 net_r12 nrh vss sky130_fd_pr__res_xhigh_po_2p85 w=2.85 l=14.1
+XR4 n2 net_r34 vss sky130_fd_pr__res_xhigh_po_2p85 w=2.85 l=14.1
+XR3 net_r34 n2h vss sky130_fd_pr__res_xhigh_po_2p85 w=2.85 l=14.1
+XNT1 ant ntb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=880 nf=55
+XNT2 ant ntb vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=880 nf=55
+XNA ngd nrh ant vdd sky130_fd_pr__pfet_01v8 l=0.5 w=60 nf=12
+XNB gnc n2h ant vdd sky130_fd_pr__pfet_01v8 l=0.5 w=60 nf=12
+XNMA ngd ngd vss vss sky130_fd_pr__nfet_01v8 l=2 w=48 nf=6
+XNMB gnc ngd vss vss sky130_fd_pr__nfet_01v8 l=2 w=59 nf=8
+XC2 gpc vdd sky130_fd_pr__cap_mim_m3_1 w=23 l=23 m=9
+XC1 gnc vss sky130_fd_pr__cap_mim_m3_1 w=23 l=23 m=9
+XOBN obias iref vss vss sky130_fd_pr__nfet_01v8 l=1 w=80 nf=8
+XOBP obias obias vdd vdd sky130_fd_pr__pfet_01v8 l=1 w=96 nf=24
+XOUT nout nfirst vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=120 nf=20
+XOUTC vout ncb nout vss sky130_fd_pr__nfet_01v8 l=0.15 w=120 nf=20
+XLOAD vout obias vdd vdd sky130_fd_pr__pfet_01v8 l=0.6 w=320 nf=40
+XC0 vout comp sky130_fd_pr__cap_mim_m3_1 w=28 l=26 m=1
+XR8 nfirst comp vss sky130_fd_pr__res_high_po_2p85 w=2.85 l=5.6
+.ends folded_cascode_ota

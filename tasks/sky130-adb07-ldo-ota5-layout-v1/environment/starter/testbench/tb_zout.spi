@@ -1,0 +1,21 @@
+* Sky130 PMOS-pass LDO closed-loop output impedance bench (1 kHz to 10 MHz)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options klu filetype=ascii reltol=2e-4 vntol=1e-6 abstol=1e-12 gmin=1e-12
+.temp 27
+
+VSS vss 0 0
+VIN vin vss 1.8
+VREF vref vss 0.8
+IBIAS vin ibias 50u
+RFB1 vout fb 300k
+RFB2 fb vss 600k
+VSHORT gate_drive gate 0
+RESR vout vcap 50m
+COUT vcap vss 1u
+ILOAD vout vss DC 10m AC 1
+XDUT vin vout vss vref ibias fb gate_drive gate ldo_ota5
+
+.save v(vout)
+.ac dec 20 1k 10Meg
+.end

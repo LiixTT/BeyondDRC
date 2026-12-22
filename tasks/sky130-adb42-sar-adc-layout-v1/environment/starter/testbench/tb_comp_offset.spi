@@ -1,0 +1,55 @@
+* StrongARM dynamic comparator IEEE Std 1241 direct staircase offset, regeneration delay, kickback, memory reset & dynamic power bench (Rsig = 5 kOhm).
+.option klu
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options ng_nomodcheck filetype=ascii method=gear reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param vcm_val=0.9
+.param temperature=27
+.temp {temperature}
+
+VSS vss 0 0
+VDD vdd vss {supply}
+VCM vcm vss {vcm_val}
+VCLK clk_src vss PULSE(0 {supply} 1n 20p 20p 2.48n 5n)
+RCLK clk_src cmpck 50
+
+* Fine differential ramp from -5 mV to +5 mV across 100 ns (20 clock cycles) through matched Rsig = 5 kOhm
+VINP_SRC vinp_src vcm PWL(0 -2.5m 100n 2.5m)
+VINN_SRC vinn_src vcm PWL(0 2.5m 100n -2.5m)
+RSIGP vinp_src vresp 5k
+RSIGN vinn_src vresn 5k
+CP_IN vresp vss 20f
+CN_IN vresn vss 20f
+
+XCOMP cmpck dcmpn dcmpp vss vdd vresn vresp sar_comparator
+CL_P dcmpp vss 10f
+CL_N dcmpn vss 10f
+.save v(vinp_src) v(vinn_src) v(vresp) v(vresn) v(dcmpp) v(dcmpn) v(vdd) v(vss) i(vdd)
+
+.control
+set noaskquit
+save v(vinp_src) v(vinn_src) v(vresp) v(vresn) v(dcmpp) v(dcmpn) v(vdd) v(vss) i(vdd)
+tran 20p 100n
+let vdiff_in = v(vinp_src) - v(vinn_src)
+let vdiff_port = v(vresp) - v(vresn)
+let vdiff_out = v(dcmpp) - v(dcmpn)
+let pwr_w = -v(vdd,vss)*i(vdd)
+meas tran t_flip when vdiff_out=0.5 rise=1 td=5n
+meas tran comp_vos_v find vdiff_in at=$&t_flip
+meas tran t_out_last when vdiff_out=0.9 rise=1 td=95.9n
+meas tran kickback_pp_v pp vdiff_port from=50.9n to=51.5n
+meas tran energy_j integ pwr_w from=5n to=95n
+meas tran mem_neg_v find vdiff_out at=8.0n
+meas tran precharge_res_v find vdiff_out at=45.95n
+meas tran mem_pos_v find vdiff_out at=98.0n
+let comp_vos_mv = comp_vos_v * 1e3
+let comp_vos_abs_mv = abs(comp_vos_v) * 1e3
+let comp_tpd_ps = (t_out_last - 96.01e-9) * 1e12
+let kickback_pp_mv = kickback_pp_v * 1e3
+let comp_power_uw = (energy_j / 90e-9) * 1e6
+let precharge_res_mv = abs(precharge_res_v) * 1e3
+print comp_vos_mv comp_vos_abs_mv comp_tpd_ps kickback_pp_mv comp_power_uw mem_neg_v precharge_res_mv mem_pos_v
+quit
+.endc
+.end

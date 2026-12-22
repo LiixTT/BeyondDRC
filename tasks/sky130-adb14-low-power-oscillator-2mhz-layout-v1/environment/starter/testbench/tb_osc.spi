@@ -1,0 +1,33 @@
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.option klu
+.include "/app/schematic.spice"
+
+.param supply=1.62
+VSS AVSS 0 0
+VDD AVDD_SRC 0 PWL(0 0 1u {supply})
+VSENSE AVDD_SRC AVDD 0
+IBIAS AVDD IBN2U 2u
+CLOAD CLKO 0 1p
+XDUT AVDD AVSS CLKO IBN2U osc_2m
+
+.options reltol=0.001 vntol=1e-6 abstol=1e-12 gmin=1e-12
+.temp 85
+.tran 2n 20u 0
+.measure tran startup_s WHEN v(CLKO)={supply/2} RISE=2 TD=1u
+.measure tran period_10 TRIG v(CLKO) VAL={supply/2} RISE=2 TD=10u TARG v(CLKO) VAL={supply/2} RISE=12 TD=10u
+.measure tran t_r50_6 WHEN v(CLKO)={supply/2} RISE=6 TD=10u
+.measure tran t_r50_7 WHEN v(CLKO)={supply/2} RISE=7 TD=10u
+.measure tran t_r50_8 WHEN v(CLKO)={supply/2} RISE=8 TD=10u
+.measure tran t_r50_9 WHEN v(CLKO)={supply/2} RISE=9 TD=10u
+.measure tran t_f50_6 WHEN v(CLKO)={supply/2} FALL=6 TD=10u
+.measure tran t_f50_7 WHEN v(CLKO)={supply/2} FALL=7 TD=10u
+.measure tran t_r10 WHEN v(CLKO)={0.1*supply} RISE=2 TD=10u
+.measure tran t_r90_2 WHEN v(CLKO)={0.9*supply} RISE=2 TD=10u
+.measure tran t_r90_3 WHEN v(CLKO)={0.9*supply} RISE=3 TD=10u
+.measure tran t_f90 WHEN v(CLKO)={0.9*supply} FALL=2 TD=10u
+.measure tran t_f10_2 WHEN v(CLKO)={0.1*supply} FALL=2 TD=10u
+.measure tran t_f10_3 WHEN v(CLKO)={0.1*supply} FALL=3 TD=10u
+.measure tran clko_max MAX v(CLKO) FROM=10u TO=20u
+.measure tran clko_min MIN v(CLKO) FROM=10u TO=20u
+.measure tran i_avdd_avg AVG i(VSENSE) FROM=10u TO=20u
+.end

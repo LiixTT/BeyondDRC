@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "pvt_extended_temperature_drift:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ppm/C",
+      "value": 43.0631
+    },
+    "pvt_low_frequency_supply_gain:nominal": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "dB",
+      "value": -43.4338
+    },
+    "pvt_low_frequency_supply_gain:worst": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "dB",
+      "value": -43.4338
+    },
+    "pvt_midband_supply_gain:gain_100khz": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "dB",
+      "value": -25.07
+    },
+    "pvt_midband_supply_gain:gain_1khz": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "dB",
+      "value": -42.18
+    },
+    "pvt_one_megahertz_supply_gain:worst": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "dB",
+      "value": -33.9157
+    },
+    "pvt_temperature_drift:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ppm/C",
+      "value": 28.2214
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb21-high-psrr-bandgap-layout-v1"
+}

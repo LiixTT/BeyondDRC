@@ -1,0 +1,24 @@
+{
+  "metrics": {
+    "pvt_bandwidth:min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 57.872
+    },
+    "pvt_dynamic_range:sdr_min": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 59.06
+    },
+    "pvt_offset_cmrr_psrr_obe_noise:inoise_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 101.91
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb03-gmr-degen-layout-v1"
+}

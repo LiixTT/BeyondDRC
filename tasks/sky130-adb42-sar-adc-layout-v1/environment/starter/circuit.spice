@@ -1,0 +1,17 @@
+.subckt sar_comparator clk outn outp vss vdd vinn vinp
+XM7 net0 clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=12 nf=4
+XM9 net2 clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=12 nf=4
+XM5 outn net3 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=12 nf=4
+XM4 outp net4 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=12 nf=4
+XM3 net3 clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=12 nf=4
+XM2 net4 clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=12 nf=4
+XM1 net3 net4 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=8 nf=4
+XM0 net4 net3 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=8 nf=4
+XM14 net1 clk vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=8
+XM13 net2 vinn net1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=20 nf=20
+XM12 net0 vinp net1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=20 nf=20
+XM11 outn net3 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=4
+XM10 outp net4 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=8 nf=4
+XM8 net3 net4 net2 vss sky130_fd_pr__nfet_01v8 l=0.15 w=4 nf=4
+XM6 net4 net3 net0 vss sky130_fd_pr__nfet_01v8 l=0.15 w=4 nf=4
+.ends sar_comparator

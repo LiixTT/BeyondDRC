@@ -1,0 +1,7 @@
+case_id,corner,vdd_v,temperature_c,input_diff_mv,bench
+sc_tran_a,tt,1.80,27,20,tb_sc_tran.spi
+sc_tran_b,tt,1.80,27,10,tb_sc_tran_b.spi
+sc_tran_c,tt,1.80,27,0,tb_sc_tran_c.spi
+sc_tran_d,tt,1.80,27,-20,tb_sc_tran_d.spi
+sc_cmrr,tt,1.80,27,0,tb_sc_cmrr.spi
+sc_psrr,tt,1.80,27,0,tb_sc_psrr.spi

@@ -1,0 +1,34 @@
+* Two-stage Miller op amp unity-feedback common-mode rejection (1 kHz, 1 MHz, 10 MHz, 0-Ohm and 5-kOhm source impedance).
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options klu filetype=ascii reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref 50u
+VIN vinp_s vss 0.9 AC 1
+RSIGP vinp_s vinp 1m
+VFB vinn_s vout DC 0 AC 1
+RSIGN vinn_s vinn 1m
+XAMP vss iref vdd vinn vinp vout two_stage_miller_opamp
+CL vout vss 2p
+.control
+set noaskquit
+option klu
+ac dec 20 1k 10.1Meg
+let rejection_db = -vdb(vout)
+meas ac cmrr_1khz_db find rejection_db at=1k
+meas ac cmrr_1mhz_db find rejection_db at=1Meg
+meas ac cmrr_10mhz_db find rejection_db at=10Meg
+option klu
+alter rsigp = 5000
+alter rsign = 5000
+ac dec 10 1k 10.1Meg
+let rejection_rsig_db = -vdb(vout)
+meas ac cmrr_rsig_1mhz_db find rejection_rsig_db at=1Meg
+meas ac cmrr_rsig_10mhz_db find rejection_rsig_db at=10Meg
+quit
+.endc
+.end

@@ -1,0 +1,42 @@
+{
+  "metrics": {
+    "ac_cmrr_psrr_noise:cmrr_1mhz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 77.77
+    },
+    "ac_cmrr_psrr_noise:output_noise": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 26.22
+    },
+    "ac_cmrr_psrr_noise:psrr_1khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 77.27
+    },
+    "ac_cmrr_psrr_noise:psrr_1mhz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 35.97
+    },
+    "ripple:worst_ripple": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "",
+      "value": 0.06695
+    },
+    "settle_ns:worst_settle_ns": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 449.8
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb06-ring-amp8-layout-v1"
+}

@@ -1,0 +1,10 @@
+condition_id,corner,vdd_v,temp_c,vcm_v,select_states,is_nominal
+c01_tt_1p80V_40C_vcm0p00V,tt,1.80,40,0.00,0..7,false
+c02_tt_1p80V_40C_vcm0p90V,tt,1.80,40,0.90,0..7,true
+c03_tt_1p80V_40C_vcm1p80V,tt,1.80,40,1.80,0..7,false
+c04_ss_1p62V_125C_vcm0p00V,ss,1.62,125,0.00,0..7,false
+c05_ss_1p62V_125C_vcm0p81V,ss,1.62,125,0.81,0..7,false
+c09_ff_1p98V_m10C_vcm1p98V,ff,1.98,-10,1.98,0..7,false
+c10_sf_1p62V_m10C_vcm0p00V,sf,1.62,-10,0.00,0..7,false
+c13_fs_1p98V_125C_vcm0p00V,fs,1.98,125,0.00,0..7,false
+c15_fs_1p98V_125C_vcm1p98V,fs,1.98,125,1.98,0..7,false

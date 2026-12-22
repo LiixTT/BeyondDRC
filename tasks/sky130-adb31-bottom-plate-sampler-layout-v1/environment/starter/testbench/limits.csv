@@ -1,0 +1,10 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+bipolar_acquisition_5mv,nominal_tt,max,,6.0,mV,Bipolar +0.8 V and -0.8 V differential static acquisition error
+hold_isolation_and_reacquisition_7p5mv,hold_3_pvt,max,,8.0,mV,Hold-mode isolation shift and opposite-polarity reacquisition error
+representative_sfdr_70db,fft_4_pvt,min,70.0,,dB,20-point coherent sampled differential SFDR at 100 MS/s across 4 PVT points
+representative_thd_70db,fft_4_pvt,max,,-70.0,dB,Coherent sampled harmonic distortion THD (2nd-5th harmonics) across 4 PVT points
+representative_gain_error_0p75pct,fft_4_pvt,max,,1.0,%,Sampled fundamental gain error relative to ideal 0.8 V-peak (1.6 Vpp) differential input across 4 PVT points
+representative_pedestal_offset_0p75mv,fft_4_pvt,max,,1.0,mV,Sampled differential DC pedestal / charge-injection offset across 4 PVT points
+representative_stored_common_mode_15mv,fft_4_pvt,max,,15.0,mV,Stored common-mode error across 4 PVT points
+representative_clock_power_2p5uw,fft_4_pvt,max,,0.0025,mW,Dynamic clock-input source power at 100 MHz across 4 PVT points
+representative_total_source_power_0p7mw,fft_4_pvt,max,,0.70,mW,Total average power from all 5 sources across 4 PVT points

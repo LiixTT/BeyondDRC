@@ -1,0 +1,39 @@
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" ff
+.option klu
+.include "/app/schematic.spice"
+
+.param supply=1.8
+VSS AVSS 0 0
+VDD AVDD_SRC 0 {supply}
+VSENSE AVDD_SRC AVDD 0
+VLOW EN_LOW_SRC AVSS 0
+RLOW EN_LOW_SRC EN_LOW 50
+VCLK CLK_SRC 0 PULSE({supply} 0 0 1p 1p 50n 100n)
+RCLK CLK_SRC CLK 50
+CLOAD VOUT 0 1n
+XDUT AVDD AVSS CLK EN_LOW VOUT charge_pump_unregulate
+
+VDD_HI AVDD_HI 0 {supply}
+VHIGH_HI EN_HI_SRC AVDD_HI 0
+RHIGH_HI EN_HI_SRC EN_HI 50
+CLOAD_HI VOUT_HI 0 100p
+ILOAD_HI VOUT_HI 0 100u
+XDUT_HI AVDD_HI AVSS CLK EN_HI VOUT_HI charge_pump_unregulate
+
+.options reltol=0.001 vntol=1e-6 abstol=1e-12 gmin=1e-12
+.temp 40
+
+.control
+set noaskquit
+save i(VSENSE) v(VOUT_HI)
+tran 2n 25u
+meas tran i_avdd_pd_avg AVG i(VSENSE) FROM=9u TO=10u
+meas tran vout_hi_avg AVG v(VOUT_HI) FROM=20u TO=25u
+meas tran vout_hi_max MAX v(VOUT_HI) FROM=20u TO=25u
+meas tran vout_hi_min MIN v(VOUT_HI) FROM=20u TO=25u
+let vout_hi_ripple_v = vout_hi_max - vout_hi_min
+let clock_feedthrough_db = 20*log10(max(vout_hi_ripple_v, 1e-9) / 1.8)
+print i_avdd_pd_avg vout_hi_avg vout_hi_max vout_hi_min vout_hi_ripple_v clock_feedthrough_db
+quit
+.endc
+.end

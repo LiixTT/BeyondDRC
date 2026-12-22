@@ -1,0 +1,15 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+monotonic_32_codes_pvt,all_pvt,min,1,1,bool,Monotonic 32-code transfer ramp across PVT
+dnl_lsb_pvt,all_pvt,max,,0.6,LSB,Maximum differential nonlinearity across PVT
+inl_lsb_pvt,all_pvt,max,,0.5,LSB,Maximum integral nonlinearity across PVT
+zero_code_error_mv_pvt,all_pvt,max,,1.0,mV,Maximum zero-code output error across PVT
+full_scale_error_mv_pvt,all_pvt,max,,8.0,mV,Maximum full-scale code-31 output error across PVT
+offset_lsb_pvt,all_pvt,max,,0.25,LSB,Maximum best-fit linear offset error across PVT
+gain_error_pct_pvt,all_pvt,max,,1.0,pct,Maximum best-fit linear gain error across PVT
+settling_time_pvt,all_pvt,max,,5.0,ns,Worst-case major-carry transition settling time across PVT
+settling_end_error_lsb_pvt,all_pvt,max,,0.4,LSB,Maximum major-carry settled end error across PVT
+major_carry_excursion_lsb_pvt,all_pvt,max,,1.0,LSB,Maximum major-carry dynamic excursion across PVT
+major_carry_glitch_pvt,all_pvt,max,,0.05,V_ns,Maximum major-carry transition glitch impulse across PVT
+rise_fall_time_ns_pvt,all_pvt,max,,4.5,ns,Worst-case 10%-to-90% / 90%-to-10% major-carry transition time across PVT
+output_resistance_kohm_pvt,all_pvt,max,0.0,1.75,kOhm,Maximum Thevenin output resistance across codes and PVT
+power_uw_pvt,all_pvt,max,,1000.0,uW,Maximum average staircase power dissipation across PVT

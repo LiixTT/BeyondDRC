@@ -1,0 +1,76 @@
+* GM-R amplifier: differential AC response, OBE, CMRR (0-Ohm and 5-kOhm source impedance), PSRR, integrated input noise, DC offset, and DC power.
+.option sparse
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+VSS vss 0 0
+VDD vdd vss DC {supply} AC 0
+VIN_S vin_s vss DC {supply/2} AC 0.5 180
+VIP_S vip_s vss DC {supply/2} AC 0.5
+RSIN vin_s vin 1m noisy=0
+RSIP vip_s vip 1m noisy=0
+XDUT vcm vdd vin vip von vop vss gmr_degen
+VCM vcm vss {supply/2}
+CLP vop vss 1p
+CLN von vss 1p
+
+.control
+set noaskquit
+set num_threads=1
+op
+let power_w = abs(v(vdd)*i(vdd))+abs(v(vcm)*i(vcm))+abs(v(vin_s)*i(vin_s))+abs(v(vip_s)*i(vip_s))
+let offset_dc_v = abs(v(vop)-v(von))
+print power_w offset_dc_v
+option sparse
+ac dec 30 100k 11G
+let differential_gain_vv = mag(v(vop)-v(von))
+let v_ocm_vv = 0.5*mag(v(vop)+v(von))
+let obe_db = db(v_ocm_vv/differential_gain_vv)
+meas ac gain_1mhz_vv find differential_gain_vv at=1Meg
+meas ac bandwidth_hz when differential_gain_vv=0.7071067811865476*$&gain_1mhz_vv fall=1
+meas ac gain_45mhz_vv find differential_gain_vv at=45Meg
+meas ac gain_10ghz_vv find differential_gain_vv at=10G
+meas ac obe_1mhz_db find obe_db at=1Meg
+meas ac obe_45mhz_db find obe_db at=45Meg
+alter vin_s ac = [ 1 0 ]
+alter vip_s ac = [ 1 0 ]
+ac dec 20 100k 100Meg
+let cm_gain_vv = mag(v(vop)-v(von))
+meas ac cm_gain_1mhz_vv find cm_gain_vv at=1Meg
+meas ac cm_gain_45mhz_vv find cm_gain_vv at=45Meg
+alter rsin = 5000
+alter rsip = 5000
+alter vin_s ac = [ 0.5 180 ]
+alter vip_s ac = [ 0.5 0 ]
+ac dec 20 100k 100Meg
+let dm_gain_rsig_vv = mag(v(vop)-v(von))
+meas ac dm_gain_rsig_1mhz_vv find dm_gain_rsig_vv at=1Meg
+meas ac dm_gain_rsig_45mhz_vv find dm_gain_rsig_vv at=45Meg
+alter vin_s ac = [ 1 0 ]
+alter vip_s ac = [ 1 0 ]
+ac dec 20 100k 100Meg
+let cm_gain_rsig_vv = mag(v(vop)-v(von))
+meas ac cm_gain_rsig_1mhz_vv find cm_gain_rsig_vv at=1Meg
+meas ac cm_gain_rsig_45mhz_vv find cm_gain_rsig_vv at=45Meg
+alter rsin = 1m
+alter rsip = 1m
+alter vin_s ac = [ 0 0 ]
+alter vip_s ac = [ 0 0 ]
+alter vdd ac = [ 1 0 ]
+ac dec 20 100k 100Meg
+let ps_gain_vv = mag(v(vop)-v(von))
+meas ac ps_gain_1mhz_vv find ps_gain_vv at=1Meg
+meas ac ps_gain_45mhz_vv find ps_gain_vv at=45Meg
+alter vdd ac = [ 0 0 ]
+alter vin_s ac = [ 0.5 180 ]
+alter vip_s ac = [ 0.5 0 ]
+option sparse
+noise v(vop,von) VIP_S dec 10 100k 45Meg
+let input_noise_vrms = inoise_total
+print input_noise_vrms
+quit
+.endc
+.end

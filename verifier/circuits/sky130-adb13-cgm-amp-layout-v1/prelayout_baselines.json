@@ -1,0 +1,24 @@
+{
+  "metrics": {
+    "bandwidth:bw_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 35.28
+    },
+    "cmrr_psrr_obe_noise:inoise_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 94.0
+    },
+    "linearity:linearity_error_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "%",
+      "value": 6.61
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb13-cgm-amp-layout-v1"
+}

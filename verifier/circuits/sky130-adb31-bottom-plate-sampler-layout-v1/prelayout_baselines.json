@@ -1,0 +1,36 @@
+{
+  "metrics": {
+    "hold_isolation_and_reacquisition:capture": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV",
+      "value": 3.321
+    },
+    "representative_gain_error:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "%",
+      "value": 0.4367
+    },
+    "representative_sfdr:worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 82.94
+    },
+    "representative_stored_common_mode:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV",
+      "value": 16.3881
+    },
+    "representative_thd:worst": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "dB",
+      "value": -82.884
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb31-bottom-plate-sampler-layout-v1"
+}

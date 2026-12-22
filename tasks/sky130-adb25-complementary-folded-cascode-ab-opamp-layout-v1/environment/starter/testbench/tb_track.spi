@@ -1,0 +1,42 @@
+* Loaded rail-to-rail tracking, input range, and full-sweep static power.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/circuit.spi"
+.options sparse method=gear maxord=2 rshunt=1e12 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.temp 27
+.param supply=1.8
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref 20u
+VIN vinp vss PWL(0 0 {supply} {supply})
+RFB vout vinn 1m
+XAMP vss iref vdd vinn vinp vout complementary_folded_cascode_ab_opamp
+CL vout vss 4p
+RL vout vmid 10k
+VMID vmid vss {supply/2}
+
+.control
+set noaskquit
+tran 0.005 1.8
+let tracking_error_v = abs(v(vout)-v(vinp))
+let sweep_current_a = -vdd#branch
+let sweep_power_w = v(vdd)*sweep_current_a
+meas tran quiescent_current_a FIND sweep_current_a AT=0.9
+meas tran static_power_w FIND sweep_power_w AT=0.9
+print quiescent_current_a static_power_w
+meas tran track_error_band_v MAX tracking_error_v FROM=0.1 TO=1.7
+meas tran track_error_core_v MAX tracking_error_v FROM=0.2 TO=1.6
+meas tran output_low_v FIND v(vout) AT=0.1
+meas tran output_high_v FIND v(vout) AT=1.7
+meas tran tracking_power_w MAX sweep_power_w FROM=0 TO=1.8
+let input_common_mode_error_v = abs(v(vout)-v(vinp))
+meas tran icmr_error_at_zero_v FIND input_common_mode_error_v AT=0
+meas tran icmr_error_at_supply_v FIND input_common_mode_error_v AT=1.795
+meas tran icmr_max_error_v MAX input_common_mode_error_v FROM=0 TO=1.795
+if icmr_max_error_v > 0.02
+  meas tran icmr_low_cross_v WHEN input_common_mode_error_v=0.02 FALL=1
+  meas tran icmr_high_cross_v WHEN input_common_mode_error_v=0.02 RISE=1
+end
+print tracking_power_w
+quit
+.endc
+.end

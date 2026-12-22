@@ -1,0 +1,30 @@
+{
+  "metrics": {
+    "offset_cmrr_psrr_obe_noise:inoise_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 20.9
+    },
+    "sfdr_1m_11m_41m:worst_sfdr": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 82.651
+    },
+    "sfdr_1m_11m_41m:worst_sfdr__2": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 85.64
+    },
+    "sfdr_1m_11m_41m:worst_sfdr__3": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 69.722
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb08-buf-ppsf-bs-layout-v1"
+}

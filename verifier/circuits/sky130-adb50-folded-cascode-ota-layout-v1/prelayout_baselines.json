@@ -1,0 +1,48 @@
+{
+  "metrics": {
+    "closed_loop_settling:last_entry_max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "ns",
+      "value": 7.575
+    },
+    "pvt_gain_bandwidth:ugb_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 214.88
+    },
+    "pvt_input_noise:max": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 46.1
+    },
+    "representative_cmrr_psrr:cmrr_1khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 58.78
+    },
+    "representative_cmrr_psrr:cmrr_1mhz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 56.08
+    },
+    "representative_cmrr_psrr:cmrr_rsig_1mhz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 56.1
+    },
+    "representative_cmrr_psrr:psrr_1khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 50.18
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb50-folded-cascode-ota-layout-v1"
+}

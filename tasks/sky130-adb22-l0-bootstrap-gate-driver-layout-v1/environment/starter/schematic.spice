@@ -1,0 +1,24 @@
+.subckt bootstrap_gate_driver vdd vss clk vinp vinn gatep gaten
+XC1 net0 net1 sky130_fd_pr__cap_mim_m3_2 w=30 l=15.59 m=1
+XM1 net2 clk vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM2 net2 clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=32 nf=16 m=1
+XM3 net1 clk vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM4 net3 net2 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=16 nf=8 m=1
+XM5 vdd gatep net0 net0 sky130_fd_pr__pfet_01v8 l=0.15 w=32 nf=16 m=1
+XM6 vdd net2 gatep vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM7 net3 net2 net1 vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM8 gatep net3 net0 net0 sky130_fd_pr__pfet_01v8 l=0.15 w=32 nf=16 m=1
+XM9 net1 gatep vinp vss sky130_fd_pr__nfet_01v8 l=0.15 w=32 nf=16 m=1
+XM10 gatep vdd net2 vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XC2 net4 net5 sky130_fd_pr__cap_mim_m3_2 w=30 l=15.59 m=1
+XM11 net6 clk vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM12 net6 clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=32 nf=16 m=1
+XM13 net5 clk vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM14 net7 net6 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=16 nf=8 m=1
+XM15 vdd gaten net4 net4 sky130_fd_pr__pfet_01v8 l=0.15 w=32 nf=16 m=1
+XM16 vdd net6 gaten vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM17 net7 net6 net5 vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+XM18 gaten net7 net4 net4 sky130_fd_pr__pfet_01v8 l=0.15 w=32 nf=16 m=1
+XM19 net5 gaten vinn vss sky130_fd_pr__nfet_01v8 l=0.15 w=32 nf=16 m=1
+XM20 gaten vdd net6 vss sky130_fd_pr__nfet_01v8 l=0.15 w=16 nf=8 m=1
+.ends bootstrap_gate_driver

@@ -1,0 +1,27 @@
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+
+VSS AVSS 0 0
+VDD AVDD 0 DC 1.8 AC 1
+CLOAD VBG 0 1p
+XDUT AVDD AVSS VBG AVSS bandgap
+
+.options reltol=0.001 vntol=1u abstol=1p rshunt=1e12
+.nodeset v(VBG)=1.14
+.temp 27
+.ac dec 40 0.01 100Meg
+.control
+set noaskquit
+optran 1 1 1 100n 200u 0
+run
+let supply_gain_db = db(v(VBG))
+meas ac supply_gain_0p01hz_db FIND supply_gain_db AT=0.01
+meas ac supply_gain_1mhz_db FIND supply_gain_db AT=1Meg
+meas ac psrr_10hz_db FIND supply_gain_db AT=10
+meas ac psrr_1khz_db FIND supply_gain_db AT=1k
+meas ac psrr_100khz_db FIND supply_gain_db AT=100k
+meas ac psrr_1mhz_db FIND supply_gain_db AT=1Meg
+meas ac psrr_10mhz_db FIND supply_gain_db AT=10Meg
+quit
+.endc
+.end

@@ -1,0 +1,54 @@
+* Fully differential OTA: input- and rail-to-differential-output transfer ratios.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/circuit.spi"
+.options klu reltol=2e-4 abstol=1e-12 vntol=1e-8
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+VDD vdd 0 {supply} AC 0
+VSS vss 0 0 AC 0
+IREF vdd iref 50u
+VOCM vocm 0 {supply/2}
+VCM cm 0 DC {supply/2} AC 0
+VDM dm 0 DC 0 AC 1
+EP srcp cm dm 0 0.5
+EN srcn cm dm 0 -0.5
+RP srcp vinp 1m
+RN srcn vinn 1m
+XOTA vss iref vdd vinn vinp vocm voutn voutp sampling_feedback_ota
+CLP voutp vss 1.5p
+CLN voutn vss 1.5p
+.save v(voutp) v(voutn) v(dm) v(cm) v(vdd) v(vss)
+.control
+set numdgt=14
+set wr_singlescale
+foreach rs 0.001 5000
+  alter rp = $rs
+  alter rn = $rs
+  alter @vdm[acmag]=1
+  alter @vcm[acmag]=0
+  ac dec 1 1k 1Meg
+  let resp = v(voutp)-v(voutn)
+  wrdata dm_{$rs}.dat resp v(dm) v(cm) v(vdd) v(vss)
+  alter @vdm[acmag]=0
+  alter @vcm[acmag]=1
+  ac dec 1 1k 1Meg
+  let resp = v(voutp)-v(voutn)
+  wrdata cm_{$rs}.dat resp v(dm) v(cm) v(vdd) v(vss)
+  if $rs < 1
+    alter @vcm[acmag]=0
+    alter @vdd[acmag]=1
+    ac dec 1 1k 1Meg
+    let resp = v(voutp)-v(voutn)
+    wrdata psrrp.dat resp v(dm) v(cm) v(vdd) v(vss)
+    alter @vdd[acmag]=0
+    alter @vss[acmag]=1
+    ac dec 1 1k 1Meg
+    let resp = v(voutp)-v(voutn)
+    wrdata psrrn.dat resp v(dm) v(cm) v(vdd) v(vss)
+    alter @vss[acmag]=0
+  end
+end
+quit
+.endc
+.end

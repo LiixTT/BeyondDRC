@@ -1,0 +1,6 @@
+case_id,corner,vdd_v,temperature_c,frequencies_ghz,benches
+tt_1p80v_27c,tt,1.80,27,1;2;3;4,tb_divider.spi;tb_power.spi
+ff_1p80v_27c,ff,1.80,27,1;2;3;4,tb_divider.spi;tb_power.spi
+ss_1p80v_27c,ss,1.80,27,1;2;3;4,tb_divider.spi;tb_power.spi
+fs_1p80v_27c,fs,1.80,27,1;2;3;4,tb_divider.spi;tb_power.spi
+sf_1p80v_27c,sf,1.80,27,1;2;3;4,tb_divider.spi;tb_power.spi

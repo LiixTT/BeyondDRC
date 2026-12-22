@@ -1,0 +1,14 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+input_frequency_ghz,all_pvt,between,0.99,1.01,GHz,Input clock frequency across 5 corners
+output_frequency_ghz,all_pvt,between,0.495,0.505,GHz,Divided output frequency across 5 corners
+divide_ratio,all_pvt,between,1.98,2.02,ratio,Frequency division ratio fin/fout across 5 corners
+duty_cycle_pct,all_pvt,between,46.0,54.0,%,Output high and low duty cycle across 5 corners
+output_low_v,all_pvt,max,,0.36,V,Output low logic level across 5 corners
+output_high_v,all_pvt,min,1.44,,V,Output high logic level across 5 corners
+clock_to_output_delay_ps,all_pvt,between,0.0,550.0,ps,Rising and falling clock-to-output propagation delay across 5 corners
+c2q_skew_ps,all_pvt,max,0.0,65.0,ps,Rising vs falling clock-to-output delay skew |t_c2q_LH - t_c2q_HL| across 5 corners
+output_trise_ps,all_pvt,max,0.0,90.0,ps,Output 10%-90% rise time across 5 corners
+output_tfall_ps,all_pvt,max,0.0,50.0,ps,Output 90%-10% fall time across 5 corners
+edge_asymmetry_ps,all_pvt,max,0.0,50.0,ps,Output rise/fall transition asymmetry |trise - tfall| across 5 corners
+active_power_uw,all_pvt,max,0.0,900.0,uW,Active 1 GHz divide-by-2 supply power across 5 corners
+async_reset_low_delay_ps,all_pvt,max,0.0,120.0,ps,Asynchronous reset low propagation delay and post-release recovery across 5 corners

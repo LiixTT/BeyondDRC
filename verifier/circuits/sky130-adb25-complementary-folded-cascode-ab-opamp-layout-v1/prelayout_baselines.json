@@ -1,0 +1,60 @@
+{
+  "metrics": {
+    "pvt_input_noise:worst": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 68.58
+    },
+    "pvt_slew_rate:slew_worst": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "V/us",
+      "value": 1.779
+    },
+    "pvt_ugbw:worst": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 3.0421
+    },
+    "representative_cmrr:1khz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 99.11
+    },
+    "representative_cmrr:1mhz_rsig5k_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 53.89
+    },
+    "representative_cmrr:1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 51.69
+    },
+    "representative_psrr:10hz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 61.67
+    },
+    "representative_psrr:1mhz_worst": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 17.02
+    },
+    "representative_thd:fourier_thd_worst": {
+      "is_db": true,
+      "mode": "max",
+      "unit": "%",
+      "value": 0.00535
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb25-complementary-folded-cascode-ab-opamp-layout-v1"
+}

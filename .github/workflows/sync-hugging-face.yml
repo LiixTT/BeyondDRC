@@ -1,0 +1,30 @@
+name: Sync BeyondDRC to Hugging Face
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: beyonddrc-hugging-face
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'LiixTT/BeyondDRC' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Always use current main, even for a manual rerun of an older event.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - name: Mirror task packages and preserve the Hub dataset card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I .github/sync_hugging_face.py

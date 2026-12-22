@@ -1,0 +1,18 @@
+{
+  "metrics": {
+    "pvt_bandwidth:min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "MHz",
+      "value": 71.642
+    },
+    "pvt_dynamic_range:sdr_min": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 66.01
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb04-gmr-degenerated-diff-layout-v1"
+}

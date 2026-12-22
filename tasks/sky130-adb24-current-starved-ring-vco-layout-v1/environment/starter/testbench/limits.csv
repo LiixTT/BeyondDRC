@@ -1,0 +1,16 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+pvt_frequency_0p9v,all_pvt,between,9.0,25.0,MHz,"f(0.9V) in [9, 25] MHz across five PVT points"
+pvt_frequency_1p2v,all_pvt,min,20.0,,MHz,f(1.2V) >= 20 MHz across five PVT points
+pvt_tuning_ratio,all_pvt,min,1.50,,ratio,f(1.2V) / f(0.9V) >= 1.50 across five PVT points
+pvt_kvco_min,all_pvt,min,30.0,,MHz/V,KVCO_min >= 30 MHz/V with monotonic step frequencies across five PVT points
+pvt_kvco_linearity_ratio,all_pvt,max,,1.25,ratio,KVCO_max / KVCO_min <= 1.25 across five PVT points
+pvt_frequency_settling,all_pvt,max,0.0,0.0005,ratio,Frequency settling drift <= 0.05% across five PVT points
+pvt_duty_cycle,all_pvt,between,0.45,0.55,ratio,"Output duty cycle at 1.1V control in [45%, 55%] across five PVT points"
+pvt_startup,all_pvt,max,0.0,90.0,ns,Startup time to first rising half-supply crossing <= 90 ns
+pvt_output_low,all_pvt,max,0.0,0.10,VDD_fraction,Output low <= 0.10*VDD across five PVT points
+pvt_output_high,all_pvt,min,0.90,1.0,VDD_fraction,Output high >= 0.90*VDD across five PVT points
+pvt_output_slew,all_pvt,max,0.0,500.0,ps,Output 10%-90% rise time <= 0.5 ns and 90%-10% fall time <= 0.5 ns across five PVT points
+pvt_c2c_jitter,all_pvt,max,0.0,0.25,%,Steady-state cycle-to-cycle period jitter <= 0.25% across five PVT points
+pvt_power,all_pvt,max,0.0,230.0,uW,Average VDD power at 1.2V control
+supply_pushing,all_corners,max,0.0,100.0,pct_per_V,"Supply pushing <= 100%/V across tt, ss, ff at 27C"
+supply_ripple_mod,all_corners,max,0.0,10.0,%,"10 MHz 50 mVpk supply-ripple period modulation <= 10.0% across tt, ss, ff at 27C"

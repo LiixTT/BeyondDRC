@@ -1,0 +1,15 @@
+bench,deck,corners,supplies_v,temperatures_c,vcm_v,iref_ua,load
+ac,tb_ac.spi,tt,1.80,27,0.10|VDD/2|VDD-0.10,20,4pF || 1TOhm to VDD/2
+ac,tb_ac.spi,ff,1.98,-40,0.10|VDD/2|VDD-0.10,20,4pF || 1TOhm to VDD/2
+ac,tb_ac.spi,ss,1.62,125,0.10|VDD/2|VDD-0.10,20,4pF || 1TOhm to VDD/2
+track,tb_track.spi,tt,1.80,27,0..VDD,20,4pF || 10kOhm to VDD/2
+track,tb_track.spi,ff,1.98,-40,0..VDD,20,4pF || 10kOhm to VDD/2
+track,tb_track.spi,ss,1.62,125,0..VDD,20,4pF || 10kOhm to VDD/2
+step,tb_step.spi,tt,1.80,27,0.2<->VDD-0.2,20,4pF || 10kOhm to VDD/2
+noise,tb_noise.spi,tt,1.80,27,VDD/2,20,4pF || 10kOhm to VDD/2
+cmrr,tb_cmrr.spi,tt,1.80,27,VDD/2,20,4pF || 1TOhm to VDD/2
+psrr,tb_psrr.spi,tt,1.80,27,VDD/2,20,4pF || 1TOhm to VDD/2
+thd,tb_thd.spi,tt,1.80,27,VDD/2,20,4pF || 10kOhm to VDD/2
+discrete_power,tb_discrete_op.spi,tt,1.80,27,0.10|VDD/2|VDD-0.10,20,4pF || 10kOhm to VDD/2
+discrete_power,tb_discrete_op.spi,ff,1.98,-40,0.10|VDD/2|VDD-0.10,20,4pF || 10kOhm to VDD/2
+discrete_power,tb_discrete_op.spi,ss,1.62,125,0.10|VDD/2|VDD-0.10,20,4pF || 10kOhm to VDD/2

@@ -1,0 +1,21 @@
+.subckt cml_div2 vss iref vdd clkn clkp outn outp
+XM1 iref iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=5 nf=2
+XR1 vdd net0 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5.6 m=1
+XR2 vdd net1 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5.6 m=1
+XM2 net0 outn net2 vss sky130_fd_pr__nfet_01v8 l=0.15 w=4 nf=2
+XM3 net1 outp net2 vss sky130_fd_pr__nfet_01v8 l=0.15 w=4 nf=2
+XM4 net2 clkp net3 vss sky130_fd_pr__nfet_01v8 l=0.15 w=14 nf=2
+XM5 net0 net1 net4 vss sky130_fd_pr__nfet_01v8 l=0.15 w=5 nf=2
+XM6 net1 net0 net4 vss sky130_fd_pr__nfet_01v8 l=0.15 w=5 nf=2
+XM7 net4 clkn net3 vss sky130_fd_pr__nfet_01v8 l=0.15 w=14 nf=2
+XM8 net3 iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=12 nf=2
+XR3 vdd outp vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5.6 m=1
+XR4 vdd outn vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5.6 m=1
+XM9 outp net0 net5 vss sky130_fd_pr__nfet_01v8 l=0.15 w=4 nf=2
+XM10 outn net1 net5 vss sky130_fd_pr__nfet_01v8 l=0.15 w=4 nf=2
+XM11 net5 clkn net6 vss sky130_fd_pr__nfet_01v8 l=0.15 w=14 nf=2
+XM12 outp outn net7 vss sky130_fd_pr__nfet_01v8 l=0.15 w=5 nf=2
+XM13 outn outp net7 vss sky130_fd_pr__nfet_01v8 l=0.15 w=5 nf=2
+XM14 net7 clkp net6 vss sky130_fd_pr__nfet_01v8 l=0.15 w=14 nf=2
+XM15 net6 iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=12 nf=2
+.ends cml_div2

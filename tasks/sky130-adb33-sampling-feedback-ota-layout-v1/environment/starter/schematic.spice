@@ -1,0 +1,44 @@
+.subckt sampling_feedback_ota vss iref vdd vinn vinp vocm voutn voutp
+XRR0 net4 net8 vss sky130_fd_pr__res_high_po_5p73 w=5.73 l=4.2 m=1
+XRR3 net12 net5 vss sky130_fd_pr__res_high_po_5p73 w=5.73 l=4.2 m=1
+XMXMSOURCEP net11 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=1 m=1
+XMXMSOURCEN net2 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=1 m=1
+XMXMPCSOURCE net9 vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMXMPCDIO vpc vpc net9 vdd sky130_fd_pr__pfet_01v8 w=24 l=0.25 m=1
+XMXMPCASP net5 vpc net11 vdd sky130_fd_pr__pfet_01v8 w=24 l=0.25 m=1
+XMXMPCASN net4 vpc net2 vdd sky130_fd_pr__pfet_01v8 w=24 l=0.25 m=1
+XMXMPBP vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=1 m=1
+XMXMOBIASP vbpout vbpout vdd vdd sky130_fd_pr__pfet_01v8 w=12 l=0.5 m=1
+XMXMNCLOAD vcn vbp vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMXMLOAD_P voutp vbpout vdd vdd sky130_fd_pr__pfet_01v8 w=120 l=0.5 nf=24 m=1
+XMXMLOAD_N voutn vbpout vdd vdd sky130_fd_pr__pfet_01v8 w=120 l=0.5 nf=24 m=1
+XMXMCMMIRROR vcmfb net6 vdd vdd sky130_fd_pr__pfet_01v8 w=18 l=1 m=1
+XMXMCMDIO net6 net6 vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=1 m=1
+XMXMTAIL net3 iref vss vss sky130_fd_pr__nfet_01v8 w=48 l=1 m=1
+XMXMSINKP net7 vcmfb vss vss sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XMXMSINKN net10 vcmfb vss vss sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XMXMSECOND_P voutp net5 vss vss sky130_fd_pr__nfet_01v8 w=64 l=0.25 m=1
+XMXMSECOND_N voutn net4 vss vss sky130_fd_pr__nfet_01v8 w=64 l=0.25 m=1
+XMXMREF iref iref vss vss sky130_fd_pr__nfet_01v8 w=16 l=1 m=1
+XMXMPCBIAS vpc iref vss vss sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XMXMOBIASN vbpout iref vss vss sky130_fd_pr__nfet_01v8 w=16 l=1 m=1
+XMXMNCSOURCE net0 iref vss vss sky130_fd_pr__nfet_01v8 w=8 l=1 m=1
+XMXMNCDIO vcn vcn net0 vss sky130_fd_pr__nfet_01v8 w=4 l=0.25 m=1
+XMXMNCASP net5 vcn net7 vss sky130_fd_pr__nfet_01v8 w=4 l=0.25 m=1
+XMXMNCASN net4 vcn net10 vss sky130_fd_pr__nfet_01v8 w=4 l=0.25 m=1
+XMXMNBP vbp iref vss vss sky130_fd_pr__nfet_01v8 w=16 l=1 m=1
+XMXMINP net11 vinp net3 vss sky130_fd_pr__nfet_01v8 w=192 l=1 nf=24 m=1
+XMXMINN net2 vinn net3 vss sky130_fd_pr__nfet_01v8 w=192 l=1 nf=24 m=1
+XMXMCMTAIL net1 iref vss vss sky130_fd_pr__nfet_01v8 w=16 l=1 m=1
+XMXMCMSENSE vcmfb net13 net1 vss sky130_fd_pr__nfet_01v8 w=20 l=0.5 m=1
+XMXMCMREF net6 vocm net1 vss sky130_fd_pr__nfet_01v8 w=20 l=0.5 m=1
+XMXMCMNDIO vcmfb vcmfb vss vss sky130_fd_pr__nfet_01v8 w=2 l=1 m=1
+XCC0 net12 voutp sky130_fd_pr__cap_mim_m3_1 w=30 l=30 m=1
+XCC1 net8 voutn sky130_fd_pr__cap_mim_m3_1 w=30 l=30 m=1
+XCC2 voutp net13 sky130_fd_pr__cap_mim_m3_1 w=7 l=7 m=1
+XCC3 net13 voutn sky130_fd_pr__cap_mim_m3_1 w=7 l=7 m=1
+XRR6 net15 net13 vss sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=8.57 m=1
+XRR1 net13 net14 vss sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=8.57 m=1
+XRR5 voutp net15 vss sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=8.57 m=1
+XRR4 net14 voutn vss sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=8.57 m=1
+.ends sampling_feedback_ota

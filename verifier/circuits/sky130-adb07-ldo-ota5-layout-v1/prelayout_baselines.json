@@ -1,0 +1,90 @@
+{
+  "metrics": {
+    "closed_loop_zout:zout_100khz": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mOhm",
+      "value": 282.291
+    },
+    "closed_loop_zout:zout_1khz": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mOhm",
+      "value": 274.229
+    },
+    "closed_loop_zout:zout_peak": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mOhm",
+      "value": 402.428
+    },
+    "dc_line_and_load_regulation:line_reg": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV/V",
+      "value": 5.934
+    },
+    "dc_line_and_load_regulation:load_reg": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV/mA",
+      "value": 0.397
+    },
+    "dropout:dropout": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV",
+      "value": 259.602
+    },
+    "line_transient:excursion": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV",
+      "value": 10.9
+    },
+    "load_transient:excursion": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "mV",
+      "value": 9.426
+    },
+    "loop_stability:ugb_min": {
+      "is_db": false,
+      "mode": "min",
+      "unit": "kHz",
+      "value": 58.953
+    },
+    "psrr_and_output_noise:noise": {
+      "is_db": false,
+      "mode": "max",
+      "unit": "uVrms",
+      "value": 98.804
+    },
+    "psrr_and_output_noise:psrr_100hz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 47.838
+    },
+    "psrr_and_output_noise:psrr_100khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 46.376
+    },
+    "psrr_and_output_noise:psrr_1khz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 47.838
+    },
+    "psrr_and_output_noise:psrr_1mhz": {
+      "is_db": true,
+      "mode": "min",
+      "unit": "dB",
+      "value": 27.118
+    }
+  },
+  "schema_version": "prelayout_baselines.v1",
+  "task_id": "sky130-adb07-ldo-ota5-layout-v1"
+}

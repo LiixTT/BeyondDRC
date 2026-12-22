@@ -1,0 +1,11 @@
+case_id,metric,unit,minimum,maximum
+nominal_tt_1p80v_27c,all_postlayout_electrical_checks_pass,flag,1,1
+all_11_pvt,sdr_db,dB,65.0,
+all_11_pvt,minimum_midtrack_vgs_ratio,V/V,0.75,
+all_11_pvt,positive_retained_gain,V/V,0.90,
+all_11_pvt,negative_retained_gain,V/V,0.90,
+all_11_pvt,vgs_droop_v,V,,0.12
+all_11_pvt,pedestal_error_v,V,,0.075
+all_11_pvt,diff_pedestal_mismatch_v,V,,0.020
+all_11_pvt,hold_feedthrough_db,dB,,-48.0
+all_11_pvt,average_power_w,W,0.0,0.0004

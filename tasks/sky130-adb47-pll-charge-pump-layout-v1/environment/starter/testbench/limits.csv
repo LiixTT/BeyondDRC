@@ -1,0 +1,21 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+all_postlayout_electrical_checks_pass,all_pvt,min,1,1,bool,All task post-layout electrical signoff checks pass
+up_current_min_a,dc_5pvt,min,4.75e-05,5.25e-05,A,Minimum UP current over 0.45..1.15V compliance
+up_current_max_a,dc_5pvt,max,4.75e-05,5.25e-05,A,Maximum UP current over 0.45..1.15V compliance
+dn_current_min_a,dc_5pvt,min,4.75e-05,5.25e-05,A,Minimum DN current over 0.45..1.15V compliance
+dn_current_max_a,dc_5pvt,max,4.75e-05,5.25e-05,A,Maximum DN current over 0.45..1.15V compliance
+up_flatness_fraction,dc_5pvt,max,,0.005,ratio,UP current compliance flatness over 0.45..1.15V
+dn_flatness_fraction,dc_5pvt,max,,0.005,ratio,DN current compliance flatness over 0.45..1.15V
+up_dn_mismatch_core_max,dc_5pvt,max,,0.005,ratio,Pointwise UP/DN current mismatch over 0.45..1.15V
+up_dn_mismatch_full_max,dc_5pvt,max,,0.15,ratio,Pointwise UP/DN current mismatch over extended 0.30..1.50V
+off_leakage_max_a,dc_5pvt,max,,1.5e-08,A,Off-state output leakage over 0.30..1.35V
+both_net_current_max_a,dc_5pvt,max,,5e-07,A,Both-high net output current over 0.45..1.15V
+charge_10ns_error_fraction,pulse_3pvt,max,,0.05,ratio,10ns pulse delivered charge error vs DC current
+narrow_1ns_error_fraction,pulse_3pvt,max,,0.35,ratio,1ns narrow pulse delivered charge error vs 0.1*Q10
+pulse_charge_mismatch_10ns,pulse_3pvt,max,,0.05,ratio,UP vs DN 10ns delivered charge mismatch abs(Q_UP-Q_DN)/(50uA*10ns)
+pulse_charge_mismatch_1ns,pulse_3pvt,max,,0.30,ratio,UP vs DN 1ns delivered charge mismatch abs(Q_UP-Q_DN)/(50uA*1ns)
+overlap_charge_c,pulse_3pvt,max,,2e-14,C,Simultaneous UP+DN 10ns overlap net charge
+pedestal_v,pulse_3pvt,max,,0.01,V,"Charge-derived pedestal metric max(abs(Q_ped_UP),abs(Q_ped_DN),Q_overlap)/2pF with VOUT clamped at 0.9V"
+turn_on_s,pulse_3pvt,max,,5e-10,s,Turn-on delay from rising-edge start to 90% plateau current
+turn_off_s,pulse_3pvt,max,,5e-11,s,Turn-off delay from 200ps falling-edge end to 5% plateau current (clipped at zero)
+power_avg_w,pulse_3pvt,max,,0.0004,W,Average supply power during pulse bench

@@ -1,0 +1,9 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+pvt_reference_voltage,all_pvt,between,1.05,1.35,V,Bandgap reference DC voltage across PVT
+pvt_temperature_drift,all_pvt,max,0.0,40.0,ppm/C,Box-method temperature drift over -40..85 C across PVT
+pvt_extended_temperature_drift,all_pvt,max,0.0,70.0,ppm/C,Extended box-method drift; TT uses six independent OPs normalized to V27 and 165 C
+pvt_low_frequency_supply_gain,all_pvt,max,,-50.0,dB,Low-frequency supply gain (<= -60 dB at nominal TT)
+pvt_midband_supply_gain,all_pvt,max,,-25.0,dB,Midband supply gain at 1 kHz (<= -45 dB) and 100 kHz (<= -25 dB) across PVT
+pvt_one_megahertz_supply_gain,all_pvt,max,,-30.0,dB,1 MHz supply gain across PVT
+pvt_startup_accuracy,all_pvt,max,,0.0025,ratio,Transient startup settling error relative to DC VBG
+pvt_startup_window_pp,all_pvt,max,,5,mV,Bandgap startup ripple: peak-to-peak VBG over 90 to 100 us

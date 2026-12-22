@@ -1,0 +1,146 @@
+.subckt ring_amp8 vss vdd vinp vinn voutp voutn ibias bn1 net4 net5 net7 net11 net13
+XM1 net8 net42 net10 vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=1 m=1
+XM2 net10 net13 vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=1 m=1
+XM3 voutp net111 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.8 nf=1 m=1
+XM4 net111 net7 vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=2 m=1
+XM5 bn1 bn1 vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=5 m=1
+XM6 net0 bn1 vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=5 m=1
+XM7 net0 net3 vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=1 m=1
+XM8 net112 net42 net111 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM9 net112 net42 net111 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM10 net112 net42 net111 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM11 net112 net42 net111 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM12 net0 net4 vss vss sky130_fd_pr__nfet_01v8 w=5 l=0.4 nf=1 m=1
+XM13 net42 net42 net1 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM14 net42 net42 net1 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM15 net42 net42 net1 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM16 net42 net42 net1 vss sky130_fd_pr__nfet_01v8 w=5 l=0.2 nf=1 m=1
+XM17 net1 net1 vss vss sky130_fd_pr__nfet_01v8 w=40 l=0.2 nf=8 m=1
+XM18 net113 bn1 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.4 nf=1 m=1
+XM19 voutn net10 vss vss sky130_fd_pr__nfet_01v8 w=1 l=0.8 nf=1 m=1
+XM20 net114 net115 net0 vss sky130_fd_pr__nfet_01v8 w=50 l=0.6 nf=10 m=1
+XM21 net116 net6 net0 vss sky130_fd_pr__nfet_01v8 w=50 l=0.6 nf=10 m=1
+XM22 voutn net8 vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.8 nf=1 m=1
+XM23 net8 net11 vdd vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=4 m=1
+XM24 net10 net113 net8 vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=4 m=1
+XM25 voutp net112 vdd vdd sky130_fd_pr__pfet_01v8 w=1 l=0.8 nf=1 m=1
+XM26 bn1 ibias vdd vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=5 m=1
+XM27 ibias ibias vdd vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=5 m=1
+XM28 net114 ibias vdd vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=5 m=1
+XM29 net111 net113 net112 vdd sky130_fd_pr__pfet_01v8 w=20 l=0.2 nf=4 m=1
+XM30 net42 ibias vdd vdd sky130_fd_pr__pfet_01v8 w=4 l=0.4 nf=1 m=1
+XM31 net113 net113 net2 vdd sky130_fd_pr__pfet_01v8 w=20 l=0.2 nf=4 m=1
+XM32 net2 net2 vdd vdd sky130_fd_pr__pfet_01v8 w=40 l=0.2 nf=8 m=1
+XM33 net112 net5 vdd vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=4 m=1
+XM34 net116 ibias vdd vdd sky130_fd_pr__pfet_01v8 w=20 l=0.4 nf=5 m=1
+XC1 net115 voutp sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=1
+XC2 net6 voutn sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=1
+XC3 net115 vinn sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=8
+XC4 net6 vinp sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=8
+XC5 net13 net116 sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=1
+XC6 net11 net116 sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=1
+XC7 net4 voutn sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=5
+XC8 net4 voutp sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=5
+XC9 net7 net114 sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=1
+XC10 net5 net114 sky130_fd_pr__cap_mim_m3_1 w=4 l=11.85 m=1
+XR1 net110 net92 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR2 net109 net110 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR3 net108 net109 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR4 net107 net108 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR5 net106 net107 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR6 net105 net106 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR7 net104 net105 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR8 net103 net104 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR9 net102 net103 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR10 net91 net102 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR11 net101 net62 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR12 net100 net101 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR13 net99 net100 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR14 net98 net99 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR15 net97 net98 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR16 net96 net97 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR17 net95 net96 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR18 net94 net95 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR19 net93 net94 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR20 net92 net93 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR21 net90 net91 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR22 net89 net90 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR23 net88 net89 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR24 net87 net88 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR25 net86 net87 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR26 net85 net86 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR27 net84 net85 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR28 net83 net84 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR29 net82 net83 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR30 net81 net82 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR31 net80 net81 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR32 net77 net78 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR33 net79 net80 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR34 net78 net79 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR35 net76 net77 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR36 net75 net76 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR37 net74 net75 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR38 net73 net74 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR39 net72 net73 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR40 net64 net72 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR41 net3 net71 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR42 net71 net70 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR43 net70 net69 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR44 net69 net68 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR45 net68 net67 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR46 net67 net66 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR47 net66 net65 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR48 net65 net63 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR49 net63 net64 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR50 net61 net32 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR51 net60 net61 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR52 net59 net60 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR53 net58 net59 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR54 net57 net58 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR55 net56 net57 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR56 net55 net56 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR57 net54 net55 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR58 net53 net54 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR59 net52 net53 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR60 net51 net52 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR61 net50 net51 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR62 net49 net50 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR63 net48 net49 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR64 net47 net48 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR65 net46 net47 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR66 net45 net46 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR67 net44 net45 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR68 net43 net44 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR69 net3 net43 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR70 net41 net22 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR71 net40 net41 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR72 net39 net40 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR73 net38 net39 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR74 net37 net38 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR75 net36 net37 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR76 net35 net36 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR77 net34 net35 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR78 net33 net34 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR79 net32 net33 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR80 net31 net21 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR81 net28 net29 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR82 net30 net31 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR83 net29 net30 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR84 net27 net28 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR85 net26 net27 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR86 net25 net26 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR87 net24 net25 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR88 net23 net24 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR89 net22 net23 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR90 net21 net20 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR91 net20 net19 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR92 net19 net18 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR93 net18 net17 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR94 net17 net16 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR95 net16 net15 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR96 net15 net14 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR97 net14 net9 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR98 net9 net12 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR99 net114 net62 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+XR100 net12 net116 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=57.3 m=1
+.ends ring_amp8
