@@ -10,7 +10,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'docs/site/compare-pr
   const page=await browser.newPage({viewport:{width:1600,height:1200},deviceScaleFactor:1});
   await page.goto((process.argv[2]||'http://127.0.0.1:8768/')+'#/method');
   await page.waitForFunction(()=>typeof RUNS!=='undefined'&&typeof compareCandidates==='function');
-  const items=await page.evaluate(()=>[...SCORED,...compareCandidates({all:true})].filter(t=>t.geometry||t.geometry_status==='available').flatMap(t=>[{key:'ref:'+t.id,task:t.id,kind:'ref',gds:t.gds_sha256},{key:'rnl:'+t.id,task:t.id,kind:'rnl',netlist:t.netlist_sha256,netlistText:t.netlist}]).concat(RUNS.filter(r=>(r.geometry||r.geometry_assets?.length)&&r.variant==='general').map(r=>({key:'run:'+r.id,task:r.task,kind:'run',id:r.id,gds:r.gds_sha256}))));
+  const items=await page.evaluate(()=>compareCandidates({all:true}).filter(t=>t.geometry||t.geometry_status==='available').flatMap(t=>[{key:'ref:'+t.id,task:t.id,kind:'ref',gds:t.gds_sha256},{key:'rnl:'+t.id,task:t.id,kind:'rnl',netlist:t.netlist_sha256,netlistText:t.netlist}]).concat(RUNS.filter(r=>(r.geometry||r.geometry_assets?.length)&&r.variant==='general').map(r=>({key:'run:'+r.id,task:r.task,kind:'run',id:r.id,gds:r.gds_sha256}))));
   const previous=JSON.parse(fs.readFileSync(path.join(root,'docs/site/compare-previews.js'),'utf8').replace(/^window.ALB_COMPARE_PREVIEWS = /,'').replace(/;\s*$/,''));
   const manifest={theme:'dark-contrast-v1',rnlTheme:'bright-v2',schema:'analog-layout.compare-png.v1',renderer:'website geometry / high-contrast dark RNL SVG, frozen to PNG',entries:{}};
   fs.mkdirSync(out,{recursive:true});
@@ -20,7 +20,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'docs/site/compare-pr
    const name=crypto.createHash('sha256').update((item.kind==='rnl'?'dark-rnl-bright-v2:':'dark-contrast-v1:')+item.key+':'+(item.gds||item.netlist)).digest('hex').slice(0,24);
    let png,thumbnail,meta;
    if(item.kind==='rnl'){
-    await page.evaluate(({task})=>{let t=taskById(task)||compareCandidates({all:true}).find(t=>t.id===task);document.querySelector('#png-export')?.remove();let host=document.createElement('div');host.id='png-export';host.style.cssText='position:fixed;inset:0 auto auto 0;width:1400px;height:1000px;background:#000000;z-index:99999';host.innerHTML=window.ALB_RNL_VIEWER.rnlThumbnail(t,{dark:true});document.body.append(host);},item);
+    await page.evaluate(({task})=>{let t=evaluationTaskById(task);document.querySelector('#png-export')?.remove();let host=document.createElement('div');host.id='png-export';host.style.cssText='position:fixed;inset:0 auto auto 0;width:1400px;height:1000px;background:#000000;z-index:99999';host.innerHTML=window.ALB_RNL_VIEWER.rnlThumbnail(t,{dark:true});document.body.append(host);},item);
     await page.waitForFunction(()=>document.querySelector('#png-export [data-rnl-state="ready"]'),{},{timeout:60000});
     await page.evaluate(()=>{const svg=document.querySelector('#png-export svg');svg.style.cssText='width:1400px;height:1000px;display:block';
      // Thicker vector strokes survive thumbnail downsampling; lift colored text
@@ -42,7 +42,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'docs/site/compare-pr
      if(item.kind==='run'){
       source=runById(item.id);if(!source.geometry&&source.geometry_assets?.length){await loadRunGeometry(source);}
       L=runLayout(source);
-     }else{source=taskById(item.task)||compareCandidates({all:true}).find(t=>t.id===item.task);if(!source.geometry){source.geometry=await window.ALB_CANDIDATE_VIEW.loadGeometry(source);window.ALB_CANDIDATE_VIEW.layout(source,source.geometry);}L=refLayout(source);}
+     }else{source=evaluationTaskById(item.task);if(!source.geometry){source.geometry=await window.ALB_CANDIDATE_VIEW.loadGeometry(source);window.ALB_CANDIDATE_VIEW.layout(source,source.geometry);}L=refLayout(source);}
      if(!L)throw Error('Missing geometry '+item.key);
      // Preserve the dark palette's layer hues, lifting midtones and fine strokes.
      // Export-only settings leave interactive viewers unchanged.
