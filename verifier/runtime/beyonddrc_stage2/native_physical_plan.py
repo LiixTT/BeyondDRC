@@ -50,7 +50,7 @@ def official_passive_sources(bindings, pdk_root):
 
 def automatic_execution_inputs(context, bound_path, native, bindings, substrate_fields):
     """Produce extraction-proven EM branch geometry and terminal binding maps."""
-    from beyonddrc_stage2.protocol_v1_1_acquisition import branch_geometry_context, em_extraction_context
+    from beyonddrc_stage2.physical_acquisition import branch_geometry_context, em_extraction_context
     from beyonddrc_stage2.native_perturbation_adapter import digest
 
     geometry_context = branch_geometry_context(context, {}, context['rcx'])

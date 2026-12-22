@@ -26,7 +26,7 @@ import time
 import traceback
 import uuid
 
-from beyonddrc_stage2 import protocol_v1 as protocol
+from beyonddrc_stage2 import electrical_response as protocol
 from beyonddrc_stage2.sim_runtime import (
     CombinedCancelEvent, StaleEpochPreempted, check_epoch_cancelled, epoch_cancel_scope,
     start_context_thread, subprocess_poll_scope,
@@ -5445,7 +5445,7 @@ def _run_yield_lifetime_corners(
         analyze_gds_em_with_real_currents, automatic_em_bindings, parse_pex_subckt,
         public_em_data, temperature_audit,
     )
-    from beyonddrc_stage2.protocol_v1_1_acquisition import branch_geometry_context
+    from beyonddrc_stage2.physical_acquisition import branch_geometry_context
     from beyonddrc_stage2.runtime_helpers import SWITCHING, timed_probe, write_json
 
     current_context = branch_geometry_context(context, adapter_plan, source_path)

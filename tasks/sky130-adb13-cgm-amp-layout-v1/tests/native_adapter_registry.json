@@ -168,7 +168,7 @@
         "csv_has_concrete_pvt": true
       },
       "schedule_authority": "frozen characterize.py execution schedule",
-      "contract_sha256": "a462a56d6c04c48887bf7163313f37a4644f775ed8c1c8c36874f26566cab64c",
+      "contract_sha256": "fca4e9e8c7e6d0066f841e7358620da4f5354275abd1a7c89c3906d82caff3ad",
       "conditions_sha256": "a80ebecb08c41eaf5b015d4bc9ff07f88bffea28eac8f656e899b4564c2f765a",
       "limits_sha256": "126fbcd092b4e7380b61d05d66169d5603a8b807058c99ac64d1b91622f4d2a1",
       "flags": [

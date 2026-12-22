@@ -13,7 +13,7 @@ from pathlib import Path
 import re
 import uuid
 
-from . import protocol_v1 as protocol
+from . import electrical_response as protocol
 
 STATUSES = ("measured", "partial", "not_applicable", "fail_closed")
 SWITCHING = {"adb14", "adb15", "adb22", "adb24", "adb31", "adb42", "adb45"}
