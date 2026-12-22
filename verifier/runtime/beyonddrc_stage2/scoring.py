@@ -11,11 +11,8 @@ Implements Equations (1)-(4) and Appendix C of the BeyondDRC specification:
   - Channels 3-5 (Sub3D, Grad3, WPE): Direct physical-stress worst-case
     contract-aligned cost B_cost with FINAL Rules A-E:
       * [0, MAX] single-sided bounds treated as max-only;
-      * adb47 up_dn_mismatch_core deadzone/scale floor = 0.02;
-      * adb36 omits redundant vos_diff_v;
-      * 1e-6 relative deadzone on adverse drift;
-      * boolean/flag gates omitted from continuous stress comparison;
-      * SCALED CSV/JSON unit deduplication (adb09/adb16/adb33).
+      * apply task-specific exclusions and scale floors;
+      * SCALED CSV/JSON unit deduplication.
     Materiality gate tau = 10% on the worse layout's drift relative to
     max(|M0 - center|, width), 1% relative cost-difference tie guard (eps=0.01),
     Pareto aggregation across metrics within each channel and across all 5
@@ -23,6 +20,7 @@ Implements Equations (1)-(4) and Appendix C of the BeyondDRC specification:
 """
 from __future__ import annotations
 
+from .task_policy import policy
 from collections import defaultdict
 import math
 from typing import Any
@@ -61,30 +59,7 @@ CHANNEL_AMPS = {
 BOOLEAN_FLAG_METRICS = frozenset({
     "all_postlayout_electrical_checks_pass",
     "complete_signoff",
-    "monotonic_32_codes_pvt",
 })
-
-# Exact same-name CSV/JSON metric unit scales verified against structured sources.
-SCALED_UNITS: dict[str, dict[str, tuple[str, str, float]]] = {
-    "adb09": {
-        "target_tone_vpp": ("mVpp", "Vpp", 0.001),
-    },
-    "adb16": {
-        "input_noise_vrms": ("uVrms", "Vrms", 1e-6),
-        "output_common_mode_error_v": ("mV", "V", 0.001),
-        "power_w": ("mW", "W", 0.001),
-        "settling_error_fraction": ("%", "ratio", 0.01),
-        "settling_static_error_v": ("mV", "V", 0.001),
-        "settling_time_s": ("ns", "s", 1e-9),
-        "ugb_hz": ("MHz", "Hz", 1e6),
-    },
-    "adb33": {
-        "cmfb_residual_20ns_v": ("mV", "V", 0.001),
-        "cmfb_residual_100ns_v": ("mV", "V", 0.001),
-        "output_noise_vrms": ("uVrms", "Vrms", 1e-6),
-        "power_w": ("mW", "W", 0.001),
-    },
-}
 
 UNIT_BY_SUFFIX: dict[str, str] = {
     "v": "V", "w": "W", "a": "A", "s": "s", "hz": "Hz", "mv": "mV", "ua": "uA",
@@ -93,9 +68,7 @@ UNIT_BY_SUFFIX: dict[str, str] = {
     "uvrms": "uVrms", "deg": "deg", "pct": "%", "lsb": "LSB", "kohm": "kOhm",
     "percent": "%", "ratio": "ratio", "fraction": "ratio", "v_per_us": "V/us",
     "v_us": "V/us", "v_ns": "V*ns", "ppm_per_c": "ppm/°C", "mhz_per_v": "MHz/V",
-    "pct_per_v": "%/V", "v_at_30ma": "V", "duty_cycle": "ratio",
-    "ugbw_min_ratio_max": "ratio", "up_dn_mismatch_core": "ratio",
-    "up_dn_mismatch_full": "ratio",
+    "pct_per_v": "%/V", "duty_cycle": "ratio",
 }
 
 
@@ -212,13 +185,14 @@ def describe_spec(circuit: str, spec: Any) -> dict[str, Any] | None:
     if (
         spec.kind == "boolean_gate"
         or name in BOOLEAN_FLAG_METRICS
+        or name in policy(circuit).get("boolean_metrics", ())
         or str(spec.unit).lower() in ("flag", "bool")
-        or (circuit == "adb36" and name == "vos_diff_v")
+        or (name in policy(circuit).get("omit_metrics", ()))
     ):
         return None
     lo, hi = spec.lower, spec.upper
-    if circuit == "adb47" and name in ("up_dn_mismatch_core", "up_dn_mismatch_core_max"):
-        hi = 0.02
+    if name in policy(circuit).get("upper_limits", {}):
+        hi = policy(circuit)["upper_limits"][name]
     side = "max" if upper_only(lo, hi) else spec.direction
     target = (lo + hi) / 2.0 if side == "band" else None
     ratio_kind = (
@@ -227,13 +201,13 @@ def describe_spec(circuit: str, spec: Any) -> dict[str, Any] | None:
     )
     factor = 1.0
     label = spec.unit
-    if name in SCALED_UNITS.get(circuit, {}):
-        csv_unit, target_label, mult = SCALED_UNITS[circuit][name]
+    if name in policy(circuit).get("scaled_units", {}):
+        csv_unit, target_label, mult = policy(circuit)["scaled_units"][name]
         if spec.key.startswith("limits:") and spec.unit == csv_unit:
             factor = mult
             label = target_label
     if not label:
-        label = _infer_unit(name)
+        label = policy(circuit).get("units", {}).get(name) or _infer_unit(name)
     center = (lo + hi) / 2.0 if side == "band" else 0.0
     width = (hi - lo) / 2.0 if side == "band" else abs(lo if side == "min" else hi)
     return {
@@ -260,10 +234,11 @@ def calibrate_final_loss(circuit: str, spec: Any, p: dict[str, Any], amp: float)
     flag = (
         spec.kind == "boolean_gate"
         or spec.metric in BOOLEAN_FLAG_METRICS
+        or spec.metric in policy(circuit).get("boolean_metrics", ())
         or str(spec.unit).lower() in ("bool", "flag")
     )
-    omit = circuit == "adb36" and spec.key.split(":")[-1].split(".")[-1] == "vos_diff_v"
-    align = circuit == "adb47" and spec.metric in ("up_dn_mismatch_core", "up_dn_mismatch_core_max")
+    omit = spec.key.split(":")[-1].split(".")[-1] in policy(circuit).get("omit_metrics", ())
+    align = spec.metric in policy(circuit).get("upper_limits", {})
     is_upper = upper_only(spec.lower, spec.upper)
     if spec.kind in ("boolean_gate", "sign_gate", "gate"):
         return None if flag else original
@@ -280,7 +255,7 @@ def calibrate_final_loss(circuit: str, spec: Any, p: dict[str, Any], amp: float)
         x_eval = x
         bound = spec.lower if spec.direction == "min" or (spec.direction == "band" and y < x) else spec.upper
     if is_upper or align:
-        hi = 0.02 if align else float(spec.upper)
+        hi = policy(circuit)["upper_limits"][spec.metric] if align else float(spec.upper)
         diff = max(0.0, y - x_eval)
         if diff == 0.0:
             loss = 0.0

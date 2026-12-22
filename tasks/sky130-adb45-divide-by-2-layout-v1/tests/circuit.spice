@@ -1,0 +1,46 @@
+* 1 GHz Transmission-Gate Master-Slave DFF Divide-by-2 (Hastings Ch. 12 & Ex. 14.8 flattened uniform-Wf edition)
+* Top subcircuit: divide_by_2 clk reset vdd vss clkout
+* All 16 PMOS devices have uniform finger width Wf_P = 2.4um; all 16 NMOS devices have Wf_N = 1.2um.
+.subckt divide_by_2 clk reset vdd vss clkout
+* Complementary clock buffer chain (clk -> ckb -> cki)
+XCLK0_P ckb clk vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=7.2 nf=3
+XCLK0_N ckb clk vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=3.6 nf=3
+XCLK1_P cki ckb vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=7.2 nf=3
+XCLK1_N cki ckb vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=3.6 nf=3
+
+* 3-stage inverting divide-by-2 feedback chain (qstate -> f1 -> f2 -> d)
+XFB1_P f1 qstate vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2.4 nf=1
+XFB1_N f1 qstate vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1.2 nf=1
+XFB2_P f2 f1 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2.4 nf=1
+XFB2_N f2 f1 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1.2 nf=1
+XFB3_P d f2 vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2.4 nf=1
+XFB3_N d f2 vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1.2 nf=1
+
+* Master latch (transmission gate XTGM + forward inverter XI0 + feedback inverter XI1 + keeper XTGF)
+XTGM_N d ckb mm vss sky130_fd_pr__nfet_01v8 l=0.15 w=2.4 nf=2
+XTGM_P d cki mm vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4.8 nf=2
+XI0_P mmb mm vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2.4 nf=1
+XI0_N mmb mm vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1.2 nf=1
+XI1_P mfb mmb vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2.4 nf=1
+XI1_N mfb mmb vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1.2 nf=1
+XTGF_N mfb cki mm vss sky130_fd_pr__nfet_01v8 l=0.15 w=2.4 nf=2
+XTGF_P mfb ckb mm vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4.8 nf=2
+
+* Slave latch with active-high asynchronous reset (XTGS + NOR2 XNQ + feedback inverter XI2 + keeper XTGB)
+XTGS_N mmb cki sm vss sky130_fd_pr__nfet_01v8 l=0.15 w=2.4 nf=2
+XTGS_P mmb ckb sm vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4.8 nf=2
+XNQ_P0 pmid sm vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=9.6 nf=4
+XNQ_P1 qstate reset pmid vdd sky130_fd_pr__pfet_01v8 l=0.15 w=9.6 nf=4
+XNQ_N0 qstate sm vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2.4 nf=2
+XNQ_N1 qstate reset vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=9.6 nf=8
+XI2_P sfb qstate vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=2.4 nf=1
+XI2_N sfb qstate vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=1.2 nf=1
+XTGB_N sfb ckb sm vss sky130_fd_pr__nfet_01v8 l=0.15 w=2.4 nf=2
+XTGB_P sfb cki sm vdd sky130_fd_pr__pfet_01v8 l=0.15 w=4.8 nf=2
+
+* Duty-cycle-balanced output buffer chain (qstate -> qb -> clkout)
+XBUF0_P qb qstate vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=7.2 nf=3
+XBUF0_N qb qstate vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=2.4 nf=2
+XBUF1_P clkout qb vdd vdd sky130_fd_pr__pfet_01v8 l=0.15 w=9.6 nf=4
+XBUF1_N clkout qb vss vss sky130_fd_pr__nfet_01v8 l=0.15 w=9.6 nf=8
+.ends divide_by_2

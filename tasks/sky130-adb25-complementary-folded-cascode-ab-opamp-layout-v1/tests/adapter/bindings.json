@@ -1,0 +1,156 @@
+{
+  "task_id": "sky130-adb25-complementary-folded-cascode-ab-opamp-layout-v1",
+  "driver_sha256": "b0acdb29306d16fda771704cd487abd0bee9de69082827a4f7f4854bf0c33649",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.62, "temperature_c": 125.0},
+    {"name": "FF", "voltage_v": 1.98, "temperature_c": -40.0}
+  ],
+  "limits_sha256": "b7bf0c7e19811993f23b7982be0a01029937bc2992cd43dbcd273726c633c352",
+  "conditions_sha256": "477bf6edc54696b25fa55143e905285fa40d0d009389742839eda2caf078ceb7",
+  "metric_rules": {
+    "electrical.cmrr_1khz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["cmrr", "cmrr_1khz_db"]], "nominal_only": true},
+    "electrical.cmrr_1mhz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["cmrr", "cmrr_1mhz_db"]], "nominal_only": true},
+    "electrical.cmrr_rsig_1mhz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["cmrr", "cmrr_rsig_1mhz_db"]], "nominal_only": true},
+    "electrical.fourier_thd_pct": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["thd", "fourier_thd_percent"]],
+      "nominal_only": true
+    },
+    "electrical.gain_10hz_core_db": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["ac", 1, "gain_10hz_db"]]},
+    "electrical.gain_10hz_near_rail_db": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["ac", 0, "gain_10hz_db"], ["ac", 2, "gain_10hz_db"]]
+    },
+    "electrical.icmr_tracking_error_v": {
+      "corners": [],
+      "scale": 1.0,
+      "bindings": [],
+      "measurement_setting": {
+        "value_si": 0.02,
+        "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+      }
+    },
+    "electrical.input_common_mode_high_headroom_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["derived", "input_common_mode_high_headroom_v"]]
+    },
+    "electrical.input_common_mode_low_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["track", "input_common_mode_low_v"]]},
+    "electrical.input_common_mode_span_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "input_common_mode_span_v"]]},
+    "electrical.input_noise_vrms": {"corners": ["TT"], "scale": 1.0, "bindings": [["noise", "input_noise_vrms"]], "nominal_only": true},
+    "electrical.phase_margin_core_deg": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["ac", 1, "phase_margin_deg"]]},
+    "electrical.phase_margin_near_rail_deg": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["ac", 0, "phase_margin_deg"], ["ac", 2, "phase_margin_deg"]]
+    },
+    "electrical.psrr_10hz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["psrr", "psrr_10hz_db"]], "nominal_only": true},
+    "electrical.psrr_1mhz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["psrr", "psrr_1mhz_db"]], "nominal_only": true},
+    "electrical.settling_error_v": {"corners": ["TT"], "scale": 1.0, "bindings": [["step", "settling_error_v"]], "nominal_only": true},
+    "electrical.slew_asym_ratio": {"corners": ["TT"], "scale": 1.0, "bindings": [["step", "slew_asym_ratio"]], "nominal_only": true},
+    "electrical.slew_down_v_per_us": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["step", "slew_down_v_per_us"]],
+      "nominal_only": true
+    },
+    "electrical.slew_up_v_per_us": {"corners": ["TT"], "scale": 1.0, "bindings": [["step", "slew_up_v_per_us"]], "nominal_only": true},
+    "electrical.static_power_w": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "static_power_w"]]},
+    "electrical.thd_residual_fraction": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["thd", "thd_residual_fraction"]],
+      "nominal_only": true
+    },
+    "electrical.track_error_band_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["track", "track_error_band_v"]]},
+    "electrical.track_error_core_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["track", "track_error_core_v"]]},
+    "electrical.ugbw_min_ratio_max": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["derived", "ugbw_max_min_ratio"]],
+      "nominal_only": true
+    },
+    "electrical.ugbw_hz": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["ac", 0, "ugbw_hz"], ["ac", 1, "ugbw_hz"], ["ac", 2, "ugbw_hz"]]
+    },
+    "limits:2:gain_10hz_core_db": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["ac", 1, "gain_10hz_db"]]},
+    "limits:3:gain_10hz_near_rail_db": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["ac", 0, "gain_10hz_db"], ["ac", 2, "gain_10hz_db"]]
+    },
+    "limits:4:ugbw_hz": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["ac", 0, "ugbw_hz"], ["ac", 1, "ugbw_hz"], ["ac", 2, "ugbw_hz"]]
+    },
+    "limits:5:phase_margin_deg": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["ac", 1, "phase_margin_deg"]]},
+    "limits:6:phase_margin_deg": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["ac", 0, "phase_margin_deg"], ["ac", 2, "phase_margin_deg"]]
+    },
+    "limits:7:ugbw_max_min_ratio": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["derived", "ugbw_max_min_ratio"]],
+      "nominal_only": true
+    },
+    "limits:8:input_common_mode_low_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["track", "input_common_mode_low_v"]]},
+    "limits:9:input_common_mode_high_headroom_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["derived", "input_common_mode_high_headroom_v"]]
+    },
+    "limits:10:input_common_mode_span_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "input_common_mode_span_v"]]},
+    "limits:11:track_error_core_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["track", "track_error_core_v"]]},
+    "limits:12:track_error_band_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["track", "track_error_band_v"]]},
+    "limits:13:static_power_w": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "static_power_w"]]},
+    "limits:14:slew_up_v_per_us": {"corners": ["TT"], "scale": 1.0, "bindings": [["step", "slew_up_v_per_us"]], "nominal_only": true},
+    "limits:15:slew_down_v_per_us": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["step", "slew_down_v_per_us"]],
+      "nominal_only": true
+    },
+    "limits:16:slew_asym_ratio": {"corners": ["TT"], "scale": 1.0, "bindings": [["step", "slew_asym_ratio"]], "nominal_only": true},
+    "limits:17:settling_error_v": {"corners": ["TT"], "scale": 1.0, "bindings": [["step", "settling_error_v"]], "nominal_only": true},
+    "limits:18:input_noise_vrms": {"corners": ["TT"], "scale": 1.0, "bindings": [["noise", "input_noise_vrms"]], "nominal_only": true},
+    "limits:19:cmrr_1khz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["cmrr", "cmrr_1khz_db"]], "nominal_only": true},
+    "limits:20:cmrr_1mhz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["cmrr", "cmrr_1mhz_db"]], "nominal_only": true},
+    "limits:21:cmrr_rsig_1mhz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["cmrr", "cmrr_rsig_1mhz_db"]], "nominal_only": true},
+    "limits:22:psrr_10hz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["psrr", "psrr_10hz_db"]], "nominal_only": true},
+    "limits:23:psrr_1mhz_db": {"corners": ["TT"], "scale": 1.0, "bindings": [["psrr", "psrr_1mhz_db"]], "nominal_only": true},
+    "limits:24:fourier_thd_percent": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["thd", "fourier_thd_percent"]],
+      "nominal_only": true
+    },
+    "limits:25:thd_residual_fraction": {
+      "corners": ["TT"],
+      "scale": 1.0,
+      "bindings": [["thd", "thd_residual_fraction"]],
+      "nominal_only": true
+    }
+  },
+  "measurement_dependencies": [
+    {
+      "metric": "ugbw_max_min_ratio",
+      "anchor": "TT",
+      "native_points": [["tt", 1.8, 27], ["ss", 1.62, 125], ["ff", 1.98, -40]],
+      "common_mode_indices": [0, 1, 2],
+      "reason": "Native joint nine-point flatness observation; evaluated once at TT anchor across all three PVT points without 3x redundant execution on SS/FF"
+    },
+    {
+      "key": "electrical.icmr_tracking_error_v",
+      "value_si": 0.02,
+      "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+    }
+  ]
+}

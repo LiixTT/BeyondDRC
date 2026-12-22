@@ -1,0 +1,14 @@
+.subckt two_stage_miller_opamp vss iref vdd vinn vinp vout
+XM1 net2 iref vss vss sky130_fd_pr__nfet_01v8 w=42 l=1 nf=4 m=1
+XM2 vout net0 vss vss sky130_fd_pr__nfet_01v8 w=80 l=0.3 nf=16 m=1
+XM3 iref iref vss vss sky130_fd_pr__nfet_01v8 w=20 l=1 nf=2 m=1
+XM4 net4 iref vss vss sky130_fd_pr__nfet_01v8 w=40 l=1 nf=4 m=1
+XM5 net0 vinp net2 vss sky130_fd_pr__nfet_01v8 w=119 l=0.8 nf=17 m=1
+XM6 net1 vinn net2 vss sky130_fd_pr__nfet_01v8 w=119 l=0.8 nf=17 m=1
+XM7 net4 net4 vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=1 nf=16 m=1
+XM8 net0 net1 vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=1 nf=24 m=1
+XM9 net1 net1 vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=1 nf=24 m=1
+XM10 vout net4 vdd vdd sky130_fd_pr__pfet_01v8 w=288 l=0.6 nf=48 m=1
+XC1 vout net3 sky130_fd_pr__cap_mim_m3_2 w=12 l=21.5 m=1
+XR1 net0 net3 vss sky130_fd_pr__res_high_po_1p41 w=1.41 l=5.70 m=1
+.ends two_stage_miller_opamp

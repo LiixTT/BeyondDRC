@@ -21,7 +21,7 @@ import subprocess
 import sys
 import uuid
 
-DEFAULT_IMAGE = "ghcr.io/liixtt/beyonddrc:verifier-1.0.1@sha256:e6f013cd44c75b750ffced38762f921099a320eff2fc5060903e9535c8c9d4a4"
+DEFAULT_IMAGE = "ghcr.io/liixtt/beyonddrc:verifier-1.1.1@sha256:c418fc18d8c435172b71e72ae7d308b96800c9a1ce3527930b1bdb4c31bacc92"
 
 _CONTAINER_ENTRY = (
     "mkdir -p /tmp/verifier-home && "

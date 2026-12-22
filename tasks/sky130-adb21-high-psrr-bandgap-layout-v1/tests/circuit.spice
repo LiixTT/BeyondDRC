@@ -1,0 +1,122 @@
+* High-PSRR Bandgap Reference (synced from thu-wei 2026-11-24 schematic_lvs)
+.subckt bandgap avdd avss vbg sub
+XCXC1 vbg avss sky130_fd_pr__cap_mim_m3_1 w=25 l=25 m=20
+XCXC0 vbp net2 sky130_fd_pr__cap_mim_m3_1 w=25 l=25 m=3
+XMXMNM9 net5 net1 net9 avss sky130_fd_pr__nfet_01v8_lvt w=10 l=1 nf=1 m=3
+XMXMNM8 net1 net1 net12 avss sky130_fd_pr__nfet_01v8_lvt w=10 l=1 nf=1 m=3
+XMXMNM7 vbp net3 avss avss sky130_fd_pr__nfet_01v8_lvt w=5 l=2 nf=1 m=1
+XMXMNM6 net3 net8 avss avss sky130_fd_pr__nfet_01v8_lvt w=2 l=1 nf=1 m=1
+XMXMNM5 net8 net8 avss avss sky130_fd_pr__nfet_01v8_lvt w=2 l=1 nf=1 m=1
+XMXMNM10 vbp net5 avss avss sky130_fd_pr__nfet_01v8_lvt w=10 l=0.3 nf=1 m=1
+XMXMPM9 net1 vbp net10 avdd sky130_fd_pr__pfet_01v8 w=2 l=0.3 nf=1 m=16
+XMXMPM8 vbp vbp net0 avdd sky130_fd_pr__pfet_01v8 w=2 l=0.3 nf=1 m=16
+XMXMPM5 net6 vbp net14 avdd sky130_fd_pr__pfet_01v8 w=2 l=0.3 nf=1 m=16
+XMXMPM4 vn vbp net11 avdd sky130_fd_pr__pfet_01v8 w=2 l=0.3 nf=1 m=16
+XMXMPM2 net61 vbp net13 avdd sky130_fd_pr__pfet_01v8 w=2 l=0.3 nf=1 m=16
+XMXMPM7 net3 vp net6 net6 sky130_fd_pr__pfet_01v8_lvt w=2 l=1 nf=1 m=8
+XMXMPM6 net8 vn net6 net6 sky130_fd_pr__pfet_01v8_lvt w=2 l=1 nf=1 m=8
+XRR141 net104 vbg sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR140 net103 net104 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR139 net102 net103 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR138 net101 net102 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR137 net87 net101 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR131 net87 net100 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR130 net100 net99 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR129 net99 net98 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR128 net98 net97 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR127 net97 net96 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR126 net96 net95 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR125 net95 net94 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR124 net94 net93 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR123 net93 net92 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR122 net92 net86 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR121 net91 net85 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR120 net90 net91 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR119 net89 net90 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR118 net88 net89 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR117 net86 net88 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR116 net85 net84 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR115 net84 net83 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR114 net83 net82 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR113 net82 net80 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR112 net80 net61 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR111 net61 net79 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR110 net79 net78 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR109 net78 net77 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR108 net77 net73 sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR106 net76 net61 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR105 net76 net75 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR104 net75 net71 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR102 net72 net74 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR101 net74 net64 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR99 net61 net67 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR98 net68 net69 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR97 net69 net66 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR96 net67 net68 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR95 net66 net65 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR94 net65 net62 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR87 net60 net29 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR86 net59 net60 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR85 net58 net59 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR84 net57 net58 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR83 net56 net57 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR88 net51 net38 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR92 net37 net48 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR82 net55 net56 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR81 net54 net55 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR80 net53 net54 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR79 net52 net53 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR78 net41 net52 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR77 net51 net50 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR76 net50 net49 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR75 net49 net47 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR90 net39 net36 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR93 net48 avdd sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR74 net47 net46 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR73 net46 net45 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR72 net45 net44 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR71 net44 net43 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR70 net43 net42 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR69 net42 net40 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR68 net40 net41 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR67 net26 net28 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR89 net38 net39 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR91 net36 net37 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR64 net35 net27 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR63 net34 net35 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR62 net33 net34 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR61 net32 net33 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR60 net31 net32 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR59 net30 net31 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR58 net29 net30 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR57 net28 net24 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR65 net27 net25 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR66 net25 net26 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR56 net24 net22 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR53 net20 net21 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR54 net23 net19 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR55 net22 net23 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR52 net21 net18 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR51 net19 net20 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR50 net18 net17 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR49 net17 net16 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR48 net16 net15 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR8 avdd net10 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR6 avdd net0 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR4 avdd net13 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR34 avdd net14 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR33 avdd net11 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR30 net12 avss sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRR0 net15 net5 sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR29 net9 avss sub sky130_fd_pr__res_xhigh_po_1p41 l=3.75 m=1
+XRXR26 net2 net3 sub sky130_fd_pr__res_xhigh_po_1p41 l=3 m=1
+XRR107 net73 vp sub sky130_fd_pr__res_xhigh_po_1p41 l=11.8 m=1
+XRR103 net71 net72 sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRR100 net64 vp sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XRXR17 net62 vp sub sky130_fd_pr__res_xhigh_po_1p41 l=10.55 m=1
+XQQ1 avss avss avss sky130_fd_pr__pnp_05v5_W0p68L0p68 m=5
+XQQ0 avss avss net4 sky130_fd_pr__pnp_05v5_W0p68L0p68 m=36
+XQXQ1 avss avss vn sky130_fd_pr__pnp_05v5_W0p68L0p68 m=1
+XRR1 vp net7 sub sky130_fd_pr__res_xhigh_po_2p85 l=7.70 m=1
+XRXR16 net7 net4 sub sky130_fd_pr__res_xhigh_po_2p85 l=7.70 m=1
+.ends bandgap

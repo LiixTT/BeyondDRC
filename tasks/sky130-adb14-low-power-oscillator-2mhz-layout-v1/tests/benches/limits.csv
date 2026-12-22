@@ -1,0 +1,11 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+pvt_frequency_nominal,nominal_tt,between,1.8,2.2,MHz,Steady-state output frequency at tt/1.80V/27C
+pvt_frequency_all,all_pvt,between,1.5,2.2,MHz,Steady-state output frequency across all 5 PVT points
+pvt_duty_cycle,all_pvt,between,30.0,70.0,%,Steady-state output duty cycle across all 5 PVT points
+pvt_output_swing,all_pvt,between,0.95,1.05,VDD_fraction,Steady-state output peak-to-peak swing across all 5 PVT points
+pvt_startup_time,all_pvt,max,0.0,1.5,us,Post-supply-ramp startup time to second rising half-supply crossing across all 5 PVT points
+pvt_output_trise,all_pvt,max,0.0,95.0,ns,Output 10%-90% rise time across all 5 PVT points
+pvt_output_tfall,all_pvt,max,0.0,65.0,ns,Output 90%-10% fall time across all 5 PVT points
+pvt_c2c_jitter,all_pvt,max,0.0,0.5,%,Steady-state cycle-to-cycle period jitter across all 5 PVT points
+supply_pushing,ff_pair,max,0.0,70.0,%/V,Supply pushing between ff/1.62V/27C and ff/1.98V/27C
+nominal_power,nominal_tt,max,0.0,20.0,uW,Average supply power at nominal tt/1.80V/27C

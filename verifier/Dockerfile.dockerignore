@@ -1,12 +1,6 @@
 **
 !verifier/runtime/**
-!verifier/circuits/**
 !verifier/entrypoints/**
-!tasks/sky*/environment/starter/*.spice
-!tasks/sky*/environment/starter/testbench/*.spi
-!tasks/sky*/environment/starter/testbench/*.py
-!tasks/sky*/environment/starter/testbench/*.csv
-!tasks/sky*/environment/starter/testbench/.spiceinit
 **/__pycache__
 **/*.py[cod]
 **/.DS_Store

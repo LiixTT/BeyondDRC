@@ -1,0 +1,26 @@
+* Folded-cascode OTA closed-loop input-referred integrated noise.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options filetype=ascii reltol=2e-4 abstol=1e-12 vntol=1e-6 rshunt=1e12 gmin=1e-10
+.temp 27
+VSS vss 0 0
+VDD vdd vss 1.8
+IREF vdd iref 50u
+VIN vin_src vss 0.9 AC 1
+RSIGP vin_src vinp 1m noisy=0
+VFB vout fb_int 0
+RSIGN fb_int vinn 1m noisy=0
+XOTA vss iref vdd vinn vinp vout folded_cascode_ota
+CL vout vss 1p
+.nodeset v(vout)=0.9
+
+.control
+set noaskquit
+set num_threads=1
+option sparse
+noise v(vout) VIN dec 10 10 10Meg
+let input_noise_vrms = inoise_total
+print input_noise_vrms
+quit
+.endc
+.end

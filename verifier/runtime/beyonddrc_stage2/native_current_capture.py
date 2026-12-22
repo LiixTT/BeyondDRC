@@ -97,7 +97,7 @@ def _try_numpy():
 
 
 def is_listing_only_deck(source: str) -> bool:
-    """Detect preprocessing decks (e.g. adb36 `listing r`) with no simulation analyses."""
+    """Detect preprocessing decks with no simulation analyses."""
     has_listing = False
     control = False
     for line in source.splitlines()[1:]:
@@ -148,7 +148,7 @@ def _expanded_terminal_slice(tokens: list[str]) -> tuple[int, int]:
 
 
 def _discover_expanded_dut(lines: list[str], top: str, ports: list[str], source: str) -> tuple[str | None, dict[str, str]]:
-    """Locate an expanded primitive DUT instance (e.g. adb36 `m.xota.*`) and its port map."""
+    """Locate an expanded primitive DUT instance and its port map."""
     inst_counts: dict[str, int] = {}
     inst_nodes: dict[str, set[str]] = {}
     control = False
@@ -1869,7 +1869,7 @@ def instrument_deck(source, top, ports, output, *, raw_output=None, aux_op_root=
         seen_inst_ports.add(key)
 
     if not sensors:
-        # Support expanded primitive netlists (e.g. adb36 after `listing r`).
+        # Support expanded primitive netlists.
         exp_inst, exp_port_map = _discover_expanded_dut(lines, top, ports, source)
         if exp_inst is not None:
             node_to_sensor: dict[str, str] = {}
@@ -2081,7 +2081,7 @@ def instrument_deck(source, top, ports, output, *, raw_output=None, aux_op_root=
     rewritten = cards
 
     def native_ascii(path):
-        # Frozen native readers (including adb07 and adb21 OP warm starts)
+        # Frozen native readers (including OP warm starts)
         # consume ASCII. Convert only their selected-vector product; private
         # EM snapshots remain binary. Every ngspice write is still binary.
         return 'shell ' + shlex.join([sys.executable, str(Path(__file__).resolve()), '--native-ascii', str(path)])

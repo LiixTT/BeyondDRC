@@ -30,9 +30,9 @@ import time
 import uuid
 
 try:
-    from .native_adapter_cases import analysis_commands, native_allows_klu, simulation_init
+    from .native_adapter_cases import analysis_commands, native_allows_klu, simulation_init, policy
 except ImportError:
-    from alb_native_cases import analysis_commands, native_allows_klu, simulation_init
+    from alb_native_cases import analysis_commands, native_allows_klu, simulation_init, policy
 
 _DEFAULT_TIGHT_TOLERANCES = {
     'reltol': '1e-6',
@@ -2877,63 +2877,16 @@ def _snapshot_work_files(work):
     return found
 
 
-_ADB33_TRAN_FINAL_BIAS_SPECS = (
-    (
-        '.save v(vocm) v(voutn) v(voutp) v(vinp) v(vinn) v(reset)',
-        '.save v(vocm) v(voutn) v(voutp) v(vinp) v(vinn) v(reset) v(vdd) v(vss) i(vdd)',
-        (
-            'echo alb_final_bias_begin tran-zero $curplot $curplotname\n'
-            'print v(vss)[0]\n'
-            'print v(vdd)[0]\n'
-            'print v(voutp)[0]\n'
-            'print v(voutn)[0]\n'
-            'print i(vdd)[0]\n'
-            'print time[0]\n'
-            'echo alb_final_bias_end\n'
-        ),
-    ),
-    (
-        '.save v(routn) v(routp) v(vocm) v(voutn) v(voutp)',
-        '.save v(routn) v(routp) v(vocm) v(voutn) v(voutp) v(vdd) v(vss) i(vdd)',
-        (
-            'echo alb_final_bias_begin tran-zero $curplot $curplotname\n'
-            'print v(vss)[0]\n'
-            'print v(vdd)[0]\n'
-            'print v(voutp)[0]\n'
-            'print v(voutn)[0]\n'
-            'print i(vdd)[0]\n'
-            'print v(routp)[0]\n'
-            'print v(routn)[0]\n'
-            'print time[0]\n'
-            'echo alb_final_bias_end\n'
-        ),
-    ),
-)
-_ADB33_NODESET_BLOCK_RE = re.compile(
-    r'(?:^\.nodeset v\([a-z0-9_$.:-]+\)=[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?\n)+(?=\.control\n)',
-    re.MULTILINE | re.ASCII,
-)
-
-
-def _strip_adb33_tran_bias_instrumentation(source):
-    """Canonicalize exact `native_adb33_bias`-injected `.nodeset`/readout lines on pure-`.tran` decks.
-
-    Strips ONLY the exact instrumentation emitted by `native_adb33_bias.add_nodes` +
-    `native_adb33_final_bias.final_readout` for `adb33` pure-`.tran` benches (`reset`,
-    `cmfb_recovery`), leaving all netlist elements, parameters, options, stimuli, and
-    non-`adb33` `.nodeset` directives untouched.
-    """
-    for orig_save, patched_save, readout_block in _ADB33_TRAN_FINAL_BIAS_SPECS:
-        if source.count(readout_block) == 1 and source.count(patched_save) == 1:
-            cleaned = source.replace(readout_block, '', 1).replace(patched_save, orig_save, 1)
-            cleaned = _ADB33_NODESET_BLOCK_RE.sub('', cleaned, count=1)
-            return cleaned
-    return source
-
 
 def _bench_replay_identity(source, dut):
     """Stable bench-only identity key for pure-.tran baseline copy under skip_tran_benches."""
-    normalized = _strip_adb33_tran_bias_instrumentation(source).replace(dut, 'ALB_DUT_PLACEHOLDER')
+    if policy().get('bias_control'):
+        if __package__:
+            from adapter.replay import strip_instrumentation
+        else:
+            from alb_replay import strip_instrumentation
+        source = strip_instrumentation(source)
+    normalized = source.replace(dut, 'ALB_DUT_PLACEHOLDER')
     if normalized.lstrip().lower().startswith('* expanded deck of '):
         bench_lines = []
         inserted = False
@@ -3327,7 +3280,7 @@ def _bench_key_for_deck(deck, *, work=None, source=None):
             return stem
         prefix = m.group(1)
     else:
-        # Generic `deck.spi` inside deterministic bench subdirs (e.g. adb33 `pvt/tt/{ranges,noise,loop,...}/deck.spi`).
+        # Generic `deck.spi` inside deterministic bench subdirs.
         prefix = m.group(1) if m else wname
         if not prefix or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,48}', prefix):
             return stem
@@ -3341,39 +3294,14 @@ def _bench_key_for_deck(deck, *, work=None, source=None):
 def resolve_pinned_solver(deck_stem, *, corner=None, pinned_map=None, env=None, work=None, source=None, task_id=''):
     """Resolve pinned solver ("klu" | "sparse" | None) for (corner, bench_key) or (corner, deck_stem)."""
     mapping = load_pinned_solver_map(pinned_map, env=env)
-    # adb41's canonical Miller70 decks use Sparse for every layout and baseline.
-    # No external pin-map environment is required.
-    defaults = {prefix + name: 'sparse'
-                for name in ('miller70-op_ac', 'miller70-psrr', 'miller70-cmrr')
-                for prefix in ('', 'run_deck@', 'deck@')}
-    # adb15 (unregulated charge pump) exhibits KLU ripple glitches under WPE/gradient
-    # perturbations; pin all adb15 charge-pump decks to Sparse by default.
-    for name in (
-        'tb_charge_pump',
-        'tb_charge_pump_pd',
-        'charge-pump-unregulated-enabled',
-        'charge-pump-unregulated-disabled',
-    ):
-        for prefix in ('', 'run_deck@', 'deck@'):
-            defaults[prefix + name] = 'sparse'
-    for cp_mode in ('en', 'pd'):
-        for cp_corner in ('tt', 'ss', 'ff', 'sf', 'fs'):
-            for prefix in ('run_deck@', 'deck@'):
-                defaults[f'{prefix}cp-{cp_mode}-{cp_corner}'] = 'sparse'
-    # adb33 (sampled-feedback CMFB OTA) exhibits KLU multi-root/OP instability on its
-    # OP/DC/AC benches (`loop`, `ranges`, `cmrr_psrr`) and KLU behavioral-resistor OP
-    # overflow on `cmfb_recovery` (`brbody`/`brhrpoly_5p73`), while `reset`
-    # (`tb_settling.spi`) stays unpinned so KLU remains eligible with normal fallback.
-    eff_task = str(task_id or (env if env is not None else os.environ).get('ALB_NATIVE_TASK_ID', '') or '')
-    task_slug = next((part for part in eff_task.split('-') if part.startswith('adb')), eff_task)
-    if task_slug == 'adb33':
-        for name in ('loop', 'ranges', 'cmrr_psrr', 'cmfb_recovery'):
-            for prefix in ('deck@', 'tb_'):
-                defaults[prefix + name] = 'sparse'
+    task = str(task_id or (env if env is not None else os.environ).get('ALB_NATIVE_TASK_ID', '') or '')
+    slug = next((part for part in task.split('-') if part.startswith('adb')), '')
+    active = policy(slug)
+    defaults = dict.fromkeys(active.get('sparse_decks', ()), 'sparse')
     stem = Path(str(deck_stem)).stem
     raw_name = Path(str(deck_stem)).name
     bench_stem = _bench_key_for_deck(deck_stem, work=work, source=source)
-    if task_slug == 'adb15':
+    if active.get('pin_all_decks'):
         for key in (bench_stem, stem, raw_name):
             defaults[key] = 'sparse'
     mapping = {**defaults, **mapping}
@@ -4887,10 +4815,13 @@ def run_dual_solver_hedge(
 def _copy_runtime_sidecars(driver):
     """Copy standalone `alb_sim_runtime.py` and `alb_solver_guards.py` beside `driver`."""
     shutil.copyfile(__file__, driver.with_name('alb_sim_runtime.py'))
+    replay = driver.parent.parent / 'adapter/replay.py'
+    if replay.is_file():
+        shutil.copyfile(replay, driver.with_name('alb_replay.py'))
     guards_src = Path(__file__).with_name('solver_guards.py')
     if not guards_src.is_file():
         guards_src = Path(__file__).with_name('alb_solver_guards.py')
-    if guards_src.is_file():
+    if guards_src.is_file() and not driver.with_name('alb_solver_guards.py').is_file():
         shutil.copyfile(guards_src, driver.with_name('alb_solver_guards.py'))
 
 
@@ -4898,7 +4829,7 @@ def install_native_hook(driver):
     """Install lossless solver/pruned-PDK/receipt hook into a fresh private characterization copy.
 
     Supports both shared `spice_runner.py` (`run_ngspice`) drivers and embedded
-    `_execute_ngspice(command, work, deck)` drivers (e.g. `adb31`) without adding
+    `_execute_ngspice(command, work, deck)` drivers without adding
     a duplicate top-level `def _execute_ngspice` AST node so `install_runner_capture`
     composes cleanly outside `native_call`.
     """
@@ -5033,7 +4964,7 @@ def native_call(original, args, **kwargs):
             canon_deck_sha = _solver_agnostic_deck_sha256(source)
             netlist_sha = _included_netlists_sha256(source, cwd=work)
 
-            # Pillar 2b: Double-Sparse Timeout Fast-Fail (e.g. adb50 characterize.py:1149).
+            # Pillar 2b: Double-Sparse Timeout Fast-Fail.
             if kwargs.get('preferred_solver') == 'sparse' and _has_prior_sparse_timeout(
                 work, source, work_fd=work_fd, canonical_deck_sha=canon_deck_sha, netlist_sha=netlist_sha,
             ):
@@ -5178,7 +5109,7 @@ def native_call(original, args, **kwargs):
                     # Mirror spice_runner.py's default `.spiceinit` (`set ngbehavior=hsa`) when
                     # none exists yet; never substitute PDK_INIT here because PDK_INIT omits
                     # `set ngbehavior=hsa` (breaking SKY130 binned model resolution) and injects
-                    # `option noinit` (which `listing r` emits into adb36 expanded DUT decks).
+                    # `option noinit` (which `listing r` emits into expanded DUT decks).
                     new_init, new_env = apply_num_threads(
                         orig_init if orig_init is not None else 'set ngbehavior=hsa\n',
                         run_kwargs.get('env'),

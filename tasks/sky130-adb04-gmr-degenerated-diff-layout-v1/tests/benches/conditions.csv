@@ -1,0 +1,6 @@
+case_id,corner,vdd_v,temperature_c,benches
+nominal_tt_1p80v_27c,tt,1.80,27,tb_ac_power.spi;tb_sdr.spi
+ff_1p80v_27c,ff,1.80,27,tb_ac_power.spi;tb_sdr.spi
+ss_1p80v_27c,ss,1.80,27,tb_ac_power.spi;tb_sdr.spi
+fs_1p80v_27c,fs,1.80,27,tb_ac_power.spi;tb_sdr.spi
+sf_1p80v_27c,sf,1.80,27,tb_ac_power.spi;tb_sdr.spi

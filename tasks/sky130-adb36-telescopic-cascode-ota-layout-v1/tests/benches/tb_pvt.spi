@@ -1,0 +1,18 @@
+* Fully differential telescopic OTA combined OP and differential AC bench.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options sparse filetype=ascii reltol=2e-4 abstol=1e-12 vntol=1e-6
+.temp 27
+VSS vss 0 0
+VDD vdd vss 1.8
+IREF vdd iref 50u
+VOCM vocm vss 0.9
+VINP vinp vss DC 0.9 AC 0.5
+VINN vinn vss DC 0.9 AC -0.5
+XOTA iref vdd vinn vinp vocm voutn voutp vss adb36_L0_telescopic_cascode_ota
+CLP voutp vss 2p
+CLN voutn vss 2p
+.save v(voutp) v(voutn) i(vdd)
+.op
+.ac dec 25 1 10G
+.end

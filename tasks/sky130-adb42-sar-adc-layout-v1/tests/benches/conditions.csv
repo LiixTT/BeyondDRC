@@ -1,0 +1,8 @@
+case_id,corner,vdd_v,vcm_v,temperature_c,benches
+tt_1p80v_27c,tt,1.80,0.90,27,tb_comp_offset.spi
+ff_1p80v_27c,ff,1.80,0.90,27,tb_comp_offset.spi
+ss_1p80v_27c,ss,1.80,0.90,27,tb_comp_offset.spi
+fs_1p80v_27c,fs,1.80,0.90,27,tb_comp_offset.spi
+sf_1p80v_27c,sf,1.80,0.90,27,tb_comp_offset.spi
+tt_1p80v_vcm1p00v_27c,tt,1.80,1.00,27,tb_comp_offset.spi
+tt_1p62v_vcm0p81v_27c,tt,1.62,0.81,27,tb_comp_offset.spi

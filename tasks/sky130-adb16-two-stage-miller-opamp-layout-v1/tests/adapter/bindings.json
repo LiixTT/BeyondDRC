@@ -1,0 +1,108 @@
+{
+  "task_id": "sky130-adb16-two-stage-miller-opamp-layout-v1",
+  "driver_sha256": "9a9102bce3b009106b0f2f712fdc32c8e1dfd71fd3abc90bbcd5f4ddd8755859",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.62, "temperature_c": 125.0},
+    {"name": "FF", "voltage_v": 1.98, "temperature_c": -40.0}
+  ],
+  "limits_sha256": "66b7420a017e095d330de9c2969baee9b2884a24f5d25235b85522a4aebd6a41",
+  "conditions_sha256": "1fff2c00df92b31e184bc24e33fae407afb48db577d229d1d54030e8e26e985f",
+  "metric_rules": {
+    "electrical.closed_loop_range_vpp": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["swing", "closed_loop_range_vpp"]]},
+    "electrical.cmrr_1khz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["cmrr", "cmrr_1khz_db"]]},
+    "electrical.cmrr_1mhz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["cmrr", "cmrr_1mhz_db"]]},
+    "electrical.cmrr_rsig_1mhz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["cmrr", "cmrr_rsig_1mhz_db"]]},
+    "electrical.dc_gain_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "dc_gain_db"]]},
+    "electrical.input_noise_vrms": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["noise", "input_noise_vrms"]]},
+    "electrical.output_common_mode_error_v": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "output_common_mode_error_v"]]},
+    "electrical.phase_margin_deg": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "phase_margin_deg"]]},
+    "electrical.power_w": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "power_w"]]},
+    "electrical.psrr_1khz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["psrr", "psrr_1khz_db"]]},
+    "electrical.psrr_1mhz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["psrr", "psrr_1mhz_db"]]},
+    "electrical.range_tracking_error_v": {
+      "corners": [],
+      "scale": 1.0,
+      "bindings": [],
+      "measurement_setting": {
+        "value_si": 0.02,
+        "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+      }
+    },
+    "electrical.settling_error_fraction": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["settling", "settling_error_fraction"]]},
+    "electrical.settling_static_error_v": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["settling", "settling_static_error_v"]]},
+    "electrical.settling_time_s": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["settling", "settling_time_s"]]},
+    "electrical.slew_rate_v_per_us": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [["slew", "slew_rise_v_per_us"], ["slew", "slew_fall_v_per_us"]]
+    },
+    "electrical.ugb_hz": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "ugb_hz"]]},
+    "electrical.ugb_recross_count": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "ugb_recross_count"]]},
+    "limits:2:dc_gain_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "dc_gain_db"]]},
+    "limits:3:ugb_hz": {"corners": ["TT", "SS", "FF"], "scale": 1e-06, "bindings": [["op_ac", "ugb_hz"]]},
+    "limits:4:phase_margin_deg": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["op_ac", "phase_margin_deg"]]},
+    "limits:5:ugb_recross": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "ugb_recross_count"]]},
+    "limits:6:output_common_mode_error_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["op_ac", "output_common_mode_error_v"]]
+    },
+    "limits:7:power_w": {"corners": ["TT", "SS", "FF"], "scale": 1000.0, "bindings": [["op_ac", "power_w"]]},
+    "limits:8:input_noise_vrms": {"corners": ["TT", "SS", "FF"], "scale": 1000000.0, "bindings": [["noise", "input_noise_vrms"]]},
+    "limits:9:psrr_1khz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["psrr", "psrr_1khz_db"]]},
+    "limits:10:psrr_1mhz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["psrr", "psrr_1mhz_db"]]},
+    "limits:11:cmrr_1khz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["cmrr", "cmrr_1khz_db"]]},
+    "limits:12:cmrr_1mhz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["cmrr", "cmrr_1mhz_db"]]},
+    "limits:13:cmrr_rsig_1mhz_db": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["cmrr", "cmrr_rsig_1mhz_db"]]},
+    "limits:14:closed_loop_range_vpp": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["swing", "closed_loop_range_vpp"]]},
+    "limits:15:range_tracking_error": {
+      "corners": [],
+      "scale": 1.0,
+      "bindings": [],
+      "measurement_setting": {
+        "value_si": 0.02,
+        "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+      }
+    },
+    "limits:16:settling_time_s": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000.0,
+      "bindings": [["settling", "settling_time_s"]]
+    },
+    "limits:17:settling_measurement_band": {
+      "corners": [],
+      "scale": 1.0,
+      "bindings": [],
+      "measurement_setting": {
+        "value_si": 0.002,
+        "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+      }
+    },
+    "limits:18:settling_error_fraction": {"corners": ["TT", "SS", "FF"], "scale": 100, "bindings": [["settling", "settling_error_fraction"]]},
+    "limits:19:settling_static_error_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["settling", "settling_static_error_v"]]
+    },
+    "limits:20:slew_rise_v_per_us": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["slew", "slew_rise_v_per_us"]]},
+    "limits:21:slew_fall_v_per_us": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["slew", "slew_fall_v_per_us"]]}
+  },
+  "measurement_dependencies": [
+    {
+      "key": "electrical.range_tracking_error_v",
+      "value_si": 0.02,
+      "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+    },
+    {
+      "key": "limits:15:range_tracking_error",
+      "value_si": 0.02,
+      "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+    },
+    {
+      "key": "limits:17:settling_measurement_band",
+      "value_si": 0.002,
+      "reason": "Native acceptance band defining a sweep/settling observable; not an independent response"
+    }
+  ]
+}

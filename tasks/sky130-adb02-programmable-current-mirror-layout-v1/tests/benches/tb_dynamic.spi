@@ -1,0 +1,71 @@
+* tb_dynamic.spi -- AC output impedance Zout(f), AC supply coupling, and code-switching transient.
+.option sparse
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options filetype=ascii method=gear reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+
+VDD vdd 0 DC {supply} AC 0
+VSS vss 0 0
+IICC   vdd icc_ref 50u
+IIPTAT vdd iptat_ref 50u
+VB0 ratio_b0 0 PWL(0 0 20n 0 20.1n {supply} 70n {supply} 70.1n 0 120n 0)
+VB1 ratio_b1 0 PWL(0 0 45n 0 45.1n {supply} 95n {supply} 95.1n 0 120n 0)
+VIOUT iout 0 DC 0.9 AC 1
+XDUT vss vdd icc_ref iptat_ref ratio_b0 ratio_b1 iout programmable_current_mirror
+
+.control
+set noaskquit
+
+* 1. Zout(f) at code 00 (1 kHz .. 10 MHz)
+ac dec 20 500 20Meg
+let zout_mag = 1.0 / max(abs(i(viout)), 1e-15)
+meas ac zout_1khz_ohm find zout_mag at=1k
+meas ac zout_100khz_ohm find zout_mag at=100k
+meas ac zout_10mhz_ohm find zout_mag at=10Meg
+
+* 2. Supply-to-output AC coupling (VDD AC=1, VIOUT AC=0)
+alter @viout[acmag] = 0
+alter @vdd[acmag] = 1
+ac dec 20 500 20Meg
+let y_psrr = abs(i(viout))
+meas ac y_psrr_1khz find y_psrr at=1k
+meas ac y_psrr_100khz find y_psrr at=100k
+meas ac y_psrr_10mhz find y_psrr at=10Meg
+let psrr_1khz_db = -20*log10(max(y_psrr_1khz, 1e-15) / 1e-3)
+let psrr_100khz_db = -20*log10(max(y_psrr_100khz, 1e-15) / 1e-3)
+let supply_coupling_10mhz_ua_per_v = 1e6 * y_psrr_10mhz
+
+* 3. Code-switching transient (00 -> 01 at 20n, 01 -> 11 at 45n, 11 -> 10 at 70n, 10 -> 00 at 95n)
+alter @vdd[acmag] = 0
+save i(viout) v(icc_ref) v(iptat_ref)
+tran 1n 120n
+let iout_tran = -i(viout)
+meas tran i_ss_00 avg iout_tran from=15n to=19.5n
+meas tran i_ss_01 avg iout_tran from=40n to=44.5n
+meas tran i_ss_11 avg iout_tran from=65n to=69.5n
+meas tran i_ss_10 avg iout_tran from=90n to=94.5n
+meas tran i_ss_end avg iout_tran from=115n to=119.5n
+meas tran i_pk_max max iout_tran from=18n to=119n
+meas tran i_pk_min min iout_tran from=18n to=119n
+let i_ss_hi = max(max(i_ss_00, i_ss_01), max(i_ss_11, i_ss_10))
+let i_ss_lo = min(min(i_ss_00, i_ss_01), min(i_ss_11, i_ss_10))
+let code_glitch_overshoot_a = max(i_pk_max - i_ss_hi, i_ss_lo - i_pk_min)
+meas tran i_post01_max max iout_tran from=25n to=44.5n
+meas tran i_post01_min min iout_tran from=25n to=44.5n
+meas tran i_post11_max max iout_tran from=50n to=69.5n
+meas tran i_post11_min min iout_tran from=50n to=69.5n
+meas tran i_post10_max max iout_tran from=75n to=94.5n
+meas tran i_post10_min min iout_tran from=75n to=94.5n
+meas tran i_post00_max max iout_tran from=100n to=119.5n
+meas tran i_post00_min min iout_tran from=100n to=119.5n
+let post_5ns_settling_err = max(max(max(abs(i_post01_max-i_ss_01), abs(i_post01_min-i_ss_01))/i_ss_01, max(abs(i_post11_max-i_ss_11), abs(i_post11_min-i_ss_11))/i_ss_11), max(max(abs(i_post10_max-i_ss_10), abs(i_post10_min-i_ss_10))/i_ss_10, max(abs(i_post00_max-i_ss_end), abs(i_post00_min-i_ss_end))/i_ss_end))
+
+print zout_1khz_ohm zout_100khz_ohm zout_10mhz_ohm
+print y_psrr_1khz y_psrr_100khz psrr_1khz_db psrr_100khz_db supply_coupling_10mhz_ua_per_v
+print code_glitch_overshoot_a post_5ns_settling_err
+quit
+.endc
+.end

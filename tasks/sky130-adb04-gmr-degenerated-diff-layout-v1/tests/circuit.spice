@@ -1,0 +1,10 @@
+.subckt gmr_degen IREF VDD VIN VIP VON VOP VSS
+XM1 net2 IREF VSS VSS sky130_fd_pr__nfet_01v8_lvt w=10 l=1 nf=1 m=72
+XM2 IREF IREF VSS VSS sky130_fd_pr__nfet_01v8_lvt w=10 l=1 nf=1 m=6
+XM3 VOP VIP net0 VSS sky130_fd_pr__nfet_01v8_lvt w=10 l=0.35 nf=1 m=70
+XM4 VON VIN net1 VSS sky130_fd_pr__nfet_01v8_lvt w=10 l=0.35 nf=1 m=70
+XR1 net2 net1 VSS sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=1.62 m=1
+XR2 net0 net2 VSS sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=1.62 m=1
+XR3 VDD VOP VSS sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5 m=1
+XR4 VON VDD VSS sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5 m=1
+.ends gmr_degen

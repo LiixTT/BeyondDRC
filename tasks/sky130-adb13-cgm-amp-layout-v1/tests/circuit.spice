@@ -1,0 +1,14 @@
+.subckt cgm_amp vss iref vdd vinp vinn voutp voutn
+XM1 net0 net2 vss vss sky130_fd_pr__nfet_01v8 w=32 l=1 nf=8 m=1
+XM2 net3 iref vss vss sky130_fd_pr__nfet_01v8 w=0.42 l=8 nf=1 m=1
+XM3 iref iref vss vss sky130_fd_pr__nfet_01v8 w=20 l=1 nf=5 m=1
+XM4 net3 net2 net1 vss sky130_fd_pr__nfet_01v8 w=64 l=1 nf=16 m=1
+XM5 net2 net2 vss vss sky130_fd_pr__nfet_01v8 w=16 l=1 nf=4 m=1
+XM6 voutp vinn net0 vss sky130_fd_pr__nfet_01v8 w=16 l=1 nf=4 m=1
+XM7 voutn vinp net0 vss sky130_fd_pr__nfet_01v8 w=16 l=1 nf=4 m=1
+XM8 net3 net3 vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=1 nf=8 m=1
+XM9 net2 net3 vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=1 nf=8 m=1
+XR1 voutp vdd vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=22.8 m=1
+XR2 vdd voutn vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=22.8 m=1
+XR3 vss net1 vss sky130_fd_pr__res_xhigh_po_5p73 w=5.73 l=5.6 m=1
+.ends cgm_amp

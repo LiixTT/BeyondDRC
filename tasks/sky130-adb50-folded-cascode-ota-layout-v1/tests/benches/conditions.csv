@@ -1,0 +1,8 @@
+group,corner,supply_v,temperature_c
+op_ac,tt,1.80,27
+settling,tt,1.80,27
+range,tt,1.80,27
+noise,tt,1.80,27
+cmrr_psrr,tt,1.80,27
+op_ac,ff,1.98,-40
+op_ac,ss,1.62,125

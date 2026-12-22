@@ -1,0 +1,4 @@
+condition_id,corner,vdd_v,temp_c,is_nominal
+c01_tt_1p80V_27C,tt,1.8,27,true
+c02_ss_1p62V_125C,ss,1.62,125,false
+c03_ff_1p98V_m40C,ff,1.98,-40,false

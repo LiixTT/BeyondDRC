@@ -1915,7 +1915,7 @@ def substrate_terminal_boundaries(info, parsed, conn, nets, *, bound_sensors=(),
                     if has_feol:
                         # Non-seed interior nodes with local FEOL (diff/poly) + overhead met2..met5
                         # are strictly ambiguous. Original substrate rail_nodes seeds (e.g. under-gate
-                        # body rnodes of rail-tied MOSCAPs/dummies on adb02/adb41) may legitimately lie
+                        # body rnodes of rail-tied MOSCAPs/dummies on some circuits) may legitimately lie
                         # directly under same-net poly/diff + overhead routing and must follow extracted
                         # body resistors to real tap landings (never landing on upper metal, and still
                         # failing closed via post-BFS reachability if no real tap landing is reached).
@@ -2384,7 +2384,7 @@ def automatic_em_bindings(gds_path, rcx_path, ext_path, res_ext_path, *, hashes,
     # Indistinguishable parallel MiM instances have no instance locator in
     # Magic SPICE. Partition first by exact physical (w, l) dimensions when
     # present on both SPICE and .ext records so distinct-size parallel caps
-    # (e.g. adb15 12.5x25 vs 25x25) bind only to matching physical plates;
+    # bind only to matching physical plates;
     # equal-size peers still require a waveform equality guard.
     def _spice_mim_dim_key(device):
         params = device.get('params') or {}

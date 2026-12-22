@@ -4,21 +4,21 @@ Stdlib-only module (safe to copy beside private characterization drivers as
 `alb_solver_guards.py`). Implements three surgical guards uncovered by the
 46-case multi-solver audit:
 
-1. `adb21` bandgap `TRAN_OP` fallback guard:
+1. bandgap `TRAN_OP` fallback guard:
    Detect ngspice silent pseudo-transient OP fallback (`Transient op started`,
    `transient operating point`, `No convergence in DC operating point`,
    `Dynamic gmin stepping failed`), generate bounded alternate OP recovery
    decks (source-stepping `gminsteps=0`, tight tolerances, KLU, `noopiter`),
    and fail closed if no clean non-`TRAN_OP` operating point is achieved.
 
-2. `adb36` `.dc` multi-root continuation guard:
+2. `.dc` multi-root continuation guard:
    Detect isolated in-rail and out-of-rail multi-root branch jumps across DC
    sweeps (without peeking at acceptance thresholds), verify forward/reverse
    sweep & endpoint OP consistency, and evaluate dual `sparse(gminsteps=0)` +
    `tight(gminsteps=0)` recovery decisions (failing closed on contested roots
    while preserving genuine circuit defects).
 
-3. General / `adb06` tolerance cross-check guard:
+3. General tolerance cross-check guard:
    Inject tight SPICE tolerances (`reltol=1e-6, abstol=1e-15, vntol=1e-9`)
    via deck rewriting or `ALB_TOLERANCE_OVERRIDE`, detect extreme/borderline
    perturbation sensitivity (`s >= 1.0` / borderline `s` / relative shift
@@ -277,7 +277,7 @@ def inject_gminsteps_zero(source: str, *, noopiter: bool = False) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Guard 1: adb21 Bandgap TRAN_OP Fallback Guard
+# Guard 1: Bandgap TRAN_OP Fallback Guard
 # ---------------------------------------------------------------------------
 
 _TRAN_OP_MARKER_RE = re.compile(
@@ -329,7 +329,7 @@ def detect_tran_op_fallback(
     log_text:
         Combined ngspice stdout/stderr log text.
     allow_recovered_gmin:
-        When False (default, used for `adb21` OP sweeps), `Dynamic gmin stepping failed`
+        When False (default, used for OP sweeps), `Dynamic gmin stepping failed`
         is always flagged so the caller re-solves cleanly via source stepping (`gminsteps=0`).
         When True, `Dynamic gmin stepping failed` is suppressed ONLY if a subsequent
         `Note: (True gmin|Source) stepping completed` appears with no later failure and
@@ -364,29 +364,8 @@ def detect_tran_op_fallback(
     )
 
 
-def build_adb21_op_recovery_decks(deck_source: str) -> list[tuple[str, str, str]]:
-    """Build ordered `(label, preferred_solver, deck_source)` recovery attempts for `adb21` OP.
-
-    Each attempt uses real ngspice DC operating-point solving with alternate homotopy
-    or tighter tolerances; callers MUST still reject any retry whose log triggers
-    `detect_tran_op_fallback(...)`.
-    """
-    gmin0_src = inject_gminsteps_zero(deck_source)
-    tight_gmin0_src = inject_tight_tolerances(gmin0_src, DEFAULT_TIGHT_TOLERANCES)
-    noopiter_tight_src = inject_tight_tolerances(
-        inject_gminsteps_zero(deck_source, noopiter=True),
-        DEFAULT_TIGHT_TOLERANCES,
-    )
-    return [
-        ('sparse_gmin0', 'sparse', gmin0_src),
-        ('sparse_tight_gmin0', 'sparse', tight_gmin0_src),
-        ('klu_gmin0', 'klu', gmin0_src),
-        ('sparse_noopiter_tight', 'sparse', noopiter_tight_src),
-    ]
-
-
 # ---------------------------------------------------------------------------
-# Guard 2: adb36 `.dc` Multi-Root Continuation Guard
+# Guard 2: `.dc` Multi-Root Continuation Guard
 # ---------------------------------------------------------------------------
 
 def _extract_dc_point(row: Mapping[str, Any]) -> tuple[float, float, float]:
@@ -678,7 +657,7 @@ def verify_dc_sweep_consistency(
 
 
 # ---------------------------------------------------------------------------
-# Guard 3: General / adb06 Tolerance Cross-Check Guard
+# Guard 3: General Tolerance Cross-Check Guard
 # ---------------------------------------------------------------------------
 
 def _finite_float(value: Any) -> float | None:
@@ -940,8 +919,7 @@ def verify_perturbation_with_crosscheck(
 
     When `s >= 1.0`, borderline `s >= borderline_s_min`, or relative shift `>= 10%`
     (or `force=True`), invokes `run_crosscheck_fn(mode, extra_env)` for each requested
-    mode and flags solver discrepancies (such as `adb06/sol Grad3` `psrr_sc_db`
-    `53.55 -> 34.54 dB` under default Sparse vs `37.89 -> 37.94 dB` under tight Sparse)
+    mode and flags solver discrepancies
     instead of silently accepting default-tolerance solver artifacts.
     """
     default_stats = compute_perturbation_sensitivity(spec, default_baseline, default_perturbed)
@@ -1004,7 +982,7 @@ def verify_perturbation_with_crosscheck(
     elif any_confirmed and not any_failed:
         status = 'confirmed_real'
     elif any_confirmed and any_failed:
-        # e.g. tight confirmed while KLU failed (like adb03/adb06 KLU UIC failures);
+        # e.g. tight confirmed while KLU failed (like KLU UIC failures);
         # still flag the partial failure clearly so callers see it.
         status = 'confirmed_with_crosscheck_failure'
     else:

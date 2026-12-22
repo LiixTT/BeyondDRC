@@ -477,7 +477,7 @@ def is_symmetric_duty_cycle(spec):
 def canonicalize_symmetric_duty_cycle(spec, value):
     """Fold complementary Q/QB phase-inverted duty cycles onto center + |value - center|.
 
-    For symmetric 50%-centered divider duty-cycle bands (e.g. adb45 divide-by-2 [46%, 54%]),
+    For symmetric 50%-centered divider duty-cycle bands,
     startup phase inversion maps duty <-> 2*center - duty without changing physical asymmetry
     or contract margin (upper - folded == min(upper - value, value - lower)).
     """

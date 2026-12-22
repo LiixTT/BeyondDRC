@@ -6,6 +6,7 @@ across each task's native PVT corners.
 """
 from __future__ import annotations
 
+from .task_policy import policy
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import nullcontext
 from dataclasses import asdict
@@ -39,9 +40,6 @@ DIRECT_WPE_AMPLITUDES = (
 DIRECT_SUBSTRATE_DC_RHO = 10.0  # Nominal 10x deep-substrate resistivity ratio
 DIRECT_SUBSTRATE_DC_AMPLITUDE_A = float(protocol.G_REF['substrate_dc']['value'])  # 1e-4 A (100 uA, clamped <= 0.25 V)
 MAX_SAFE_BODY_VOLTAGE_V = 0.25
-OP_AC_DC_ELIGIBLE_NON_AC_SLUGS = frozenset({'adb47'})
-# Frozen tasks whose upstream native contract defines only TT (verified across all 30 tasks).
-NATIVE_TT_ONLY_TASKS = frozenset({'adb06'})
 
 
 def select_tt_corner(corners):
@@ -53,7 +51,7 @@ def select_tt_corner(corners):
 
 
 def _corner_scope_phrase(corners):
-    """Exact human-readable corner scope label (never mislabels adb06 TT-only as TT/SS/FF)."""
+    """Exact human-readable corner scope label (never mislabels TT-only as TT/SS/FF)."""
     label = '/'.join(c.name for c in corners)
     return f'multi-corner ({label})' if len(corners) > 1 else f'native-{label}-only'
 
@@ -63,7 +61,7 @@ def validate_direct_corner_envelope(task, corners):
     task_name = Path(task).name
     slug = task_name.split('-')[1] if '-' in task_name else task_name
     names = {c.name.upper() for c in corners}
-    if slug in NATIVE_TT_ONLY_TASKS:
+    if policy(slug)['native_tt_only']:
         if names != {'TT'}:
             raise ValueError(f'Expected native TT-only corner envelope for {task_name}, got {sorted(names)}')
         return 'native_contract_tt_only_exception'
@@ -74,12 +72,12 @@ def validate_direct_corner_envelope(task, corners):
     return 'full_3corner_tt_ss_ff'
 
 
-DIRECT_ZERO_IDENTITY_MNA_RTOL = 1e-3  # 0.1% guard for reltol=2e-4 MNA pivoting on zero-V branches (e.g. adb37 ugb_hz 0.054%)
-DIRECT_ZERO_IDENTITY_DIFF_REG_RTOL = 5e-3  # 0.5% guard for differential DC line/load_regulation under reltol=5e-4 (e.g. adb07 TT 14 uV = 0.388% of 0.01 V/V)
-DIRECT_ZERO_IDENTITY_TEMP_DRIFT_MAX_RTOL = 2e-2  # 2% first-order reltol=1e-3 error-propagation ceiling for multi-point diff temp drift (adb21)
+DIRECT_ZERO_IDENTITY_MNA_RTOL = 1e-3  # 0.1% guard for reltol=2e-4 MNA pivoting on zero-V branches
+DIRECT_ZERO_IDENTITY_DIFF_REG_RTOL = 5e-3  # 0.5% guard for differential DC line/load_regulation under reltol=5e-4
+DIRECT_ZERO_IDENTITY_TEMP_DRIFT_MAX_RTOL = 2e-2  # 2% first-order reltol=1e-3 error-propagation ceiling for multi-point diff temp drift
 DIRECT_ZERO_IDENTITY_TEMP_DRIFT_MAX_PPM_PER_C = 2.0  # hard 2 ppm/C ceiling for ppm/C temperature drift zero-identity
-DIRECT_ZERO_IDENTITY_LEAKAGE_RTOL = 1e-2  # 1% of spec leakage limit L_limit for CMRR/PSRR zero-V MNA branches (e.g. adb41 SS PSRR 0.24%)
-DIRECT_ZERO_IDENTITY_TRAN_RTOL = 1.5e-2  # 1.5% guard for .tran adaptive-step / quantized-ramp jitter (e.g. adb37 1.21%, adb42 0.16%)
+DIRECT_ZERO_IDENTITY_LEAKAGE_RTOL = 1e-2  # 1% of spec leakage limit L_limit for CMRR/PSRR zero-V MNA branches
+DIRECT_ZERO_IDENTITY_TRAN_RTOL = 1.5e-2  # 1.5% guard for .tran adaptive-step / quantized-ramp jitter
 DIRECT_ZERO_IDENTITY_TRAN_FFT_IP3_MAX_DB = 0.5  # strict 0.5 dB ceiling for .tran-only FFT IP3 discretization jitter (NEVER .ac)
 
 _TRAN_JITTER_METRIC_RE = re.compile(
@@ -247,7 +245,7 @@ def _verify_zero_identity(
       - Symmetric 50%-centered duty-cycle bands: exact canonical phase folding at strict `rtol`.
       - Linear OP/AC/DC specs (including OP/quiescent power on mixed OP/TRAN tasks): `mna_rtol` if provided, else `rtol`.
       - Differential DC regulation specs (`line_regulation` / `load_regulation`): `diff_reg_rtol` if explicitly provided.
-      - Transient-sensitive non-dB linear specs (by analysis type — `.tran`-only tasks like `adb06`, plan bench
+      - Transient-sensitive non-dB linear specs (by analysis type — `.tran`-only tasks, plan bench
         analysis type, or transient metric patterns): `tran_rtol` when explicitly passed for tasks with `.tran` benches.
     """
     if nominal is None:
@@ -2020,7 +2018,7 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
 
     from beyonddrc_stage2.native_current_capture import is_listing_only_deck
     # Inspect all accepted solver logs + any standalone ngspice logs (excluding native-driver.log and rejected attempts).
-    # Exact byte-for-byte duplicate log copies (e.g. adb36 native-logs/000_pvt.log or dc-operating-points/*.log
+    # Exact byte-for-byte duplicate log copies (e.g. native-logs/000_pvt.log or dc-operating-points/*.log
     # copied verbatim from verified solver_logs/<attempt_id>.log) are skipped without bypassing any distinct log.
     accepted_log_hashes: set[str] = set()
     for _lp, *_ in accepted_entries:
@@ -2042,7 +2040,7 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
             return None
         extra_logs.append((p_res, p_res.parent, None, None, None, None, None, None, None))
     # Lazy basename -> list[(path, sha256)] index for cryptographic source_sha256 deck resolution
-    # when a driver executes ngspice from a separate cwd (e.g. adb36 dc-operating-points/*.spi).
+    # when a driver executes ngspice from a separate cwd.
     spi_by_name_cache: dict[str, list[tuple[Path, str]]] | None = None
     # Pre-validate all .raw files (case-insensitive) under output_dir so every run can independently prove its output artifacts.
     # For a verified perturbed `ngspice exit 1` collapse, defer empty/partial raw rejection ONLY for the failing rc=1 deck's target.
@@ -2197,7 +2195,7 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
             deck_text = deck_cand.read_text(encoding='utf-8', errors='replace')
         except OSError:
             return None
-        # Clean rc=0 listing-only preprocessing helper decks (e.g. adb36 expanded-dut/expand.spi)
+        # Clean rc=0 listing-only preprocessing helper decks
         # execute no SPICE analyses and must not falsely invalidate genuine electrical collapses.
         if not measurement_exit and is_listing_only_deck(deck_text):
             continue
@@ -2231,8 +2229,8 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
         if has_dyn:
             return None
         stitched_rows = None
-        if stream_ambiguous and not write_targets and not measurement_exit:
-            from beyonddrc_stage2.native_range_evidence import recorded_sweep_outputs
+        if stream_ambiguous and not write_targets and not measurement_exit and policy().get('bias_control'):
+            from adapter.range_evidence import recorded_sweep_outputs
             stitched = recorded_sweep_outputs(
                 deck_text, out, work_dir, row, deck_analyses, cleaned, wrdata_by_path, log_analyses,
             )
@@ -2241,9 +2239,8 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
                 stitched_rows, deck_analyses = stitched
                 wrdata_by_path = {p: wrdata_by_path[p] for p in stitched_rows}
         if stitched_rows is not None:
-            verified_range_missing = set(re.findall(
-                r'(?m)^Error: measure (output_range_(?:min|max)_v) find\(AT\) : out of interval\s*$', cleaned,
-            ))
+            from adapter.range_evidence import missing_measurements
+            verified_range_missing = missing_measurements(cleaned)
         effective_analyses = _effective_run_analyses(
             deck_analyses, log_analyses, stream_ambiguous=stream_ambiguous and stitched_rows is None,
         )
@@ -2415,21 +2412,9 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
     if _COLLAPSE_HARNESS_REJECT_RE.search(exc_msg) or _COLLAPSE_HARNESS_REJECT_RE.search(str(exc)):
         return None
 
-    cmfb_prefix = 'Incomplete native CMFB observation: '
-    if verified_range_missing and (exc_type != 'ValueError' or not exc_msg.startswith(cmfb_prefix)):
-        return None
-    if verified_range_missing is not None and exc_msg.startswith(cmfb_prefix):
-        try:
-            missing = ast.literal_eval(exc_msg[len(cmfb_prefix):])
-        except (SyntaxError, ValueError):
-            return None
-        if not isinstance(missing, dict) or set(missing) != {'tt'} or not isinstance(missing['tt'], list):
-            return None
-        if not all(isinstance(name, str) for name in missing['tt']):
-            return None
-        if verified_range_missing and sorted(missing['tt']) != sorted(verified_range_missing):
-            return None
-        if not verified_range_missing and any(n in ('output_range_min_v', 'output_range_max_v') for n in missing['tt']):
+    if verified_range_missing is not None:
+        from adapter.range_evidence import valid_failure
+        if not valid_failure(exc_type, exc_msg, verified_range_missing):
             return None
 
     if exc_type == 'KeyError' and export_missing_key is not None:
@@ -2438,8 +2423,9 @@ def classify_stress_collapse(exc, output_dir, *, sb_passed_all_specs: bool, stre
         if not exc_msg:
             return None
     elif exc_type == 'ValueError':
-        split_subdeck = re.fullmatch(r'incomplete adb25 split subdeck ([A-Za-z0-9_-]+): .+', exc_msg)
-        if re.match(r'incomplete\s+adb25\s+split\s+subdeck\b', exc_msg, re.I):
+        label = re.escape(policy().get('split_subdeck', ''))
+        split_subdeck = re.fullmatch(rf'incomplete {label} split subdeck ([A-Za-z0-9_-]+): .+', exc_msg)
+        if label and re.match(rf'incomplete\s+{label}\s+split\s+subdeck\b', exc_msg, re.I):
             if split_subdeck is None or split_subdeck.group(1) not in measurement_exit_stems:
                 return None
         elif not (_COLLAPSE_ELECTRICAL_ALLOW_RE.search(exc_msg) or _COLLAPSE_STRUCTURED_MARKER_RE.search(exc_msg)):
@@ -3708,14 +3694,14 @@ class UNBCSMState:
     """Unified Nominal Baseline Capture State Machine (UNBCSM).
 
     Coordinates:
-      - Shared nominal baselines + per-(corner, deck) solver receipt & pin map + adb25 session cache.
+      - Shared nominal baselines + per-(corner, deck) solver receipt & pin map + the task session cache.
       - Prospective per-corner solver epochs with receipt-verified nominal barriers,
         unique immutable per-invocation solver receipts, complete `records` inspection, and
         mandatory `verify_solver_parity` pre-response gating across all Stage-2 stress channels
         (fail-closed on exhausted retries or missing/corrupted receipts).
     """
 
-    def __init__(self, out, corners, *, shared_runner=None, sim_timeout_sec=None, max_sb_re_evals=4):
+    def __init__(self, out, corners, *, slug="", shared_runner=None, sim_timeout_sec=None, max_sb_re_evals=4):
         self.out = Path(out)
         self.corners = tuple(corners)
         self.shared_runner = shared_runner
@@ -3734,7 +3720,8 @@ class UNBCSMState:
         self.sb_re_eval_count = {}
         self.peer_solver_re_evals = []
         self.pin_map_path = self.out / 'shared-baselines' / 'pinned-solver-map.json'
-        self.adb25_cache_dir = self.out / 'adb25-session-cache'
+        self.session_cache_dir = self.out / f"{slug}-session-cache"
+        self.cache_key = policy(slug).get("session_cache")
 
     def _get_corner_state_locked(self, corner_name: str) -> _CornerSolverEpoch:
         cname = str(corner_name)
@@ -3864,7 +3851,8 @@ class UNBCSMState:
         return self.out / 'shared-baselines' / f'{corner_name}-epoch-{epoch}-tran-cache'
 
     def env_for_run(self, *, receipt_path=None, corner_name=None, pin_map_path=None, seed_tran_cache=False):
-        env = {'ALB_ADB25_SESSION_CACHE_DIR': str(self.adb25_cache_dir.resolve())}
+        cache_key = self.cache_key
+        env = {cache_key: str(self.session_cache_dir.resolve())} if cache_key else {}
         if self.sim_timeout_sec is not None:
             env['ALB_SIM_TIMEOUT_SEC'] = str(int(math.ceil(float(self.sim_timeout_sec))))
         with self._cond:
@@ -4377,7 +4365,7 @@ def _warm_shared_baseline_with_degraded_klu_fallback(
     """Run initial shared-baseline probe; if it fails with degraded-gmin KLU, retry once on Sparse.
 
     Clean passing KLU baselines (including pure-.tran homotopy wins that pass contract, e.g.
-    adb33 reference layouts) stay completely untouched on KLU. If KLU hit `degraded_gmin=True` (e.g.
+    reference layouts) stay completely untouched on KLU. If KLU hit `degraded_gmin=True` (e.g.
     `pure_tran_homotopy_ok=True` landing on a dead flatline) AND the shared-baseline either
     raised an exception (`rc != 0`, missing metric `KeyError`) OR violated the corner contract,
     pin those exact degraded `(corner, bench)` keys to Sparse, invalidate the baseline cache,
@@ -4627,9 +4615,9 @@ def _run_variants_with_guards_impl(
         )
 
     bias_env = {}
-    if Path(task).name.startswith('sky130-adb33-'):
-        from beyonddrc_stage2.native_adb33_bias import bind_zero
-        bias_env = bind_zero(out_dir.parent / 'adb33-zero-references', variants['baseline'])
+    if policy().get('bias_control'):
+        from adapter.bias import bind_zero
+        bias_env = bind_zero(out_dir.parent / f"{Path(task).name.split('-')[1]}-zero-references", variants['baseline'])
     attempt = 0
     transient_retry = False
     transient_deferred_epochs = set()
@@ -5195,14 +5183,13 @@ def _run_variants_with_guards_impl(
         return samples, None
 
 
-OP_AC_DC_ELIGIBLE_SLUGS = frozenset({'adb02', 'adb03', 'adb04', 'adb07', 'adb08', 'adb13', 'adb16', 'adb20', 'adb21', 'adb25', 'adb29', 'adb33', 'adb36', 'adb37', 'adb39', 'adb41', 'adb44', 'adb47', 'adb50'})
 
 
 def task_supports_op_ac_dc(task):
     """Return True iff task has rich OP/AC/DC contract benches; else auto-fallback to full .tran."""
     task = Path(task)
     slug = task.name.split('-')[1] if '-' in task.name else task.name
-    return slug in OP_AC_DC_ELIGIBLE_SLUGS
+    return policy(slug)['op_ac_dc_eligible']
 
 
 def _stress_family_metadata(rows):
@@ -5433,7 +5420,7 @@ def _run_yield_lifetime_corners(
     """Multi-corner (TT/SS/FF) EM current capture + GDS Kirchhoff mesh (90C + 125C derating) + N_SPOF."""
     from beyonddrc_stage2 import native_perturbation_adapter as adapter
     from beyonddrc_stage2.external_probe_common import logical_lines
-    from beyonddrc_stage2.native_adapter_plans import guarded_source, PureAssignments
+    from beyonddrc_stage2.native_adapter_plans import sampler_window
     from beyonddrc_stage2.native_adapter_runtime import _cleanup_raw_files
     from beyonddrc_stage2.sim_runtime import current_sim_slot_pool, ordered_map
     from beyonddrc_stage2.native_current_envelope import (
@@ -5446,7 +5433,7 @@ def _run_yield_lifetime_corners(
         public_em_data, temperature_audit,
     )
     from beyonddrc_stage2.physical_acquisition import branch_geometry_context
-    from beyonddrc_stage2.runtime_helpers import SWITCHING, timed_probe, write_json
+    from beyonddrc_stage2.runtime_helpers import timed_probe, write_json
 
     current_context = branch_geometry_context(context, adapter_plan, source_path)
     for _prov_key in ('terminal_binding_provenance', 'branch_geometry_provenance'):
@@ -5499,11 +5486,7 @@ def _run_yield_lifetime_corners(
     header = next(line.split() for line in logical_lines(text) if line.lower().startswith('.subckt '))
     capture_settings = {'top': header[1], 'ports': header[2:]}
     (folder / 'source-dut.spice').write_text(text)
-    sampler = None
-    if context['task'].name.split('-')[1] == 'adb31':
-        source, _ = guarded_source(context['task'])
-        assignments = PureAssignments(source)
-        sampler = (assignments.get('POWER_START_S'), assignments.get('POWER_STOP_S'))
+    sampler = sampler_window(context['task'])
     info = parse_pex_subckt(folder / 'source-dut.spice')
 
     if isinstance(workers, bool) or not isinstance(workers, int) or workers < 1:
@@ -5512,7 +5495,7 @@ def _run_yield_lifetime_corners(
     # Run per-corner EM ngspice captures in parallel across corners (bounded by
     # workers and the active sim_slot_scope), while strictly serializing collect()
     # + immediate .raw cleanup under collect_lock so heavy transient circuits
-    # (e.g. adb22) never parse multiple corners of raw waveforms in RAM at once
+    # never parse multiple corners of raw waveforms in RAM at once
     # and shared mesh_context caches remain thread-safe and deterministic.
     retain_raws = os.environ.get('ALB_RETAIN_NATIVE_RAWS', '').strip().lower() in ('1', 'true', 'yes')
     all_cleaned, total_freed = [], 0

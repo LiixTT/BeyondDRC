@@ -1,0 +1,21 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+dc_gain_db,all_27_pvt,min,65.0,,dB,Open-loop gain at 10 Hz including nominal prerequisite
+ugb_hz,all_27_pvt,min,150.0,,MHz,Unity-gain bandwidth including nominal prerequisite
+phase_margin_deg,all_27_pvt,min,60.0,,deg,Return-ratio phase margin including nominal prerequisite
+ugb_recross,all_27_pvt,max,,0,count,No return above 0 dB after unity-gain crossing
+output_common_mode_error_v,all_27_pvt,max,0.0,8.0,mV,Absolute quiescent output error from 0.9 V
+power_w,all_27_pvt,max,0.0,2.0,mW,Positive total supply power
+input_noise_vrms,all_27_pvt,max,,50.0,uVrms,Noise-gain-20 integrated noise from 10 Hz to measured closed-loop -3 dB bandwidth
+psrr_1khz_db,representative_3_pvt,min,35.0,,dB,Positive-supply rejection at 1 kHz
+psrr_1mhz_db,representative_3_pvt,min,35.0,,dB,Positive-supply rejection at 1 MHz
+cmrr_1khz_db,representative_3_pvt,min,50.0,,dB,Unity-feedback common-mode rejection at 1 kHz
+cmrr_1mhz_db,representative_3_pvt,min,50.0,,dB,Unity-feedback common-mode rejection at 1 MHz
+cmrr_rsig_1mhz_db,representative_3_pvt,min,50.0,,dB,Unity-feedback common-mode rejection at 1 MHz with matched 5 kohm source resistances
+closed_loop_range_vpp,representative_3_pvt,min,0.8,,Vpp,Contiguous unity-feedback output range with at most 20 mV tracking error
+range_tracking_error,representative_3_pvt,max,,20.0,mV,Pointwise tracking-error band defining output range
+settling_time_s,representative_3_pvt,max,,10.0,ns,100 mV follower step measured to a 2 mV band around settled plateau
+settling_measurement_band,representative_3_pvt,max,,2.0,mV,Transient settling band around settled plateau
+settling_error_fraction,representative_3_pvt,max,,0.5,%,Final closed-loop step error relative to 100 mV input step
+settling_static_error_v,representative_3_pvt,max,,0.5,mV,Absolute final closed-loop step error
+slew_rise_v_per_us,representative_3_pvt,min,100.0,,V/us,Rising slew rate for 0.65 V to 1.15 V follower step
+slew_fall_v_per_us,representative_3_pvt,min,100.0,,V/us,Falling slew rate for 1.15 V to 0.65 V follower step

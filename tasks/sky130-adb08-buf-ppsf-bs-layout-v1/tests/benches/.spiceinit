@@ -1,0 +1,6 @@
+set ngbehavior=hsa
+set skywaterpdk
+set ng_nomodcheck
+set num_threads=1
+option noinit
+option klu

@@ -1,0 +1,10 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+complete_signoff,all_31_runs,exact,31,31,runs,All 31 planned analysis cases must complete; all 181 DC grid points are independently solved with recorded external-port initialization
+pvt_gain_bandwidth,all_27_pvt,min,45.0 / 60.0,,dB / MHz,Differential DC gain > 45 dB and unity-gain bandwidth > 60 MHz across all 27 PVT points
+pvt_phase_margin,all_27_pvt,min,60.0,,deg,Phase margin >= 60 deg with a single falling 0 dB crossing and post-first-crossing gain < 0 dB across all 27 PVT points
+pvt_output_common_mode,all_27_pvt,max,,5.0 / 5.0 / -65.0,mV / mV / dB,"Output CM error < 5 mV, differential offset < 5 mV, and 1 MHz output balance error OBE < -65 dB across all 27 PVT points"
+pvt_power,all_27_pvt,max,,0.65,mW,Quiescent VDD supply power < 0.65 mW across all 27 PVT points
+closed_loop_range,nominal_tt,min,0.90,,Vpp,Unity-gain differential output range >= 0.90 Vpp with tracking error <= 5 mV and CM error <= 5 mV
+closed_loop_settling,nominal_tt,max,,10.0 / 0.30 / 5.0,ns / mV / %,"100 mVpp differential step 1% settling time < 10 ns, final static error <= 0.3 mV, and slew-rate asymmetry <= 5%"
+common_mode_recovery,nominal_tt,max,,9000.0 / 5.0,ns / mV,100 mV vocm step recovery within 5 mV in < 9 us and final 20 ns CM error <= 5 mV
+cmrr_psrr_noise,nominal_tt,min_max,100.0 / 90.0 / 100.0 / 85.0,50.0,dB / uVrms,CMRR (Rsig=0 and 5 kOhm) >= 100 dB at 1 kHz and >= 90 dB at 1 MHz; PSRR >= 100 dB at 1 kHz and >= 85 dB at 1 MHz; integrated input noise (10 Hz to 10 MHz) <= 50 uVrms

@@ -1,0 +1,9 @@
+.subckt ldo_ota5 vin vout vss vref ibias fb gate_drive gate
+XM1 net0 fb net1 vss sky130_fd_pr__nfet_01v8 l=1.0 w=60 nf=8
+XM2 gate_drive vref net1 vss sky130_fd_pr__nfet_01v8 l=1.0 w=60 nf=8
+XM3 net0 net0 vin vin sky130_fd_pr__pfet_01v8 l=0.4 w=64 nf=8
+XM4 gate_drive net0 vin vin sky130_fd_pr__pfet_01v8 l=0.4 w=64 nf=8
+XM5 net1 ibias vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=128 nf=16
+XM6 ibias ibias vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=64 nf=8
+XM7 vout gate vin vin sky130_fd_pr__pfet_01v8 l=0.15 w=256 nf=32 m=10
+.ends ldo_ota5

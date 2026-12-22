@@ -1,0 +1,76 @@
+* Constant-gm amplifier OP, differential-AC, OBE, CMRR, PSRR, and noise scalar measurements.
+.option sparse
+.lib "__MODEL__" __CORNER__
+.include "/app/schematic.spice"
+.options rshunt=1e12 gmin=1e-12 reltol=2e-4 abstol=1e-12 vntol=1e-6
+.temp __TEMP__
+VSS vss 0 0
+VDD vdd vss DC __VDD__ AC 0
+IREF vdd iref 50u
+VCM cma vss 0.95
+VIP vinp_s cma DC 0 AC 0.5 0
+VIN vinn_s cma DC 0 AC 0.5 180
+RSIP vinp_s vinp 1m noisy=0
+RSIN vinn_s vinn 1m noisy=0
+XAMP vss iref vdd vinp vinn voutp voutn cgm_amp
+CLP voutp vss 500f
+CLN voutn vss 500f
+.control
+set noaskquit
+set num_threads=1
+option sparse
+op
+let load_drop_v = __VDD__ - (v(voutp) + v(voutn)) / 2
+let output_imbalance_v = abs(v(voutp) - v(voutn))
+let power_w = -__VDD__ * i(vdd)
+print load_drop_v output_imbalance_v power_w
+ac dec 20 10k 2G
+let differential_gain_vv = mag(v(voutp) - v(voutn))
+let v_ocm_vv = 0.5 * mag(v(voutp) + v(voutn))
+let obe_db = db((v_ocm_vv + 1e-15) / differential_gain_vv)
+meas ac gain_1mhz_vv find differential_gain_vv at=1Meg
+meas ac gain_30mhz_vv find differential_gain_vv at=30Meg
+meas ac bandwidth_hz when differential_gain_vv=0.7071067811865476*$&gain_1mhz_vv fall=1
+meas ac gain_1ghz_vv find differential_gain_vv at=1G
+meas ac obe_1mhz_db find obe_db at=1Meg
+meas ac obe_30mhz_db find obe_db at=30Meg
+print obe_1mhz_db obe_30mhz_db
+alter vin ac = [ 1 0 ]
+alter vip ac = [ 1 0 ]
+ac dec 10 1Meg 30Meg
+let cm_gain_vv = mag(v(voutp) - v(voutn))
+meas ac cm_gain_1mhz_vv find cm_gain_vv at=1Meg
+meas ac cm_gain_30mhz_vv find cm_gain_vv at=30Meg
+alter rsin = 5000
+alter rsip = 5000
+alter vin ac = [ 0.5 180 ]
+alter vip ac = [ 0.5 0 ]
+ac dec 10 1Meg 30Meg
+let dm_gain_rsig_vv = mag(v(voutp) - v(voutn))
+meas ac dm_gain_rsig_1mhz_vv find dm_gain_rsig_vv at=1Meg
+meas ac dm_gain_rsig_30mhz_vv find dm_gain_rsig_vv at=30Meg
+alter vin ac = [ 1 0 ]
+alter vip ac = [ 1 0 ]
+ac dec 10 1Meg 30Meg
+let cm_gain_rsig_vv = mag(v(voutp) - v(voutn))
+meas ac cm_gain_rsig_1mhz_vv find cm_gain_rsig_vv at=1Meg
+meas ac cm_gain_rsig_30mhz_vv find cm_gain_rsig_vv at=30Meg
+alter rsin = 1m
+alter rsip = 1m
+alter vin ac = [ 0 0 ]
+alter vip ac = [ 0 0 ]
+alter vdd ac = [ 1 0 ]
+ac dec 10 1Meg 30Meg
+let ps_gain_vv = mag(v(voutp) - v(voutn))
+meas ac ps_gain_1mhz_vv find ps_gain_vv at=1Meg
+meas ac ps_gain_30mhz_vv find ps_gain_vv at=30Meg
+alter vdd ac = [ 0 0 ]
+alter vin ac = [ 0.5 180 ]
+alter vip ac = [ 0.5 0 ]
+option sparse
+noise v(voutp,voutn) VIP dec 20 100k 30Meg
+let input_noise_vrms = inoise_total
+print input_noise_vrms
+quit
+.endc
+.end

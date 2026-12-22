@@ -1,0 +1,12 @@
+case_id,corner,vdd_v,temperature_c,benches
+tt_1p80v_27c,tt,1.80,27,tb_fft.spi;tb_static.spi
+ss_1p62v_m40c,ss,1.62,-40,tb_fft.spi;tb_static.spi
+ss_1p62v_125c,ss,1.62,125,tb_fft.spi;tb_static.spi
+ss_1p80v_27c,ss,1.80,27,tb_fft.spi;tb_static.spi
+ss_1p98v_m40c,ss,1.98,-40,tb_fft.spi;tb_static.spi
+ss_1p98v_125c,ss,1.98,125,tb_fft.spi;tb_static.spi
+ff_1p62v_m40c,ff,1.62,-40,tb_fft.spi;tb_static.spi
+ff_1p62v_125c,ff,1.62,125,tb_fft.spi;tb_static.spi
+ff_1p80v_27c,ff,1.80,27,tb_fft.spi;tb_static.spi
+ff_1p98v_m40c,ff,1.98,-40,tb_fft.spi;tb_static.spi
+ff_1p98v_125c,ff,1.98,125,tb_fft.spi;tb_static.spi

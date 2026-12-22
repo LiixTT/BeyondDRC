@@ -1,0 +1,55 @@
+* Five-transistor OTA: open-loop CMRR at 1 kHz and 1 MHz (0-Ohm and 5-kOhm source impedance).
+.option klu
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/circuit.spi"
+.options reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+VSS vss 0 0
+VDD vdd vss {supply}
+
+IBIASCM vdd ibias_cm 50u
+VCMP vinp_cm_s vss {supply/2} AC 1
+VCMN vinn_cm_s vss {supply/2} AC 1
+RSIGP vinp_cm_s vinp_cm 1m noisy=0
+RSIGN vinn_cm_s vinn_cm 1m noisy=0
+XCM vss ibias_cm vdd vinn_cm vinp_cm vout_cm ota_5t
+CLCM vout_cm vss 1p
+
+IBIASDM vdd ibias_dm 50u
+VDMP vinp_dm_s vss {supply/2} AC 0.5
+VDMN vinn_dm_s vss {supply/2} AC -0.5
+RSIGP_DM vinp_dm_s vinp_dm 1m noisy=0
+RSIGN_DM vinn_dm_s vinn_dm 1m noisy=0
+XDM vss ibias_dm vdd vinn_dm vinp_dm vout_dm ota_5t
+CLDM vout_dm vss 1p
+
+.control
+set numdgt=17
+set noaskquit
+option klu
+ac dec 50 10 10Meg
+let adm = v(vout_dm)/(v(vinp_dm_s)-v(vinn_dm_s))
+let vcm = 0.5*(v(vinp_cm_s)+v(vinn_cm_s))
+let acm = v(vout_cm)/vcm
+let cmrr_db = db(adm/acm)
+meas ac cmrr_db_1khz FIND cmrr_db AT=1k
+meas ac cmrr_db_1mhz FIND cmrr_db AT=1Meg
+set wr_singlescale
+set wr_vecnames
+wrdata response.dat cmrr_db
+option klu
+alter rsigp = 5000
+alter rsign = 5000
+alter rsigp_dm = 5000
+alter rsign_dm = 5000
+ac dec 10 1k 10Meg
+let adm_r = v(vout_dm)/(v(vinp_dm_s)-v(vinn_dm_s))
+let vcm_r = 0.5*(v(vinp_cm_s)+v(vinn_cm_s))
+let acm_r = v(vout_cm)/vcm_r
+let cmrr_rsig_db = db(adm_r/acm_r)
+meas ac cmrr_rsig_db_1mhz FIND cmrr_rsig_db AT=1Meg
+quit
+.endc
+.end

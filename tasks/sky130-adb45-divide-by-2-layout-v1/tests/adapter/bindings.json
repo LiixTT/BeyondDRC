@@ -1,0 +1,358 @@
+{
+  "task_id": "sky130-adb45-divide-by-2-layout-v1",
+  "driver_sha256": "c5571b6543a7fa380119f17107f92a986b8c1c2446850c18849fdfb53cba50a6",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "FF", "voltage_v": 1.8, "temperature_c": 27.0}
+  ],
+  "limits_sha256": "0247be6764ad097782a833f464ce22e9731fa5df0f9b344f042d061bcfaba9e1",
+  "conditions_sha256": "5503df3d0eb2527cc1aee6be3cf7ccc30257d60656895ed44f30b17b3d68580c",
+  "metric_rules": {
+    "electrical.limits.active_power_uw": {"corners": ["TT", "SS", "FF"], "scale": 1000000.0, "bindings": [["div", "power_w"]]},
+    "electrical.limits.async_reset_low_delay_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000000.0,
+      "bindings": [["rst", "reset_low_delay_s"]]
+    },
+    "electrical.limits.c2q_skew_ps": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "c2q_skew_ps"]]},
+    "electrical.limits.clock_to_output_delay_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "clock_to_output_delay_ps", 0],
+        ["derived", "clock_to_output_delay_ps", 1],
+        ["derived", "clock_to_output_delay_ps", 2],
+        ["derived", "clock_to_output_delay_ps", 3],
+        ["derived", "clock_to_output_delay_ps", 4],
+        ["derived", "clock_to_output_delay_ps", 5],
+        ["derived", "clock_to_output_delay_ps", 6]
+      ]
+    },
+    "electrical.limits.divide_ratio": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["div", "divide_ratio"]]},
+    "electrical.limits.duty_cycle_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "duty_cycle_pct", 0],
+        ["derived", "duty_cycle_pct", 1],
+        ["derived", "duty_cycle_pct", 2],
+        ["derived", "duty_cycle_pct", 3],
+        ["derived", "duty_cycle_pct", 4],
+        ["derived", "duty_cycle_pct", 5]
+      ]
+    },
+    "electrical.limits.edge_asymmetry_ps": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "edge_asymmetry_ps"]]},
+    "electrical.limits.input_frequency_hz": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "input_frequency_hz"]]},
+    "electrical.limits.output_high_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_high_v", 0],
+        ["derived", "output_high_v", 1],
+        ["derived", "output_high_v", 2],
+        ["derived", "output_high_v", 3]
+      ]
+    },
+    "electrical.limits.output_low_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_low_v", 0],
+        ["derived", "output_low_v", 1],
+        ["derived", "output_low_v", 2],
+        ["derived", "output_low_v", 3]
+      ]
+    },
+    "electrical.limits.output_period_s": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_period_s", 0],
+        ["derived", "output_period_s", 1],
+        ["derived", "output_period_s", 2],
+        ["derived", "output_period_s", 3]
+      ]
+    },
+    "electrical.limits.output_tfall_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_tfall_ps", 0],
+        ["derived", "output_tfall_ps", 1],
+        ["derived", "output_tfall_ps", 2]
+      ]
+    },
+    "electrical.limits.output_trise_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_trise_ps", 0],
+        ["derived", "output_trise_ps", 1],
+        ["derived", "output_trise_ps", 2]
+      ]
+    },
+    "limits:2:input_frequency_ghz": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "input_frequency_ghz"]]},
+    "limits:3:output_frequency_ghz": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "output_frequency_ghz"]]},
+    "limits:4:divide_ratio": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["div", "divide_ratio"]]},
+    "limits:5:duty_cycle_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "duty_cycle_pct", 0],
+        ["derived", "duty_cycle_pct", 1],
+        ["derived", "duty_cycle_pct", 2],
+        ["derived", "duty_cycle_pct", 3],
+        ["derived", "duty_cycle_pct", 4],
+        ["derived", "duty_cycle_pct", 5]
+      ]
+    },
+    "limits:6:output_low_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_low_v", 0],
+        ["derived", "output_low_v", 1],
+        ["derived", "output_low_v", 2],
+        ["derived", "output_low_v", 3]
+      ]
+    },
+    "limits:7:output_high_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_high_v", 0],
+        ["derived", "output_high_v", 1],
+        ["derived", "output_high_v", 2],
+        ["derived", "output_high_v", 3]
+      ]
+    },
+    "limits:8:clock_to_output_delay_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "clock_to_output_delay_ps", 0],
+        ["derived", "clock_to_output_delay_ps", 1],
+        ["derived", "clock_to_output_delay_ps", 2],
+        ["derived", "clock_to_output_delay_ps", 3],
+        ["derived", "clock_to_output_delay_ps", 4],
+        ["derived", "clock_to_output_delay_ps", 5],
+        ["derived", "clock_to_output_delay_ps", 6]
+      ]
+    },
+    "limits:9:c2q_skew_ps": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "c2q_skew_ps"]]},
+    "limits:10:output_trise_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_trise_ps", 0],
+        ["derived", "output_trise_ps", 1],
+        ["derived", "output_trise_ps", 2]
+      ]
+    },
+    "limits:11:output_tfall_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1.0,
+      "bindings": [
+        ["derived", "output_tfall_ps", 0],
+        ["derived", "output_tfall_ps", 1],
+        ["derived", "output_tfall_ps", 2]
+      ]
+    },
+    "limits:12:edge_asymmetry_ps": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "edge_asymmetry_ps"]]},
+    "limits:13:active_power_uw": {"corners": ["TT", "SS", "FF"], "scale": 1000000.0, "bindings": [["div", "power_w"]]},
+    "limits:14:async_reset_low_delay_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000000.0,
+      "bindings": [["rst", "reset_low_delay_s"]]
+    }
+  },
+  "measurement_dependencies": [],
+  "with_skewed": {
+    "selected_corners": [
+      {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SF", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "FS", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SS", "voltage_v": 1.8, "temperature_c": 27.0}
+    ],
+    "metric_rules": {
+      "electrical.limits.active_power_uw": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1000000.0, "bindings": [["div", "power_w"]]},
+      "electrical.limits.async_reset_low_delay_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1000000000000.0,
+        "bindings": [["rst", "reset_low_delay_s"]]
+      },
+      "electrical.limits.c2q_skew_ps": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "c2q_skew_ps"]]},
+      "electrical.limits.clock_to_output_delay_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "clock_to_output_delay_ps", 0],
+          ["derived", "clock_to_output_delay_ps", 1],
+          ["derived", "clock_to_output_delay_ps", 2],
+          ["derived", "clock_to_output_delay_ps", 3],
+          ["derived", "clock_to_output_delay_ps", 4],
+          ["derived", "clock_to_output_delay_ps", 5],
+          ["derived", "clock_to_output_delay_ps", 6]
+        ]
+      },
+      "electrical.limits.divide_ratio": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1, "bindings": [["div", "divide_ratio"]]},
+      "electrical.limits.duty_cycle_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "duty_cycle_pct", 0],
+          ["derived", "duty_cycle_pct", 1],
+          ["derived", "duty_cycle_pct", 2],
+          ["derived", "duty_cycle_pct", 3],
+          ["derived", "duty_cycle_pct", 4],
+          ["derived", "duty_cycle_pct", 5]
+        ]
+      },
+      "electrical.limits.edge_asymmetry_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [["derived", "edge_asymmetry_ps"]]
+      },
+      "electrical.limits.input_frequency_hz": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [["derived", "input_frequency_hz"]]
+      },
+      "electrical.limits.output_high_v": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_high_v", 0],
+          ["derived", "output_high_v", 1],
+          ["derived", "output_high_v", 2],
+          ["derived", "output_high_v", 3]
+        ]
+      },
+      "electrical.limits.output_low_v": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_low_v", 0],
+          ["derived", "output_low_v", 1],
+          ["derived", "output_low_v", 2],
+          ["derived", "output_low_v", 3]
+        ]
+      },
+      "electrical.limits.output_period_s": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_period_s", 0],
+          ["derived", "output_period_s", 1],
+          ["derived", "output_period_s", 2],
+          ["derived", "output_period_s", 3]
+        ]
+      },
+      "electrical.limits.output_tfall_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_tfall_ps", 0],
+          ["derived", "output_tfall_ps", 1],
+          ["derived", "output_tfall_ps", 2]
+        ]
+      },
+      "electrical.limits.output_trise_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_trise_ps", 0],
+          ["derived", "output_trise_ps", 1],
+          ["derived", "output_trise_ps", 2]
+        ]
+      },
+      "limits:2:input_frequency_ghz": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [["derived", "input_frequency_ghz"]]
+      },
+      "limits:3:output_frequency_ghz": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [["derived", "output_frequency_ghz"]]
+      },
+      "limits:4:divide_ratio": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1, "bindings": [["div", "divide_ratio"]]},
+      "limits:5:duty_cycle_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "duty_cycle_pct", 0],
+          ["derived", "duty_cycle_pct", 1],
+          ["derived", "duty_cycle_pct", 2],
+          ["derived", "duty_cycle_pct", 3],
+          ["derived", "duty_cycle_pct", 4],
+          ["derived", "duty_cycle_pct", 5]
+        ]
+      },
+      "limits:6:output_low_v": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_low_v", 0],
+          ["derived", "output_low_v", 1],
+          ["derived", "output_low_v", 2],
+          ["derived", "output_low_v", 3]
+        ]
+      },
+      "limits:7:output_high_v": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_high_v", 0],
+          ["derived", "output_high_v", 1],
+          ["derived", "output_high_v", 2],
+          ["derived", "output_high_v", 3]
+        ]
+      },
+      "limits:8:clock_to_output_delay_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "clock_to_output_delay_ps", 0],
+          ["derived", "clock_to_output_delay_ps", 1],
+          ["derived", "clock_to_output_delay_ps", 2],
+          ["derived", "clock_to_output_delay_ps", 3],
+          ["derived", "clock_to_output_delay_ps", 4],
+          ["derived", "clock_to_output_delay_ps", 5],
+          ["derived", "clock_to_output_delay_ps", 6]
+        ]
+      },
+      "limits:9:c2q_skew_ps": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "c2q_skew_ps"]]},
+      "limits:10:output_trise_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_trise_ps", 0],
+          ["derived", "output_trise_ps", 1],
+          ["derived", "output_trise_ps", 2]
+        ]
+      },
+      "limits:11:output_tfall_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [
+          ["derived", "output_tfall_ps", 0],
+          ["derived", "output_tfall_ps", 1],
+          ["derived", "output_tfall_ps", 2]
+        ]
+      },
+      "limits:12:edge_asymmetry_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1.0,
+        "bindings": [["derived", "edge_asymmetry_ps"]]
+      },
+      "limits:13:active_power_uw": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1000000.0, "bindings": [["div", "power_w"]]},
+      "limits:14:async_reset_low_delay_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1000000000000.0,
+        "bindings": [["rst", "reset_low_delay_s"]]
+      }
+    }
+  }
+}

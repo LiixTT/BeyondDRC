@@ -1,0 +1,6 @@
+corner,supply_v,temp_c,benches
+tt,1.8,27,loop+settling+noise+cmfb_recovery+ranges+cmrr_psrr
+ff,1.98,-40,loop+settling+noise+cmfb_recovery+cmrr_psrr
+fs,1.8,27,loop+settling+noise+cmfb_recovery
+sf,1.8,27,loop+settling+noise+cmfb_recovery
+ss,1.62,125,loop+settling+noise+cmfb_recovery+cmrr_psrr

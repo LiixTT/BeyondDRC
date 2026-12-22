@@ -1,0 +1,32 @@
+* Schematic Netlist (in um)
+* Top Cell: adb23_L0_switched_resistor_dac_5bit
+
+.subckt adb23_L0_switched_resistor_dac_5bit b0 b1 b2 b3 b4 vdd vout vss
+XCXCOUT vout vss sky130_fd_pr__cap_mim_m3_1 w=12.5 l=12.5 m=1
+XMXMSN4 net1 net6 vss vss sky130_fd_pr__nfet_01v8 w=192 l=0.15 m=1 nf=48
+XMXMSN3 net2 net5 vss vss sky130_fd_pr__nfet_01v8 w=96 l=0.15 m=1 nf=24
+XMXMSN2 net9 net0 vss vss sky130_fd_pr__nfet_01v8 w=48 l=0.15 m=1 nf=12
+XMXMSN1 net8 net3 vss vss sky130_fd_pr__nfet_01v8 w=24 l=0.15 m=1 nf=6
+XMXMSN0 net7 net4 vss vss sky130_fd_pr__nfet_01v8 w=12 l=0.15 m=1 nf=3
+XMXMIN4 net6 b4 vss vss sky130_fd_pr__nfet_01v8 w=24 l=0.15 m=1 nf=6
+XMXMIN3 net5 b3 vss vss sky130_fd_pr__nfet_01v8 w=8 l=0.15 m=1 nf=2
+XMXMIN2 net0 b2 vss vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 m=1 nf=1
+XMXMIN1 net3 b1 vss vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 m=1 nf=1
+XMXMIN0 net4 b0 vss vss sky130_fd_pr__nfet_01v8 w=4 l=0.15 m=1 nf=1
+XMXMSP4 net1 net6 vdd vdd sky130_fd_pr__pfet_01v8 w=384 l=0.15 m=1 nf=96
+XMXMSP3 net2 net5 vdd vdd sky130_fd_pr__pfet_01v8 w=192 l=0.15 m=1 nf=48
+XMXMSP2 net9 net0 vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=0.15 m=1 nf=24
+XMXMSP1 net8 net3 vdd vdd sky130_fd_pr__pfet_01v8 w=48 l=0.15 m=1 nf=12
+XMXMSP0 net7 net4 vdd vdd sky130_fd_pr__pfet_01v8 w=24 l=0.15 m=1 nf=6
+XMXMIP4 net6 b4 vdd vdd sky130_fd_pr__pfet_01v8 w=96 l=0.15 m=1 nf=24
+XMXMIP3 net5 b3 vdd vdd sky130_fd_pr__pfet_01v8 w=32 l=0.15 m=1 nf=8
+XMXMIP2 net0 b2 vdd vdd sky130_fd_pr__pfet_01v8 w=16 l=0.15 m=1 nf=4
+XMXMIP1 net3 b1 vdd vdd sky130_fd_pr__pfet_01v8 w=12 l=0.15 m=1 nf=3
+XMXMIP0 net4 b0 vdd vdd sky130_fd_pr__pfet_01v8 w=12 l=0.15 m=1 nf=3
+XRRT vout vss vss sky130_fd_pr__res_xhigh_po_0p69 w=0.69 l=13.2 m=1
+XRR4 net1 vout vss sky130_fd_pr__res_xhigh_po_0p69 w=0.69 l=0.7 m=1
+XRR3 net2 vout vss sky130_fd_pr__res_xhigh_po_0p69 w=0.69 l=1.55 m=1
+XRR2 net9 vout vss sky130_fd_pr__res_xhigh_po_0p69 w=0.69 l=3.3 m=1
+XRR1 net8 vout vss sky130_fd_pr__res_xhigh_po_0p69 w=0.69 l=6.6 m=1
+XRR0 net7 vout vss sky130_fd_pr__res_xhigh_po_0p69 w=0.69 l=13.2 m=1
+.ends adb23_L0_switched_resistor_dac_5bit

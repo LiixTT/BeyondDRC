@@ -1,0 +1,9 @@
+case_id,metric,unit,minimum,maximum
+all_5_corners_1g_to_4g,minimum_cycle_swing_vpp,mVpp,250.0,
+all_5_corners_1g_to_4g,target_tone_vpp,mVpp,250.0,
+all_5_corners_1g_to_4g,duty_cycle_pct,%,45.0,55.0
+all_5_corners_1g_to_4g,c2q_delay_ps,ps,0.0,150.0
+all_5_corners_1g_to_4g,amp_imbalance_pct,%,0.0,5.0
+all_5_corners_1g_to_4g,phase_skew_deg,deg,0.0,5.0
+all_5_corners_1g_to_4g,c2c_jitter_pct,%,0.0,0.5
+all_5_corners,dc_power_mw,mW,0.0,1.5

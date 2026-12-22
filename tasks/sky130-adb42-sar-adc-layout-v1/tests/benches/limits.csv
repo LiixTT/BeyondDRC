@@ -1,0 +1,10 @@
+case_id,metric,unit,minimum,maximum
+all_5_corners,input_offset_abs_mv,mV,0.0,1.0
+all_5_corners,regeneration_delay_ps,ps,0.0,1500.0
+all_5_corners,precharge_residual_mv,mV,0.0,5.0
+all_5_corners,memory_neg_diff_v,V,,-0.90
+all_5_corners,memory_pos_diff_v,V,0.90,
+all_5_corners,kickback_pp_mv,mV,0.0,5.0
+all_5_corners,dynamic_power_uw,uW,0.0,190.0
+cm_and_supply_drift,vos_cm_drift_mv,mV,0.0,1.0
+cm_and_supply_drift,vos_ps_drift_mv,mV,0.0,1.0

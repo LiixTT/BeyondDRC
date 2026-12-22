@@ -1,0 +1,2 @@
+case_id,corner,vdd_v,temperature_c,benches
+nominal_tt_1p80v_27c,tt,1.80,27,tb_cmrr.spi;tb_op_ac_noise.spi;tb_psrr_minus.spi;tb_psrr_plus.spi;tb_step.spi

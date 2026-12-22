@@ -1,0 +1,93 @@
+{
+  "task_id": "sky130-adb23-switched-resistor-dac-5bit-layout-v1",
+  "driver_sha256": "a3fb14d091089f61545db14f15e24226bdf8c29937571d52d2b8522278df9cc0",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.62, "temperature_c": 125.0},
+    {"name": "FF", "voltage_v": 1.98, "temperature_c": -40.0}
+  ],
+  "limits_sha256": "ba6cb283da330e7fdfee2145d8f69297613bbc6b10b90caef30ce8a30e3432f5",
+  "conditions_sha256": "9f0327a1411239f0bd27696fa4d77f5a7014c1a81a321958b2b87fca781e2a6e",
+  "metric_rules": {
+    "electrical.dnl_abs_lsb": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "dnl_lsb_max"]]},
+    "electrical.full_scale_error_mv": {"corners": ["TT", "SS", "FF"], "scale": 1000.0, "bindings": [["ramp", "full_scale_error_v"]]},
+    "electrical.gain_error_abs_pct": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "gain_error_pct"]]},
+    "electrical.inl_lsb": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "inl_lsb_max"]]},
+    "electrical.major_carry_excursion_lsb": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["transition", "excursion_lsb_max"]]},
+    "electrical.major_carry_glitch_v_ns": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["transition", "glitch_impulse_v_ns"]]},
+    "electrical.step_exclusive_min_v": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "step_exclusive_min_v"]]},
+    "electrical.offset_abs_lsb": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "offset_lsb"]]},
+    "electrical.output_resistance_kohm": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 0.001,
+      "bindings": [
+        ["rout", "rout_code0_ohm"],
+        ["rout", "rout_code4_ohm"],
+        ["rout", "rout_code15_ohm"],
+        ["rout", "rout_code16_ohm"],
+        ["rout", "rout_code28_ohm"],
+        ["rout", "rout_code31_ohm"]
+      ]
+    },
+    "electrical.power_uw": {"corners": ["TT", "SS", "FF"], "scale": 1000000.0, "bindings": [["ramp", "power_avg_w"]]},
+    "electrical.rise_fall_time_exclusive_ns": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000.0,
+      "bindings": [["transition", "rise_fall_time_s"]]
+    },
+    "electrical.rise_fall_time_ns": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000.0,
+      "bindings": [["transition", "rise_fall_time_s"]]
+    },
+    "electrical.settling_end_error_lsb": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["transition", "settling_end_error_lsb_max"]]
+    },
+    "electrical.settling_time_ns": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000.0,
+      "bindings": [["transition", "settling_time_s"]]
+    },
+    "electrical.zero_code_error_mv": {"corners": ["TT", "SS", "FF"], "scale": 1000.0, "bindings": [["ramp", "zero_code_error_v"]]},
+    "limits:2:monotonic_32_codes_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "monotonic_numeric"]]},
+    "limits:3:dnl_lsb_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "dnl_lsb_max"]]},
+    "limits:4:inl_lsb_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "inl_lsb_max"]]},
+    "limits:5:zero_code_error_mv_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1000.0, "bindings": [["ramp", "zero_code_error_v"]]},
+    "limits:6:full_scale_error_mv_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1000.0, "bindings": [["ramp", "full_scale_error_v"]]},
+    "limits:7:offset_lsb_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "offset_lsb"]]},
+    "limits:8:gain_error_pct_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["ramp", "gain_error_pct"]]},
+    "limits:9:settling_time_pvt": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000.0,
+      "bindings": [["transition", "settling_time_s"]]
+    },
+    "limits:10:settling_end_error_lsb_pvt": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["transition", "settling_end_error_lsb_max"]]
+    },
+    "limits:11:major_carry_excursion_lsb_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["transition", "excursion_lsb_max"]]},
+    "limits:12:major_carry_glitch_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["transition", "glitch_impulse_v_ns"]]},
+    "limits:13:rise_fall_time_ns_pvt": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000000.0,
+      "bindings": [["transition", "rise_fall_time_s"]]
+    },
+    "limits:14:output_resistance_kohm_pvt": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 0.001,
+      "bindings": [
+        ["rout", "rout_code0_ohm"],
+        ["rout", "rout_code4_ohm"],
+        ["rout", "rout_code15_ohm"],
+        ["rout", "rout_code16_ohm"],
+        ["rout", "rout_code28_ohm"],
+        ["rout", "rout_code31_ohm"]
+      ]
+    },
+    "limits:15:power_uw_pvt": {"corners": ["TT", "SS", "FF"], "scale": 1000000.0, "bindings": [["ramp", "power_avg_w"]]}
+  },
+  "measurement_dependencies": []
+}
