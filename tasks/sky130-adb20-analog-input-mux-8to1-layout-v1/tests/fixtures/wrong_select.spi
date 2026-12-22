@@ -1,4 +1,0 @@
-.subckt input_mux_8to1 AVDD AVSS S2 S1 S0 VIN7 VIN6 VIN5 VIN4 VIN3 VIN2 VIN1 VIN0 VO
-XMN VIN0 AVDD VO AVSS sky130_fd_pr__nfet_01v8 w=10 l=0.15 m=10 mult=10
-XMP VIN0 AVSS VO AVDD sky130_fd_pr__pfet_01v8 w=10 l=0.15 m=10 mult=10
-.ends input_mux_8to1
