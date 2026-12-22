@@ -28,7 +28,7 @@ import threading
 import time
 import uuid
 
-from beyonddrc_stage2 import protocol_v1 as protocol
+from beyonddrc_stage2 import electrical_response as protocol
 from beyonddrc_stage2.external_probe_common import logical_lines, spice_number
 
 

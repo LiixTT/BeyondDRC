@@ -21,7 +21,7 @@ import shutil
 import stat
 import tempfile
 
-from beyonddrc_stage2 import protocol_v1 as protocol
+from beyonddrc_stage2 import electrical_response as protocol
 from beyonddrc_stage2 import native_adapter_additional as additional
 from beyonddrc_stage2 import native_adapter_amplifiers as amplifiers
 from beyonddrc_stage2 import native_adapter_sweeps as sweeps

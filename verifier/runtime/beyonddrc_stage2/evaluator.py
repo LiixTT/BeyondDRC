@@ -320,7 +320,7 @@ def _build_stage2_plan(context: dict[str, Any]) -> dict[str, Any]:
         official_passive_sources,
     )
     from .external_probe_common import sha256
-    from .protocol_v1_1_acquisition import substrate
+    from .physical_acquisition import substrate
     from .runtime_helpers import write_json
     from .substrate_thermal_pde_probe import SUBSTRATE_DC_MODEL_VERSION
     from .uncertainty_common import contract_top_cell, load_regions
@@ -643,7 +643,7 @@ def evaluate_single_layout(
     """Run the complete frozen 5-channel Stage-2 physical stress evaluation on one GDS."""
     from . import direct_electrical as de
     from . import native_perturbation_adapter as adapter
-    from . import protocol_v1 as protocol
+    from . import electrical_response as protocol
     from . import stress_grid
     from .native_adapter_cases import SPARSE_ONLY_TASKS
     from .physical_stress_probes import analyze_single_via_fault_tolerance

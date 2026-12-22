@@ -27,7 +27,7 @@ from collections import defaultdict
 import math
 from typing import Any
 
-from . import protocol_v1 as protocol
+from . import electrical_response as protocol
 
 BLACK_125C_DERATING = math.exp(
     -0.7 / (2.0 * 8.617333262e-5) * (1.0 / 363.15 - 1.0 / 398.15)

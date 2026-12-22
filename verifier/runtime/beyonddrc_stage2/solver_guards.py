@@ -719,7 +719,7 @@ def compute_perturbation_sensitivity(
 ) -> dict[str, Any]:
     """Compute normalized perturbation sensitivity `s = adverse_delta / headroom` and relative shift.
 
-    Compatible with both `protocol_v1.MetricSpec` instances and plain spec dicts
+    Compatible with both `electrical_response.MetricSpec` instances and plain spec dicts
     (`direction`, `lower`, `upper`, optional `metric`, `unit`, `key`).
     """
     b = _finite_float(baseline_value)

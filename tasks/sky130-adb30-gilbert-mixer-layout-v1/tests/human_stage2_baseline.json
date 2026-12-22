@@ -4,7 +4,7 @@
   "circuit": "adb30",
   "reference": "human_solution",
   "gds_sha256": "defba21e3f61371d1e53f6dbc0785efc3e0d04309b08df94e8c8a140ae009689",
-  "contract_sha256": "c77969c3aa6d0859782cb7b2090a8f737af1a62e84206e64b45de0c334c78d20",
+  "contract_sha256": "0df2820b830f8026b63b705945407b59984439ae1b9553a018e3b77e38791d4f",
   "corners": [
     "TT",
     "SS",
