@@ -1,5 +1,5 @@
 {
-  "release": "7715a037016dc254",
+  "release": "245289e61433af39",
   "built_for": "LiixTT/BeyondDRC GitHub Pages",
   "files": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "path": "docs/site/bundle.js",
-      "sha256": "4803d14baacf58cd440c2da19c73f7a5797f6d24bec8b9b74bb7f05a76fbfa53",
+      "sha256": "88c2b44db7bc48dba5ad3c88baaa70bc6e9bd29586bb50fd0fb42017971adec9",
       "bytes": 680
     },
     {
@@ -1169,23 +1169,23 @@
     },
     {
       "path": "docs/site/compare-previews/6d4f3cb3a4f3c1bab2579899-thumb.png",
-      "sha256": "ee8d628a578b795d4a90e515d1de9063dd1ca14d1b91ad6674e5fc84f111a36b",
-      "bytes": 17380
+      "sha256": "0bdc2c3ae7f5289f7d8171592b21e991f51d212299cdabc2960264438d7f9c41",
+      "bytes": 10320
     },
     {
       "path": "docs/site/compare-previews/6d4f3cb3a4f3c1bab2579899.png",
-      "sha256": "d951b261354e45a3e9dde238d612992f96b570a9261025a36136366622a18627",
-      "bytes": 101822
+      "sha256": "1df2ecfe6cfe24195a35681197380854333ce333ee5d5fb73471e8da89bdf702",
+      "bytes": 34000
     },
     {
       "path": "docs/site/compare-previews/6d621f37619f101e0baf8d41-thumb.png",
-      "sha256": "1be688412389c1e38c2eca3e4ddc29f4ca84dee0cb11604d102ad0550c784d22",
-      "bytes": 16638
+      "sha256": "597afb1a719ee0d59596a152d18bb36c5f8369c992831713731c13db328ea7f4",
+      "bytes": 13393
     },
     {
       "path": "docs/site/compare-previews/6d621f37619f101e0baf8d41.png",
-      "sha256": "4276ce653b3314b787323e3260f7ab0a6383a99780400cf79529660c0cd8ceff",
-      "bytes": 88533
+      "sha256": "667fa8b7ecd75e3ddcb6afc269a1eb7cc50902ebbd20af9c1f28bbb4006194cb",
+      "bytes": 48048
     },
     {
       "path": "docs/site/compare-previews/6edf96ab0d8a88f136c2f5aa-thumb.png",
@@ -1199,13 +1199,13 @@
     },
     {
       "path": "docs/site/compare-previews/7323005f41d8b8262d607a6a-thumb.png",
-      "sha256": "f7f89e8102b0be99437b9ebc4647f365aa99f660f186cc3fe1a7a09f1542afcd",
-      "bytes": 12733
+      "sha256": "284fa47236a031443905915b1cac5f4874f8b0c83845f76979567d88fc1c0f78",
+      "bytes": 11975
     },
     {
       "path": "docs/site/compare-previews/7323005f41d8b8262d607a6a.png",
-      "sha256": "2c63606868233014db663a638ca0962b06f0b9f1773c25df9518fc60bd61c60d",
-      "bytes": 76702
+      "sha256": "0cee0c6d36280b149932999268fdc5af720c4343917e7fbbb26d39bfbf48788c",
+      "bytes": 35126
     },
     {
       "path": "docs/site/compare-previews/75f8dfaaf2c89caa66006f2f-thumb.png",
@@ -2119,13 +2119,13 @@
     },
     {
       "path": "docs/site/compare-previews/dba80ffd496bddb88f3cd7d1-thumb.png",
-      "sha256": "65ee355473b4395bfda626d04e6f2b0a633054408b182592e68ad8587332f859",
-      "bytes": 17760
+      "sha256": "e203413a8cbfbf217655b8535d65772273d7d202ddb55c64c5f025e53117b738",
+      "bytes": 12261
     },
     {
       "path": "docs/site/compare-previews/dba80ffd496bddb88f3cd7d1.png",
-      "sha256": "35aa1a203b960f78b9758e78447b974c254090c91f41085b2a9650a333f1adca",
-      "bytes": 94669
+      "sha256": "d5a7ab72bb5f2245567e12a98dd1e3668a616d76e956545a087611f816cb59ac",
+      "bytes": 42940
     },
     {
       "path": "docs/site/compare-previews/dd7ab7fb11ad3a52b52d809a-thumb.webp",
@@ -4379,8 +4379,8 @@
     },
     {
       "path": "docs/site/rnl/manifest.json",
-      "sha256": "1b4e3565dca04519a6f846a383a77d2b25c3b8c4add6a277358b416c45dad3a5",
-      "bytes": 46278
+      "sha256": "c2f54df891ccc381f9bb01ad5274f706dc7945502052d25dd30286d2d2de8713",
+      "bytes": 48545
     },
     {
       "path": "docs/site/rnl/sky130-adb02-programmable-current-mirror-layout-v1.a109ee8552c1f08a.js",
@@ -4438,14 +4438,14 @@
       "bytes": 93889
     },
     {
-      "path": "docs/site/rnl/sky130-adb20-analog-input-mux-8to1-layout-v1.d9664732321e32ea.js",
-      "sha256": "d9664732321e32ea1b744cb3c5abf02055f17e4b93f527b24e2cfbb998a6923a",
-      "bytes": 314406
+      "path": "docs/site/rnl/sky130-adb20-analog-input-mux-8to1-layout-v1.64346825c6c8319c.js",
+      "sha256": "24ed416f8125c060a213783d1bfdeb2106a2328faec7c6621a558fbe7ae75e9d",
+      "bytes": 667488
     },
     {
-      "path": "docs/site/rnl/sky130-adb21-high-psrr-bandgap-layout-v1.8434d0e91cdc0e59.js",
-      "sha256": "8434d0e91cdc0e59c3c566cc91589c75667639279ddb4fad66417e7f4d0711be",
-      "bytes": 846239
+      "path": "docs/site/rnl/sky130-adb21-high-psrr-bandgap-layout-v1.b1f5e4d7bfd4adc9.js",
+      "sha256": "10c64ac94cc0f4c8ab45591b3780813084e5b3141217d80d83ecaa5487a6dd4f",
+      "bytes": 761483
     },
     {
       "path": "docs/site/rnl/sky130-adb22-l0-bootstrap-gate-driver-layout-v1.dffc185949fbbfa4.js",
@@ -4478,9 +4478,9 @@
       "bytes": 108178
     },
     {
-      "path": "docs/site/rnl/sky130-adb31-bottom-plate-sampler-layout-v1.f5b0546adadc805f.js",
-      "sha256": "f5b0546adadc805fe2ec2b4659cbd68c8c37a566d33324d98c0ece80522c229c",
-      "bytes": 819692
+      "path": "docs/site/rnl/sky130-adb31-bottom-plate-sampler-layout-v1.8280a2ab7f93ee17.js",
+      "sha256": "bbdcbbae8d281b6839fa7dcc77cd4a754ef4641e855db8fac45ba7ba6d0f7ee9",
+      "bytes": 991743
     },
     {
       "path": "docs/site/rnl/sky130-adb33-sampling-feedback-ota-layout-v1.6371c2d7bec37d17.js",
@@ -4488,9 +4488,9 @@
       "bytes": 279883
     },
     {
-      "path": "docs/site/rnl/sky130-adb36-telescopic-cascode-ota-layout-v1.2534cf03fe052de3.js",
-      "sha256": "2534cf03fe052de3891abef4e5411fd73baa16de2bb5da42694a3630a72a89f2",
-      "bytes": 936336
+      "path": "docs/site/rnl/sky130-adb36-telescopic-cascode-ota-layout-v1.05baedcbd4e23949.js",
+      "sha256": "01f24837a881db964951c8351da53a7e50b55d41bf788a447f0389abc9cac3bc",
+      "bytes": 809006
     },
     {
       "path": "docs/site/rnl/sky130-adb37-three-stage-nmc-ota-layout-v1.330900d807eb43bb.js",
@@ -4534,7 +4534,7 @@
     },
     {
       "path": "docs/site/rnl-viewer.js",
-      "sha256": "90479afbf2a9349716b1bf58da83263070a11723a9805d48f35bb468e614ebe1",
+      "sha256": "06c274d048ab3d0f8ef105453cd65ca29c7277461c28f26f3c2f8aaf1c622513",
       "bytes": 41003
     },
     {
