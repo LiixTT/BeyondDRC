@@ -1,0 +1,26 @@
+.subckt ahuja_ota vss iref vdd vinp vinn vout
+XMB1 iref iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=24 nf=4
+XMT tail iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=14 nf=2
+XMS1 vcp iref vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=12 nf=2
+XMBC vbp vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=32 nf=4
+XRCP vbp vcp vss sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=1.57 m=1
+XCBP vcp vdd sky130_fd_pr__cap_mim_m3_1 w=24 l=22 m=5
+XCBB vbp vdd sky130_fd_pr__cap_mim_m3_1 w=24 l=22 m=2
+XMS2 vcn vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=32 nf=4
+XRCN vcn ncn vss sky130_fd_pr__res_xhigh_po_0p35 w=0.35 l=1.57 m=1
+XMBN ncn ncn vss vss sky130_fd_pr__nfet_01v8 l=0.35 w=5.2 nf=1
+XCBN vcn vss sky130_fd_pr__cap_mim_m3_1 w=24 l=22 m=2
+XM1 f1 vinn tail vss sky130_fd_pr__nfet_01v8 l=0.5 w=10 nf=2
+XM2 f2 vinp tail vss sky130_fd_pr__nfet_01v8 l=0.5 w=10 nf=2
+XM3 f1 vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=128 nf=16
+XM4 f2 vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=128 nf=16
+XM3C g1 vcp f1 vdd sky130_fd_pr__pfet_01v8 l=0.5 w=110 nf=11
+XM4C va vcp f2 vdd sky130_fd_pr__pfet_01v8 l=0.5 w=110 nf=11
+XM5 s5 g1 vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=30 nf=5
+XM6 s6 g1 vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=30 nf=5
+XM5C g1 vcn s5 vss sky130_fd_pr__nfet_01v8 l=0.35 w=18 nf=3
+XM6C va vcn s6 vss sky130_fd_pr__nfet_01v8 l=0.35 w=18 nf=3
+XM8 vout va vss vss sky130_fd_pr__nfet_01v8 l=0.3 w=54 nf=6
+XM9 vout vbp vdd vdd sky130_fd_pr__pfet_01v8 l=0.5 w=384 nf=48
+XCOMP vout f2 sky130_fd_pr__cap_mim_m3_1 w=24 l=23 m=3
+.ends ahuja_ota

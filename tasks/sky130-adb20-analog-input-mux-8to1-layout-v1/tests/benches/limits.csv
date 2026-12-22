@@ -1,0 +1,8 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+pvt_selected_gain,all_72_states,between,-0.001,0.001,dB,Selected-channel DC gain across all 8 channels and 9 PVT/VCM points
+pvt_selected_gain_1mhz,all_72_states,between,-0.05,0.01,dB,Selected-channel 1 MHz pass-through gain across all 72 states
+pvt_crosstalk_dc,all_72_states,max,,-100.0,dB,Worst unselected-channel DC crosstalk isolation across all 72 states
+pvt_crosstalk_1mhz,all_72_states,max,,-70.0,dB,Worst unselected-channel 1 MHz crosstalk isolation across all 72 states
+pvt_selected_bandwidth,all_72_states,min,10.0,,MHz,Selected-channel -3 dB bandwidth across all 72 states
+pvt_channel_bandwidth_match,all_9_points,max,,10.0,%,Channel-to-channel -3 dB bandwidth spread (max-min)/mean across the 8 inputs
+pvt_supply_current,all_72_states,max,,10.0,uA,Per-instance quiescent supply current across all 72 states

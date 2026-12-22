@@ -1,0 +1,308 @@
+{
+  "task_id": "sky130-adb09-cml-div2-layout-v1",
+  "driver_sha256": "35753a5c4d8c25d14e9bdb399ceed352b9f5132052b65ccdfa67fb0cf9667ffc",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "FF", "voltage_v": 1.8, "temperature_c": 27.0}
+  ],
+  "limits_sha256": "a0dfa0a785890ee3752bc6b218134d0d373169587ff66ed4a3062f97b261bdb7",
+  "conditions_sha256": "da20bcb089ef06d1c42f41546a68349a0f5b94860a2acb004a690f4a268c7328",
+  "metric_rules": {
+    "electrical.amp_imbalance_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "amp_imbalance_pct"],
+        ["speeds", 1, "metrics", "amp_imbalance_pct"],
+        ["speeds", 2, "metrics", "amp_imbalance_pct"],
+        ["speeds", 3, "metrics", "amp_imbalance_pct"]
+      ]
+    },
+    "electrical.c2c_jitter_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "c2c_jitter_pct"],
+        ["speeds", 1, "metrics", "c2c_jitter_pct"],
+        ["speeds", 2, "metrics", "c2c_jitter_pct"],
+        ["speeds", 3, "metrics", "c2c_jitter_pct"]
+      ]
+    },
+    "electrical.c2q_delay_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "c2q_delay_ps"],
+        ["speeds", 1, "metrics", "c2q_delay_ps"],
+        ["speeds", 2, "metrics", "c2q_delay_ps"],
+        ["speeds", 3, "metrics", "c2q_delay_ps"]
+      ]
+    },
+    "electrical.duty_cycle": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "duty_cycle"],
+        ["speeds", 1, "metrics", "duty_cycle"],
+        ["speeds", 2, "metrics", "duty_cycle"],
+        ["speeds", 3, "metrics", "duty_cycle"]
+      ]
+    },
+    "electrical.output_swing_vpp": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "output_swing_vpp"],
+        ["speeds", 1, "metrics", "output_swing_vpp"],
+        ["speeds", 2, "metrics", "output_swing_vpp"],
+        ["speeds", 3, "metrics", "output_swing_vpp"]
+      ]
+    },
+    "electrical.phase_skew_deg": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "phase_skew_deg"],
+        ["speeds", 1, "metrics", "phase_skew_deg"],
+        ["speeds", 2, "metrics", "phase_skew_deg"],
+        ["speeds", 3, "metrics", "phase_skew_deg"]
+      ]
+    },
+    "electrical.power_w": {"corners": ["TT", "SS", "FF"], "scale": 1, "bindings": [["power_w"]]},
+    "electrical.target_tone_vpp": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "target_tone_vpp"],
+        ["speeds", 1, "metrics", "target_tone_vpp"],
+        ["speeds", 2, "metrics", "target_tone_vpp"],
+        ["speeds", 3, "metrics", "target_tone_vpp"]
+      ]
+    },
+    "limits:2:minimum_cycle_swing_vpp": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [
+        ["speeds", 0, "metrics", "minimum_cycle_swing_vpp"],
+        ["speeds", 1, "metrics", "minimum_cycle_swing_vpp"],
+        ["speeds", 2, "metrics", "minimum_cycle_swing_vpp"],
+        ["speeds", 3, "metrics", "minimum_cycle_swing_vpp"]
+      ]
+    },
+    "limits:3:target_tone_vpp": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [
+        ["speeds", 0, "metrics", "target_tone_vpp"],
+        ["speeds", 1, "metrics", "target_tone_vpp"],
+        ["speeds", 2, "metrics", "target_tone_vpp"],
+        ["speeds", 3, "metrics", "target_tone_vpp"]
+      ]
+    },
+    "limits:4:duty_cycle_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 100,
+      "bindings": [
+        ["speeds", 0, "metrics", "duty_cycle"],
+        ["speeds", 1, "metrics", "duty_cycle"],
+        ["speeds", 2, "metrics", "duty_cycle"],
+        ["speeds", 3, "metrics", "duty_cycle"]
+      ]
+    },
+    "limits:5:c2q_delay_ps": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "c2q_delay_ps"],
+        ["speeds", 1, "metrics", "c2q_delay_ps"],
+        ["speeds", 2, "metrics", "c2q_delay_ps"],
+        ["speeds", 3, "metrics", "c2q_delay_ps"]
+      ]
+    },
+    "limits:6:amp_imbalance_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "amp_imbalance_pct"],
+        ["speeds", 1, "metrics", "amp_imbalance_pct"],
+        ["speeds", 2, "metrics", "amp_imbalance_pct"],
+        ["speeds", 3, "metrics", "amp_imbalance_pct"]
+      ]
+    },
+    "limits:7:phase_skew_deg": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "phase_skew_deg"],
+        ["speeds", 1, "metrics", "phase_skew_deg"],
+        ["speeds", 2, "metrics", "phase_skew_deg"],
+        ["speeds", 3, "metrics", "phase_skew_deg"]
+      ]
+    },
+    "limits:8:c2c_jitter_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["speeds", 0, "metrics", "c2c_jitter_pct"],
+        ["speeds", 1, "metrics", "c2c_jitter_pct"],
+        ["speeds", 2, "metrics", "c2c_jitter_pct"],
+        ["speeds", 3, "metrics", "c2c_jitter_pct"]
+      ]
+    },
+    "limits:9:dc_power_mw": {"corners": ["TT", "SS", "FF"], "scale": 1000.0, "bindings": [["power_w"]]}
+  },
+  "measurement_dependencies": [],
+  "with_skewed": {
+    "selected_corners": [
+      {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SF", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "FS", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SS", "voltage_v": 1.8, "temperature_c": 27.0}
+    ],
+    "metric_rules": {
+      "electrical.amp_imbalance_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "amp_imbalance_pct"],
+          ["speeds", 1, "metrics", "amp_imbalance_pct"],
+          ["speeds", 2, "metrics", "amp_imbalance_pct"],
+          ["speeds", 3, "metrics", "amp_imbalance_pct"]
+        ]
+      },
+      "electrical.c2c_jitter_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "c2c_jitter_pct"],
+          ["speeds", 1, "metrics", "c2c_jitter_pct"],
+          ["speeds", 2, "metrics", "c2c_jitter_pct"],
+          ["speeds", 3, "metrics", "c2c_jitter_pct"]
+        ]
+      },
+      "electrical.c2q_delay_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "c2q_delay_ps"],
+          ["speeds", 1, "metrics", "c2q_delay_ps"],
+          ["speeds", 2, "metrics", "c2q_delay_ps"],
+          ["speeds", 3, "metrics", "c2q_delay_ps"]
+        ]
+      },
+      "electrical.duty_cycle": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "duty_cycle"],
+          ["speeds", 1, "metrics", "duty_cycle"],
+          ["speeds", 2, "metrics", "duty_cycle"],
+          ["speeds", 3, "metrics", "duty_cycle"]
+        ]
+      },
+      "electrical.output_swing_vpp": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "output_swing_vpp"],
+          ["speeds", 1, "metrics", "output_swing_vpp"],
+          ["speeds", 2, "metrics", "output_swing_vpp"],
+          ["speeds", 3, "metrics", "output_swing_vpp"]
+        ]
+      },
+      "electrical.phase_skew_deg": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "phase_skew_deg"],
+          ["speeds", 1, "metrics", "phase_skew_deg"],
+          ["speeds", 2, "metrics", "phase_skew_deg"],
+          ["speeds", 3, "metrics", "phase_skew_deg"]
+        ]
+      },
+      "electrical.power_w": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1, "bindings": [["power_w"]]},
+      "electrical.target_tone_vpp": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "target_tone_vpp"],
+          ["speeds", 1, "metrics", "target_tone_vpp"],
+          ["speeds", 2, "metrics", "target_tone_vpp"],
+          ["speeds", 3, "metrics", "target_tone_vpp"]
+        ]
+      },
+      "limits:2:minimum_cycle_swing_vpp": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1000.0,
+        "bindings": [
+          ["speeds", 0, "metrics", "minimum_cycle_swing_vpp"],
+          ["speeds", 1, "metrics", "minimum_cycle_swing_vpp"],
+          ["speeds", 2, "metrics", "minimum_cycle_swing_vpp"],
+          ["speeds", 3, "metrics", "minimum_cycle_swing_vpp"]
+        ]
+      },
+      "limits:3:target_tone_vpp": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1000.0,
+        "bindings": [
+          ["speeds", 0, "metrics", "target_tone_vpp"],
+          ["speeds", 1, "metrics", "target_tone_vpp"],
+          ["speeds", 2, "metrics", "target_tone_vpp"],
+          ["speeds", 3, "metrics", "target_tone_vpp"]
+        ]
+      },
+      "limits:4:duty_cycle_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 100,
+        "bindings": [
+          ["speeds", 0, "metrics", "duty_cycle"],
+          ["speeds", 1, "metrics", "duty_cycle"],
+          ["speeds", 2, "metrics", "duty_cycle"],
+          ["speeds", 3, "metrics", "duty_cycle"]
+        ]
+      },
+      "limits:5:c2q_delay_ps": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "c2q_delay_ps"],
+          ["speeds", 1, "metrics", "c2q_delay_ps"],
+          ["speeds", 2, "metrics", "c2q_delay_ps"],
+          ["speeds", 3, "metrics", "c2q_delay_ps"]
+        ]
+      },
+      "limits:6:amp_imbalance_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "amp_imbalance_pct"],
+          ["speeds", 1, "metrics", "amp_imbalance_pct"],
+          ["speeds", 2, "metrics", "amp_imbalance_pct"],
+          ["speeds", 3, "metrics", "amp_imbalance_pct"]
+        ]
+      },
+      "limits:7:phase_skew_deg": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "phase_skew_deg"],
+          ["speeds", 1, "metrics", "phase_skew_deg"],
+          ["speeds", 2, "metrics", "phase_skew_deg"],
+          ["speeds", 3, "metrics", "phase_skew_deg"]
+        ]
+      },
+      "limits:8:c2c_jitter_pct": {
+        "corners": ["TT", "SF", "FS", "SS"],
+        "scale": 1,
+        "bindings": [
+          ["speeds", 0, "metrics", "c2c_jitter_pct"],
+          ["speeds", 1, "metrics", "c2c_jitter_pct"],
+          ["speeds", 2, "metrics", "c2c_jitter_pct"],
+          ["speeds", 3, "metrics", "c2c_jitter_pct"]
+        ]
+      },
+      "limits:9:dc_power_mw": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1000.0, "bindings": [["power_w"]]}
+    }
+  }
+}

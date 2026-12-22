@@ -18,12 +18,13 @@ UNBCSM nominal baseline warm-up):
      default to match the frozen paper protocol (`--full-tran-sub3d` opts into
      full transient Sub3D).
   4. Process Gradient (Grad3): 3 uV/um MOS/BJT + 5e-7/um Res (R_RATIO=1/6 V^-1)
-     + 2e-7/um Cap (C_RATIO=1/15 V^-1) across +/-X, +/-Y (adb06 TT-only).
+     + 2e-7/um Cap (C_RATIO=1/15 V^-1) across +/-X, +/-Y.
   5. Well Proximity Effect (WPE): 4-direction BSIM4 SCA projected-edge
      area-average integral kernel, k_well = 10 mV*um^2, V_{G,int} = V_{G,ext} - dV_th.
 """
 from __future__ import annotations
 
+from .task_policy import policy
 from contextlib import contextmanager, nullcontext
 from dataclasses import asdict
 import gc
@@ -46,7 +47,6 @@ R_RATIO = 1.0 / 6.0
 C_RATIO = 1.0 / 15.0
 WPE_1X_AMPLITUDE = 0.01
 DIRECTIONS = ("+X", "-X", "+Y", "-Y")
-STRICT_SPARSE_PINNED_SLUGS = frozenset({"adb06", "adb25", "adb41"})
 
 _SPARSE_SIM_RUNTIME_PATCH = """
 
@@ -60,6 +60,8 @@ def _effective_allows_klu(*args, **kwargs):
 """
 
 _SPARSE_CASES_PATCH = """
+
+FORCE_SPARSE = True
 
 # BEYONDDRC_FORCE_SPARSE_BEGIN
 def native_allows_klu(*args, **kwargs):
@@ -110,14 +112,6 @@ def _strict_sparse_solver_scope():
                     txt = cases_copy.read_text(encoding="utf-8")
                     if "BEYONDDRC_FORCE_SPARSE_BEGIN" not in txt:
                         cases_copy.write_text(txt + _SPARSE_CASES_PATCH, encoding="utf-8")
-                amp_copy = driver_path.with_name("alb_native_amplifiers.py")
-                if amp_copy.is_file():
-                    txt = amp_copy.read_text(encoding="utf-8")
-                    if "preferred_solver = 'klu'" in txt:
-                        amp_copy.write_text(
-                            txt.replace("preferred_solver = 'klu'", "preferred_solver = 'sparse'"),
-                            encoding="utf-8",
-                        )
                 return hooked
 
             nac.native_allows_klu = lambda *a, **kw: False
@@ -645,7 +639,6 @@ def evaluate_single_layout(
     from . import native_perturbation_adapter as adapter
     from . import electrical_response as protocol
     from . import stress_grid
-    from .native_adapter_cases import SPARSE_ONLY_TASKS
     from .physical_stress_probes import analyze_single_via_fault_tolerance
     from .runtime_helpers import extract_rcx, gds_footprint, sanitize_record
     from .sim_runtime import current_sim_slot_pool, ordered_map, resolve_cpu_budget, sim_slot_scope
@@ -661,11 +654,11 @@ def evaluate_single_layout(
     task_id = str(contract_json.get("task_id") or task_dir.name)
     slug = scoring.circuit_slug(task_id)
 
-    force_sparse = slug in STRICT_SPARSE_PINNED_SLUGS
+    force_sparse = policy(slug)['strict_sparse_pinned']
     solver_mode = (
         "sparse_pinned"
         if force_sparse
-        else ("sparse_native_only" if slug in SPARSE_ONLY_TASKS else "klu_first_unbcsm")
+        else ("sparse_native_only" if policy(slug)['sparse_only'] else "klu_first_unbcsm")
     )
 
     t_start = time.monotonic()
@@ -765,12 +758,12 @@ def evaluate_single_layout(
             try:
                 use_op_ac_dc = de.task_supports_op_ac_dc(task_dir)
                 unbcsm = de.UNBCSMState(
-                    plan_dir, corners, shared_runner=shared_runner, sim_timeout_sec=sim_timeout_sec
+                    plan_dir, corners, slug=slug, shared_runner=shared_runner, sim_timeout_sec=sim_timeout_sec
                 )
                 sb_bias_env = {}
-                if task_id.startswith("sky130-adb33-"):
-                    from .native_adb33_bias import bind_zero
-                    sb_bias_env = bind_zero(plan_dir / "adb33-zero-references", text)
+                if policy(slug).get('bias_control'):
+                    from adapter.bias import bind_zero
+                    sb_bias_env = bind_zero(plan_dir / f"{slug}-zero-references", text)
 
                 def _run_shared_probe(sb_dir, corner):
                     with adapter.native_extra_env_scope(sb_bias_env):

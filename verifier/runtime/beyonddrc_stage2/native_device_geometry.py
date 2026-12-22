@@ -268,7 +268,7 @@ def _preserve_l1_semantics_core(baseline, emitted, bindings):
         if name.startswith('c') and len(toks) >= 4:
             # Canonicalize Magic's non-deterministic hash-table C* emission order without
             # renaming instances or altering any node/value, preserving L1 multiset parity
-            # while eliminating run-to-run MNA node-table permutation drift (e.g. adb33 ranges).
+            # while eliminating run-to-run MNA node-table permutation drift.
             pending_caps.append(line)
             continue
         _flush_caps()

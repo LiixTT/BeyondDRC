@@ -1,0 +1,14 @@
+condition_id,corner,vdd_v,temp_c,rf_ghz,imbalance,seed,is_nominal
+rf_tt_1p62V_m40C_2p3GHz,tt,1.62,-40,2.3,false,41001,false
+rf_tt_1p62V_125C_2p4GHz,tt,1.62,125,2.4,false,41001,false
+rf_tt_1p80V_27C_2p4GHz,tt,1.80,27,2.4,false,41001,true
+rf_tt_1p98V_125C_2p5GHz_imb,tt,1.98,125,2.5,true,42001,false
+rf_ss_1p62V_125C_2p3GHz_imb,ss,1.62,125,2.3,true,42002,false
+rf_ss_1p80V_m40C_2p4GHz,ss,1.80,-40,2.4,false,41001,false
+rf_ss_1p98V_27C_2p5GHz,ss,1.98,27,2.5,false,41001,false
+rf_ff_1p62V_27C_2p3GHz,ff,1.62,27,2.3,false,41001,false
+rf_ff_1p80V_125C_2p4GHz_imb,ff,1.80,125,2.4,true,42003,false
+rf_ff_1p98V_m40C_2p5GHz_imb,ff,1.98,-40,2.5,true,42004,false
+lin_tt_1p80V_27C,tt,1.80,27,2.4,false,44001,true
+lin_ss_1p62V_125C,ss,1.62,125,2.4,false,44002,false
+lin_ff_1p98V_m40C,ff,1.98,-40,2.4,false,44003,false

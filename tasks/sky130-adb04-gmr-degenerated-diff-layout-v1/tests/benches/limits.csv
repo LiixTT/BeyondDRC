@@ -1,0 +1,17 @@
+case_id,metric,unit,minimum,maximum
+nominal_tt_1p80v_27c,all_postlayout_electrical_checks_pass,flag,1,1
+all_5_pvt,gain_1mhz_vv,V/V,1.8,2.2
+all_5_pvt,power_w,W,,0.0012
+all_5_pvt,offset_dc_v,V,,0.0005
+all_5_pvt,cmrr_1mhz_db,dB,80.0,
+all_5_pvt,cmrr_60mhz_db,dB,60.0,
+all_5_pvt,cmrr_rsig_1mhz_db,dB,75.0,
+all_5_pvt,cmrr_rsig_60mhz_db,dB,65.0,
+all_5_pvt,obe_1mhz_db,dB,,-65.0
+all_5_pvt,obe_60mhz_db,dB,,-55.0
+all_5_pvt,input_noise_vrms,Vrms,,0.00008
+all_5_pvt,bandwidth_hz,Hz,60000000.0,
+all_5_pvt,sdr_db,dB,60.0,
+all_5_pvt,fundamental_gain_vv,V/V,1.8,2.2
+all_5_pvt,psrr_1mhz_db,dB,105,
+all_5_pvt,psrr_60mhz_db,dB,75,

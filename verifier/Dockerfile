@@ -3,7 +3,7 @@ ENTRYPOINT []
 USER root
 WORKDIR /opt/beyonddrc
 COPY --chown=0:0 verifier/runtime/ ./
-RUN --mount=type=bind,source=.,target=/source python3 -I -B prepare.py freeze
+COPY --chown=0:0 verifier/entrypoints/ ./entrypoints/
 RUN find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > /tmp/verifier.sha256 \
     && mv /tmp/verifier.sha256 runtime.sha256 \
     && chmod -R a+rX,go-w . \

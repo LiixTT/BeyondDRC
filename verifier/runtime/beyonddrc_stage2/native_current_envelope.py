@@ -1415,7 +1415,7 @@ def acquire(context, netlist, plan):
     from beyonddrc_stage2.postlayout_em_ir import analyze_gds_em_with_real_currents, parse_pex_subckt
     from beyonddrc_stage2.physical_stress_probes import analyze_single_via_fault_tolerance, local_max_metal_density
     from beyonddrc_stage2.runtime_helpers import write_json, timed_probe
-    from beyonddrc_stage2.native_adapter_plans import guarded_source, PureAssignments
+    from beyonddrc_stage2.native_adapter_plans import sampler_window
     folder=context['out']/'native-current-envelope'
     instrumented, terminal_sensors = instrument_em_terminals(netlist)
     if context.get('pex_branch_geometry'):
@@ -1452,10 +1452,7 @@ def acquire(context, netlist, plan):
         sim_timeout_sec=context.get('sim_timeout_sec'),
     )
     (folder/'source-dut.spice').write_text(netlist)
-    sampler=None
-    if context['task'].name.split('-')[1]=='adb31':
-        source,_=guarded_source(context['task']);assignments=PureAssignments(source)
-        sampler=(assignments.get('POWER_START_S'),assignments.get('POWER_STOP_S'))
+    sampler = sampler_window(context['task'])
     info=parse_pex_subckt(folder/'source-dut.spice')
     currents=collect(capture,sampler_window=sampler,pex_info=info,
                      branch_geometry=context.get('pex_branch_geometry'), terminal_sensors=terminal_sensors,

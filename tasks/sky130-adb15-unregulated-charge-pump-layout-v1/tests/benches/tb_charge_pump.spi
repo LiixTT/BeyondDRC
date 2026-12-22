@@ -1,0 +1,36 @@
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" ff
+.option klu
+.include "/app/schematic.spice"
+
+.param supply=1.8
+VSS AVSS 0 0
+VEN AVDD_EN_SRC 0 {supply}
+VSEN AVDD_EN_SRC AVDD_EN 0
+VHIGH EN_HIGH_SRC AVDD_EN_SRC 0
+RHIGH EN_HIGH_SRC EN_HIGH 50
+VCLK CLK_SRC 0 PULSE({supply} 0 0 1p 1p 50n 100n)
+RCLK CLK_SRC CLK 50
+CEN VOUT_EN 0 1n
+ILOAD VOUT_EN 0 50u
+XEN AVDD_EN AVSS CLK EN_HIGH VOUT_EN charge_pump_unregulate
+
+.options reltol=0.001 vntol=1e-6 abstol=1e-12 gmin=1e-12
+.temp 40
+
+.control
+set noaskquit
+save v(VOUT_EN) i(VSEN)
+tran 2n 90u
+meas tran vout_en_avg AVG v(VOUT_EN) FROM=80u TO=90u
+meas tran vout_en_max MAX v(VOUT_EN) FROM=80u TO=90u
+meas tran vout_en_min MIN v(VOUT_EN) FROM=80u TO=90u
+meas tran i_avdd_en_avg AVG i(VSEN) FROM=80u TO=90u
+meas tran vout_peak_startup MAX v(VOUT_EN) FROM=0u TO=90u
+let vout_90_target = 0.90 * vout_en_avg
+meas tran startup_t90_s WHEN v(VOUT_EN)=$&vout_90_target RISE=1
+let startup_overshoot_v = max(0, vout_peak_startup - vout_en_avg)
+let power_efficiency = (vout_en_avg * 50e-6) / (1.8 * abs(i_avdd_en_avg))
+print vout_en_avg vout_en_max vout_en_min i_avdd_en_avg startup_t90_s startup_overshoot_v power_efficiency
+quit
+.endc
+.end

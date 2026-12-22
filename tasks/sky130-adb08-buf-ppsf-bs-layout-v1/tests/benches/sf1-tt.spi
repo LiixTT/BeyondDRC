@@ -1,0 +1,35 @@
+* Large-signal SFDR bench for buf_ppsf_bs. Set test_freq to 1Meg, 11Meg, or 41Meg.
+.option klu
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/circuit.spi"
+.options filetype=ascii reltol=5e-5 abstol=1e-12 vntol=1e-6 method=trap
+.param supply=1.8
+.param temperature=27
+.param IB=20u
+.param Vin=0.8
+.param test_freq=1Meg
+.temp {temperature}
+VSS vss 0 0
+VDD vdd vss {supply}
+IREF vdd iref {IB}
+VIN vin vss DC 0 SIN(0 {Vin/2} {test_freq} 0 0 180)
+VIP vip vss DC 0 SIN(0 {Vin/2} {test_freq} 0 0 0)
+VCM vcm vss {supply/2}
+CLP vop vss 1p
+CLN von vss 1p
+XDUT iref vcm vdd vin vip von vop vss buf_ppsf_bs
+
+.options bypass=0 abstol=1e-9 vntol=2e-6 itl4=30
+.save v(vop) v(von)
+Vgrid grid 0 PWL(16u 0 16.008u 1 16.016u 0 16.024u 1 16.032u 0 16.04u 1 16.048u 0 16.056u 1 16.064u 0 16.072u 1 16.08u 0 16.088u 1 16.096u 0 16.104u 1 16.112u 0 16.12u 1 16.128u 0 16.136u 1 16.144u 0 16.152u 1 16.16u 0 16.168u 1 16.176u 0 16.184u 1 16.192u 0 16.2u 1 16.208u 0 16.216u 1 16.224u 0 16.232u 1 16.24u 0 16.248u 1 16.256u 0 16.264u 1 16.272u 0 16.28u 1 16.288u 0 16.296u 1 16.304u 0 16.312u 1 16.32u 0 16.328u 1 16.336u 0 16.344u 1 16.352u 0 16.36u 1 16.368u 0 16.376u 1 16.384u 0 16.392u 1 16.4u 0 16.408u 1 16.416u 0 16.424u 1 16.432u 0 16.44u 1 16.448u 0 16.456u 1 16.464u 0 16.472u 1 16.48u 0 16.488u 1 16.496u 0 16.504u 1 16.512u 0 16.52u 1 16.528u 0 16.536u 1 16.544u 0 16.552u 1 16.56u 0 16.568u 1 16.576u 0 16.584u 1 16.592u 0 16.6u 1 16.608u 0 16.616u 1 16.624u 0 16.632u 1 16.64u 0 16.648u 1 16.656u 0 16.664u 1 16.672u 0 16.68u 1 16.688u 0 16.696u 1 16.704u 0 16.712u 1 16.72u 0 16.728u 1 16.736u 0 16.744u 1 16.752u 0 16.76u 1 16.768u 0 16.776u 1 16.784u 0 16.792u 1 16.8u 0 16.808u 1 16.816u 0 16.824u 1 16.832u 0 16.84u 1 16.848u 0 16.856u 1 16.864u 0 16.872u 1 16.88u 0 16.888u 1 16.896u 0 16.904u 1 16.912u 0 16.92u 1 16.928u 0 16.936u 1 16.944u 0 16.952u 1 16.96u 0 16.968u 1 16.976u 0 16.984u 1 16.992u 0 17u 1 17.008u 0 17.016u 1 17.024u 0 17.032u 1 17.04u 0 17.048u 1 17.056u 0 17.064u 1 17.072u 0 17.08u 1 17.088u 0 17.096u 1 17.104u 0 17.112u 1 17.12u 0 17.128u 1 17.136u 0 17.144u 1 17.152u 0 17.16u 1 17.168u 0 17.176u 1 17.184u 0 17.192u 1 17.2u 0 17.208u 1 17.216u 0 17.224u 1 17.232u 0 17.24u 1 17.248u 0 17.256u 1 17.264u 0 17.272u 1 17.28u 0 17.288u 1 17.296u 0 17.304u 1 17.312u 0 17.32u 1 17.328u 0 17.336u 1 17.344u 0 17.352u 1 17.36u 0 17.368u 1 17.376u 0 17.384u 1 17.392u 0 17.4u 1 17.408u 0 17.416u 1 17.424u 0 17.432u 1 17.44u 0 17.448u 1 17.456u 0 17.464u 1 17.472u 0 17.48u 1 17.488u 0 17.496u 1 17.504u 0 17.512u 1 17.52u 0 17.528u 1 17.536u 0 17.544u 1 17.552u 0 17.56u 1 17.568u 0 17.576u 1 17.584u 0 17.592u 1 17.6u 0 17.608u 1 17.616u 0 17.624u 1 17.632u 0 17.64u 1 17.648u 0 17.656u 1 17.664u 0 17.672u 1 17.68u 0 17.688u 1 17.696u 0 17.704u 1 17.712u 0 17.72u 1 17.728u 0 17.736u 1 17.744u 0 17.752u 1 17.76u 0 17.768u 1 17.776u 0 17.784u 1 17.792u 0 17.8u 1 17.808u 0 17.816u 1 17.824u 0 17.832u 1 17.84u 0 17.848u 1 17.856u 0 17.864u 1 17.872u 0 17.88u 1 17.888u 0 17.896u 1 17.904u 0 17.912u 1 17.92u 0 17.928u 1 17.936u 0 17.944u 1 17.952u 0 17.96u 1 17.968u 0 17.976u 1 17.984u 0 17.992u 1 18u 0)
+.control
+set numdgt=15
+set noaskquit
+set num_threads=1
+tran 500p 18u 0 12n
+wrdata sf1-tt.dat v(vop) v(von)
+let simulation_complete = 1
+print simulation_complete
+quit
+.endc
+.end

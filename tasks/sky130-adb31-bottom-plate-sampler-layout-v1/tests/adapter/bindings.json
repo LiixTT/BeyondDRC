@@ -1,0 +1,224 @@
+{
+  "task_id": "sky130-adb31-bottom-plate-sampler-layout-v1",
+  "driver_sha256": "dc18be2cddf964f6df20095ff7be38b8762cd3710e12b6ac15f361b7014a2445",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.62, "temperature_c": 125.0},
+    {"name": "FF", "voltage_v": 1.98, "temperature_c": -40.0}
+  ],
+  "limits_sha256": "60a76c5421aaca068adbb8507809f8591cb4a4aee9272c8d5aacf2f2dc555e05",
+  "conditions_sha256": "55daeb6e5ad1f5a0828f5ff3d59876b9a5e0ed84dd810c9ac9b94906f898db0f",
+  "metric_rules": {
+    "electrical.limits.gain_error_pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 100,
+      "bindings": [["fft", "gain_error"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "electrical.limits.hold_error_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [
+        ["hold", "positive_capture_error_v"],
+        ["hold", "hold_isolation_shift_v"],
+        ["hold", "negative_reacquisition_error_v"]
+      ],
+      "native_scope_axis": "HOLD_POINTS"
+    },
+    "electrical.limits.nominal_acquisition_error_v": {
+      "corners": ["TT"],
+      "scale": 1,
+      "bindings": [["acquisition", 0, "error_v"], ["acquisition", 1, "error_v"]],
+      "nominal_only": true
+    },
+    "electrical.limits.stored_common_mode_error_v": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["fft", "stored_common_mode_error_v"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "electrical.limits.total_source_power_w": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["fft", "total_source_power_w"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "electrical.clock_power_uw": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000000.0,
+      "bindings": [["fft", "clock_source_power_w"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "electrical.pedestal_offset_mv": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["fft", "pedestal_offset_v"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "electrical.sfdr_db": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["fft", "sfdr_db"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "electrical.thd_db": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["fft", "thd_db"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:2:bipolar_acquisition_5mv": {
+      "corners": ["TT"],
+      "scale": 1000.0,
+      "bindings": [["acquisition", 0, "error_v"], ["acquisition", 1, "error_v"]],
+      "nominal_only": true
+    },
+    "limits:3:hold_isolation_and_reacquisition_7p5mv": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [
+        ["hold", "positive_capture_error_v"],
+        ["hold", "hold_isolation_shift_v"],
+        ["hold", "negative_reacquisition_error_v"]
+      ],
+      "native_scope_axis": "HOLD_POINTS"
+    },
+    "limits:4:representative_sfdr_70db": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["fft", "sfdr_db"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:5:representative_thd_70db": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1,
+      "bindings": [["fft", "thd_db"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:6:representative_gain_error_0p75pct": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 100,
+      "bindings": [["fft", "gain_error"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:7:representative_pedestal_offset_0p75mv": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["fft", "pedestal_offset_v"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:8:representative_stored_common_mode_15mv": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["fft", "stored_common_mode_error_v"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:9:representative_clock_power_2p5uw": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["fft", "clock_source_power_w"]],
+      "native_scope_axis": "FFT_PVT"
+    },
+    "limits:10:representative_total_source_power_0p7mw": {
+      "corners": ["TT", "SS", "FF"],
+      "scale": 1000.0,
+      "bindings": [["fft", "total_source_power_w"]],
+      "native_scope_axis": "FFT_PVT"
+    }
+  },
+  "measurement_dependencies": [],
+  "with_skewed": {
+    "selected_corners": [
+      {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SF", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SS", "voltage_v": 1.62, "temperature_c": 125.0},
+      {"name": "FF", "voltage_v": 1.98, "temperature_c": -40.0}
+    ],
+    "metric_rules": {
+      "electrical.limits.gain_error_pct": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 100,
+        "bindings": [["fft", "gain_error"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "electrical.limits.stored_common_mode_error_v": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1,
+        "bindings": [["fft", "stored_common_mode_error_v"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "electrical.limits.total_source_power_w": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1,
+        "bindings": [["fft", "total_source_power_w"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "electrical.clock_power_uw": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1000000.0,
+        "bindings": [["fft", "clock_source_power_w"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "electrical.pedestal_offset_mv": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1000.0,
+        "bindings": [["fft", "pedestal_offset_v"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "electrical.sfdr_db": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1,
+        "bindings": [["fft", "sfdr_db"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "electrical.thd_db": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1,
+        "bindings": [["fft", "thd_db"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:4:representative_sfdr_70db": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1,
+        "bindings": [["fft", "sfdr_db"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:5:representative_thd_70db": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1,
+        "bindings": [["fft", "thd_db"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:6:representative_gain_error_0p75pct": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 100,
+        "bindings": [["fft", "gain_error"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:7:representative_pedestal_offset_0p75mv": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1000.0,
+        "bindings": [["fft", "pedestal_offset_v"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:8:representative_stored_common_mode_15mv": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1000.0,
+        "bindings": [["fft", "stored_common_mode_error_v"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:9:representative_clock_power_2p5uw": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1000.0,
+        "bindings": [["fft", "clock_source_power_w"]],
+        "native_scope_axis": "FFT_PVT"
+      },
+      "limits:10:representative_total_source_power_0p7mw": {
+        "corners": ["TT", "SF", "SS", "FF"],
+        "scale": 1000.0,
+        "bindings": [["fft", "total_source_power_w"]],
+        "native_scope_axis": "FFT_PVT"
+      }
+    }
+  }
+}

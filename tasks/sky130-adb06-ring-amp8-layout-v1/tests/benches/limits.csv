@@ -1,0 +1,11 @@
+case_id,metric,unit,minimum,maximum
+nominal_tt_1p80v_27c,gain_pos_vv,V/V,6.5,8.8
+nominal_tt_1p80v_27c,gain_bipolar_vv,V/V,7.2,8.8
+nominal_tt_1p80v_27c,zero_input_residual_mv,mV,,5.0
+nominal_tt_1p80v_27c,static_error_pct,pct,,5.0
+nominal_tt_1p80v_27c,cm_error_mv,mV,,25.0
+nominal_tt_1p80v_27c,power_uw,uW,,325.0
+nominal_tt_1p80v_27c,settling_time_ns,ns,,70.0
+nominal_tt_1p80v_27c,ripple_mv,mV,,10.0
+nominal_tt_1p80v_27c,cmrr_sc_db,dB,35.0,
+nominal_tt_1p80v_27c,psrr_sc_db,dB,35.0,

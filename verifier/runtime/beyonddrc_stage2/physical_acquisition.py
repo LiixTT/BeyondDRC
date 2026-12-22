@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import traceback
 
-from beyonddrc_stage2.runtime_helpers import result, write_json, SWITCHING
+from beyonddrc_stage2.runtime_helpers import result, write_json
 
 
 def _context_top_cell(context):

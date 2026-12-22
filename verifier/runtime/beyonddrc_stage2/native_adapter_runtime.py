@@ -17,22 +17,6 @@ import tempfile
 from types import SimpleNamespace
 import uuid
 
-try:
-    from . import native_adapter_additional as additional
-    from . import native_adapter_amplifiers as amplifiers
-    from . import native_adapter_sweeps as sweeps
-    from . import native_adapter_sampled as sampled
-    from . import native_adapter_cases as cases
-    from . import native_adapter_loads as loads
-except ImportError:  # Private standalone bench copy.
-    import alb_native_additional as additional
-    import alb_native_amplifiers as amplifiers
-    import alb_native_sweeps as sweeps
-    import alb_native_sampled as sampled
-    import alb_native_cases as cases
-    import alb_native_loads as loads
-
-
 def finite(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
@@ -104,116 +88,6 @@ def export_metrics(plan, raw):
                               and (upper is None or value <= upper))
             metrics[cid][key] = float(bool(checks) and all(checks))
     return metrics, components
-
-
-def run_adb02(native, corners):
-    """Use the native calculations, without the early-stop/rounded writer."""
-    rows, currents = {}, {}
-    for corner in corners:
-        name = corner['name'].lower()
-        cw = native['run_codes_weights'](name)
-        compliance = native['run_compliance'](name)
-        dynamic = native['run_dynamic'](name)
-        if not native['cw_complete'](cw) or not native['comp_complete'](compliance) or not native['dyn_complete'](dynamic):
-            raise ValueError('Incomplete native adb02 observations: ' + name)
-        points = native['cw_points']([cw])
-        comp = native['comp_points']([compliance])
-        # Native dyn_checks computes this value before formatting it; retain the
-        # same physical definition directly, without parsing its rounded text.
-        dynamic['psrr_100khz_db'] = -20 * math.log10(max(float(dynamic['y_psrr_100khz']), 1e-15) / 1e-3)
-        row = {'cw': points, 'compliance': comp, 'dynamic': dynamic}
-        if name == 'tt':
-            row['noise'] = native['run_noise'](name)
-        rows[corner['name']] = row
-        currents[corner_id(corner)] = {
-            'status': 'partial', 'method': 'native_op',
-            'source': 'run_codes_weights return values before formatting',
-            'reason': 'Native code currents retained; compliance/transient port envelope still required',
-            'codes': {code: {key: cw[f'{key}_{code}'] for key in
-                      ('ivdd_nom', 'iout_nom', 'idigb0', 'idigb1')}
-                      for code in native['CODES']},
-        }
-    return rows, currents
-
-
-def run_adb08(native, corners, plan):
-    tasks = []
-    for corner in corners:
-        cname = corner['name']
-        for job in plan['jobs_by_corner'][cname]:
-            # LPT priority: sf1 (18 us tran) -> sf41 (0.49 us tran) -> ac+noise
-            if job.startswith('sf1-'):
-                rank = 0
-            elif job.startswith('sf'):
-                rank = 1
-            else:
-                rank = 2
-            tasks.append((rank, cname, job))
-    lpt_tasks = sorted(tasks, key=lambda item: (item[0], item[1], item[2]))
-    try:
-        from .sim_runtime import run_bounded_subtasks as _run_bounded
-    except ImportError:
-        try:
-            from alb_sim_runtime import run_bounded_subtasks as _run_bounded
-        except ImportError:
-            _run_bounded = None
-
-    def _make_call(job_name):
-        return lambda: native['job'](job_name)
-
-    if _run_bounded is not None and len(lpt_tasks) > 1:
-        values = _run_bounded([_make_call(job) for _, _, job in lpt_tasks])
-    else:
-        values = [native['job'](job) for _, _, job in lpt_tasks]
-
-    by_pair = {(cname, job): val for (_, cname, job), val in zip(lpt_tasks, values)}
-    rows = {
-        corner['name']: {job: by_pair[(corner['name'], job)] for job in plan['jobs_by_corner'][corner['name']]}
-        for corner in corners
-    }
-    return rows, {'status': 'fail_closed', 'reason': 'Full native port-current envelope not yet bound'}
-
-
-
-def run_direct(native, corners, plan):
-    slug = plan['task_id'].split('-')[1]
-    result = {}
-    for corner in corners:
-        point = (corner['name'].lower(), corner['voltage_v'], int(corner['temperature_c']))
-        if slug in ('adb03', 'adb04'):
-            native_point = (point[0], point[2])
-            row = {'ac': native['run_ac'](native_point), 'dynamic': native['run_dynamic'](native_point)}
-        elif slug == 'adb41':
-            row = {bench: native['run_bench']((bench, point))
-                   for bench in ('op_ac', 'noise', 'cmrr', 'psrr', 'swing', 'settling', 'slew')}
-        elif slug == 'adb44':
-            row = {'pvt': native['run_pvt_batch']([point])[0]}
-            row.update({bench: native['run_bench']((bench, point))
-                        for bench in ('cmrr', 'psrr_plus', 'psrr_minus', 'step')})
-        elif slug == 'adb47':
-            dc, pulse = native['run_dc'](point), native['run_pulse'](point)
-            # Preserve the exact native charge/DC-current normalization.
-            for branch in ('up', 'dn'):
-                pulse[f'charge_10ns_{branch}_signed_error_fraction'] = (
-                    pulse[f'q_{branch}10_c'] / (dc[f'{branch}_current_mid_a'] * native['PULSE_WIDTH_S']) - 1)
-            pulse['charge_10ns_error_fraction'] = max(
-                abs(pulse[f'charge_10ns_{branch}_signed_error_fraction']) for branch in ('up', 'dn'))
-            pulse['narrow_1ns_error_fraction'] = max(pulse[f'narrow_{branch}_error_fraction'] for branch in ('up', 'dn'))
-            row = {'dc': dc, 'pulse': pulse}
-        else:
-            raise ValueError('Unknown direct native recipe')
-        result[corner['name']] = row
-    return result, {'status': 'fail_closed', 'reason': 'Full native port-current envelope not yet bound'}
-
-
-RUNNERS = {'adb02': run_adb02, 'adb08': run_adb08,
-           **{name: additional.run for name in additional.RECIPES},
-           **{name: amplifiers.run for name in amplifiers.RECIPES},
-           **{name: sweeps.run for name in sweeps.RECIPES},
-           **{name: sampled.run for name in sampled.RECIPES},
-           **{name: cases.run for name in cases.RECIPES},
-           **{name: loads.run for name in loads.RECIPES},
-           **{name: run_direct for name in ('adb03', 'adb04', 'adb41', 'adb44', 'adb47')}}
 
 
 DEFAULT_MIN_FREE_DISK_BYTES = 512 * 1024 * 1024
@@ -360,13 +234,8 @@ def main(native, driver_file):
         if value is not None:
             native[name] = value.resolve() if name == 'OUTPUT' or isinstance(native.get(name), Path) else str(value.resolve())
     retain_native_work(native, args.output)
-    slug = plan['task_id'].split('-')[1]
-    if slug not in RUNNERS:
-        raise ValueError('No reviewed native execution recipe: ' + slug)
-    if slug == 'adb02':
-        raw, currents = run_adb02(native, plan['selected_corners'])
-    else:
-        raw, currents = RUNNERS[slug](native, plan['selected_corners'], plan)
+    from alb_recipe import run
+    raw, currents = run(native, plan['selected_corners'], plan)
     _atomic_write_json(args.output / 'alb_native_raw.json', raw)
     metrics, components = export_metrics(plan, raw)
     for filename, value in (('alb_unrounded_metrics.json', metrics),

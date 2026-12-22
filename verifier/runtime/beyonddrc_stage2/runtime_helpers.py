@@ -16,7 +16,6 @@ import uuid
 from . import electrical_response as protocol
 
 STATUSES = ("measured", "partial", "not_applicable", "fail_closed")
-SWITCHING = {"adb14", "adb15", "adb22", "adb24", "adb31", "adb42", "adb45"}
 DEFAULT_SIM_TIMEOUT_SEC = 600
 DEFAULT_PEX_TIMEOUT_SEC = 600
 

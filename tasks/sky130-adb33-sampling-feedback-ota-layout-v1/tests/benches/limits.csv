@@ -1,0 +1,19 @@
+check_id,metric,direction,limit,unit,scope,description
+pvt_phase_margin,phase_margin_deg,min,60.0,deg,all_5_pvt,Return-ratio phase margin across all 5 PVT corners
+pvt_output_common_mode,output_common_mode_error_v,max,25.0,mV,all_5_pvt,DC output common-mode error |0.5*(Voutp+Voutn) - Vocm| across all 5 PVT corners
+pvt_output_common_mode,obe_1mhz_db,max,-75.0,dB,all_5_pvt,Output balance error 20*log10(|Vocm_ac|/|Vdiff_ac|) at 1 MHz across all 5 PVT corners
+pvt_power,power_w,max,4.0,mW,all_5_pvt,Static supply power across all 5 PVT corners
+pvt_static_accuracy,static_error_pct,max,1.0,%,all_5_pvt,Settled static gain error on 0.9 V step across all 5 PVT corners
+pvt_dynamic_accuracy,dynamic_error_pct,max,1.5,%,all_5_pvt,Dynamic gain error at 70 ns after step across all 5 PVT corners
+pvt_dynamic_accuracy,slew_asym_ratio,max,0.10,ratio,all_5_pvt,Relative rising/falling slew-rate asymmetry across all 5 PVT corners
+pvt_rise_settling,rise_settling_time_s,max,70.0,ns,all_5_pvt,1.5% settling time for negative-going differential step across all 5 PVT corners
+pvt_fall_settling,fall_settling_time_s,max,70.0,ns,all_5_pvt,1.5% settling time for positive-going return step across all 5 PVT corners
+pvt_output_range,output_range_v,min,1.8,V,nominal_tt,3 dB-compression differential output swing at tt/1.80V/27C
+pvt_output_noise,output_noise_vrms,max,300.0,uVrms,all_5_pvt,Integrated differential output noise (10 Hz to 10 GHz) across all 5 PVT corners
+cmfb_peak_deviation,cmfb_max_deviation_v,max,15.0,mV,rep_3_pvt,Peak output common-mode excursion during a 50 uA sink-current pulse on each output
+cmfb_residual_20ns,cmfb_residual_20ns_v,max,5.0,mV,rep_3_pvt,Output common-mode residual 20 ns after CMFB step
+cmfb_residual_100ns,cmfb_residual_100ns_v,max,5.0,mV,rep_3_pvt,Output common-mode residual 100 ns after CMFB step
+rep_rejection,cmrr_min_db,min,60,dB,rep_3_pvt,Minimum at 1 kHz and 1 MHz
+rep_rejection,cmrr_5k_min_db,min,60,dB,rep_3_pvt,Minimum at 1 kHz and 1 MHz
+rep_rejection,psrr_plus_min_db,min,60,dB,rep_3_pvt,Minimum at 1 kHz and 1 MHz
+rep_rejection,psrr_minus_min_db,min,60,dB,rep_3_pvt,Minimum at 1 kHz and 1 MHz

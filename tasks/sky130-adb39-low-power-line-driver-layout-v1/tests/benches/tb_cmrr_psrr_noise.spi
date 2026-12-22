@@ -1,0 +1,57 @@
+* Low-power line driver IEEE closed-loop AC CMRR, PSRR (1 kHz, 100 kHz, 350 kHz) and finite-Rsig=10kOhm input noise.
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options sparse reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+VSS vss 0 0
+VDD vdd vss {supply} AC 0
+IREF vdd iref 50u
+VINP_SRC vinp_src vss 0.9 AC 0
+RSIGP vinp_src vinp 10k noisy=0
+VS vs vss 0.9 AC 1
+R1 vs vinn 10k
+R2 vinn vout 10k
+XAMP vss iref vdd vinn vinp vout low_power_line_driver
+CAC vout la 1u
+RL la vss 300
+CL vout vss 200p
+
+.control
+set noaskquit
+* 1) Differential/inverting closed-loop gain (VS AC=1 -> plot ac1)
+ac dec 15 10 2Meg
+let adm_vec = mag(v(vout))
+
+* 2) Common-mode rejection (VS AC=1, VINP_SRC AC=1 -> plot ac2; ideal v(vout) = v(vs))
+alter @vs[acmag] = 1
+alter @vinp_src[acmag] = 1
+ac dec 15 10 2Meg
+let acm_err = mag(v(vout) - v(vs))
+let cmrr_db = db((2.0 * ac1.adm_vec) / max(acm_err, 1e-12))
+meas ac cmrr_1khz_db FIND cmrr_db AT=1k
+meas ac cmrr_100khz_db FIND cmrr_db AT=100k
+meas ac cmrr_350khz_db FIND cmrr_db AT=350k
+
+* 3) Positive supply rejection (VDD AC=1, VS AC=0, VINP_SRC AC=0 -> plot ac3)
+alter @vs[acmag] = 0
+alter @vinp_src[acmag] = 0
+alter @vdd[acmag] = 1
+ac dec 15 10 2Meg
+let aps_vec = mag(v(vout))
+let psrr_db = db(ac1.adm_vec / max(aps_vec, 1e-12))
+meas ac psrr_1khz_db FIND psrr_db AT=1k
+meas ac psrr_100khz_db FIND psrr_db AT=100k
+meas ac psrr_350khz_db FIND psrr_db AT=350k
+
+* 4) Finite-Rsig=10kOhm input-referred noise
+alter @vdd[acmag] = 0
+alter @vs[acmag] = 1
+  option sparse
+noise v(vout) VS dec 5 10 1Meg
+let input_noise_vrms = inoise_total
+print input_noise_vrms
+quit
+.endc
+.end

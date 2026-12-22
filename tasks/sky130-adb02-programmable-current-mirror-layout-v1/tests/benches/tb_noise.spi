@@ -1,0 +1,28 @@
+* tb_noise.spi -- Output current integrated noise (10 Hz .. 10 MHz)
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options sparse filetype=ascii reltol=2e-4 abstol=1e-12 vntol=1e-6
+.param supply=1.8
+.param temperature=27
+.temp {temperature}
+
+VDD vdd 0 {supply}
+VSS vss 0 0
+IICC   vdd icc_ref 50u
+IIPTAT vdd iptat_ref 50u
+VB0 ratio_b0 0 0
+VB1 ratio_b1 0 0
+VIOUT iout 0 DC 0.9 AC 1
+HIOUT v_iout 0 VIOUT 1
+R_HIOUT v_iout 0 1G
+XDUT vss vdd icc_ref iptat_ref ratio_b0 ratio_b1 iout programmable_current_mirror
+
+.control
+set noaskquit
+noise v(v_iout) VIOUT dec 20 10 10Meg
+setplot noise2
+let output_current_noise_rms_a = onoise_total
+print output_current_noise_rms_a
+quit
+.endc
+.end

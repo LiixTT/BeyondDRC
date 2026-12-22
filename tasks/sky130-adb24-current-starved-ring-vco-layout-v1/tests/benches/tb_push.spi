@@ -1,0 +1,41 @@
+* Current-starved ring VCO: paired low/high-supply pushing and 10 MHz sinusoidal supply-ripple sensitivity at one process corner.
+.option klu
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+.options ng_nomodcheck reltol=2e-4 abstol=1e-12 vntol=1e-6 chgtol=1e-16
+.param temperature=27
+.temp {temperature}
+VSS vss 0 0
+VDDL vddl vss 1.71
+VDDH vddh vss 1.89
+VDDRIP vddrip vss SIN(1.80 50m 10Meg 500n)
+VCTRL vctrl vss PWL(0 0 50n 0 51n 1.1 1.0u 1.1)
+XLOW vss vctrl vddl vout_low current_starved_ring_vco
+XHIGH vss vctrl vddh vout_high current_starved_ring_vco
+XRIP vss vctrl vddrip vout_rip current_starved_ring_vco
+CLLOW vout_low vss 20f
+CLHIGH vout_high vss 20f
+CLRIP vout_rip vss 20f
+.save v(vout_low) v(vout_high) v(vout_rip)
+
+.control
+set noaskquit
+save v(vout_low) v(vout_high) v(vout_rip)
+tran 250p 1.0u
+meas tran low_period_s TRIG v(vout_low) VAL=0.855 RISE=1 TD=550n TARG v(vout_low) VAL=0.855 RISE=6 TD=550n
+meas tran high_period_s TRIG v(vout_high) VAL=0.945 RISE=1 TD=550n TARG v(vout_high) VAL=0.945 RISE=6 TD=550n
+meas tran rip_p1_s TRIG v(vout_rip) VAL=0.90 RISE=1 TD=550n TARG v(vout_rip) VAL=0.90 RISE=2 TD=550n
+meas tran rip_p2_s TRIG v(vout_rip) VAL=0.90 RISE=2 TD=550n TARG v(vout_rip) VAL=0.90 RISE=3 TD=550n
+meas tran rip_p3_s TRIG v(vout_rip) VAL=0.90 RISE=3 TD=550n TARG v(vout_rip) VAL=0.90 RISE=4 TD=550n
+meas tran rip_p4_s TRIG v(vout_rip) VAL=0.90 RISE=4 TD=550n TARG v(vout_rip) VAL=0.90 RISE=5 TD=550n
+let low_frequency_hz = 5/low_period_s
+let high_frequency_hz = 5/high_period_s
+let supply_pushing_pct_per_v = abs(high_frequency_hz-low_frequency_hz)/((high_frequency_hz+low_frequency_hz)/2)/0.18*100
+let rip_pmax = max(max(rip_p1_s,rip_p2_s),max(rip_p3_s,rip_p4_s))
+let rip_pmin = min(min(rip_p1_s,rip_p2_s),min(rip_p3_s,rip_p4_s))
+let rip_pavg = (rip_p1_s+rip_p2_s+rip_p3_s+rip_p4_s)/4
+let ripple_period_mod_pct = 100*(rip_pmax-rip_pmin)/rip_pavg
+print low_frequency_hz high_frequency_hz supply_pushing_pct_per_v ripple_period_mod_pct
+quit
+.endc
+.end

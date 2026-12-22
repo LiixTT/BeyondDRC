@@ -1,0 +1,83 @@
+.lib "/foss/pdks/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+.include "/app/schematic.spice"
+
+.param supply=1.8 vcm=0
+VDD AVDD_SRC 0 {supply}
+VSS AVSS 0 0
+VSEL2 S2_SRC 0 0
+VSEL1 S1_SRC 0 0
+VSEL0 S0_SRC 0 0
+
+.subckt mux_probe AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO ac7=0 ac6=0 ac5=0 ac4=0 ac3=0 ac2=0 ac1=0 ac0=0
+RVDD AVDD_SRC AVDD 50
+RS2 S2_SRC S2 50
+RS1 S1_SRC S1 50
+RS0 S0_SRC S0 50
+VIN7_SRC VIN7_SRC 0 DC {vcm} AC {ac7}
+RIN7 VIN7_SRC VIN7 50
+VIN6_SRC VIN6_SRC 0 DC {vcm} AC {ac6}
+RIN6 VIN6_SRC VIN6 50
+VIN5_SRC VIN5_SRC 0 DC {vcm} AC {ac5}
+RIN5 VIN5_SRC VIN5 50
+VIN4_SRC VIN4_SRC 0 DC {vcm} AC {ac4}
+RIN4 VIN4_SRC VIN4 50
+VIN3_SRC VIN3_SRC 0 DC {vcm} AC {ac3}
+RIN3 VIN3_SRC VIN3 50
+VIN2_SRC VIN2_SRC 0 DC {vcm} AC {ac2}
+RIN2 VIN2_SRC VIN2 50
+VIN1_SRC VIN1_SRC 0 DC {vcm} AC {ac1}
+RIN1 VIN1_SRC VIN1 50
+VIN0_SRC VIN0_SRC 0 DC {vcm} AC {ac0}
+RIN0 VIN0_SRC VIN0 50
+CLOAD VO 0 1p
+XDUT AVDD AVSS S2 S1 S0 VIN7 VIN6 VIN5 VIN4 VIN3 VIN2 VIN1 VIN0 VO input_mux_8to1
+.ends mux_probe
+
+XI0 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I0 mux_probe ac0=1
+XI1 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I1 mux_probe ac1=1
+XI2 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I2 mux_probe ac2=1
+XI3 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I3 mux_probe ac3=1
+XI4 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I4 mux_probe ac4=1
+XI5 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I5 mux_probe ac5=1
+XI6 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I6 mux_probe ac6=1
+XI7 AVDD_SRC AVSS S2_SRC S1_SRC S0_SRC VO_I7 mux_probe ac7=1
+
+.options reltol=0.001 vntol=1e-6 abstol=1e-12 gmin=1e-12 measdgt=12 pivrel=0.1 rshunt=1e15
+.temp 40
+.save v(VO_I0) v(VO_I1) v(VO_I2) v(VO_I3) v(VO_I4) v(VO_I5) v(VO_I6) v(VO_I7) i(VDD)
+.control
+set noaskquit
+set keepopinfo
+foreach sel SELECT_CODES
+reset
+set keepopinfo
+let sel2 = floor($sel / 4)
+let sel1 = floor($sel / 2) - 2 * sel2
+let sel0 = $sel - 2 * floor($sel / 2)
+let voltage0 = sel0 * POINT_SUPPLY
+let voltage1 = sel1 * POINT_SUPPLY
+let voltage2 = sel2 * POINT_SUPPLY
+alter VSEL0 = $&voltage0
+alter VSEL1 = $&voltage1
+alter VSEL2 = $&voltage2
+ac dec 40 1m 1G
+foreach src 0 1 2 3 4 5 6 7
+  let gain = mag(v(VO_I{$src}))
+  meas ac gain_dc_s{$sel}_i{$src} FIND gain AT=0.001
+  meas ac gain_1m_s{$sel}_i{$src} FIND gain AT=1Meg
+  if $src = $sel
+    let target = gain_dc_s{$sel}_i{$src} * 0.707945784384138
+    meas ac bw_s{$sel} WHEN gain=$&target FALL=1
+  end
+end
+setplot previous
+let idc_s{$sel} = abs(i(VDD))/8
+print idc_s{$sel}
+echo complete > mux-state-{$sel}.done
+setplot const
+destroy all
+end
+
+quit
+.endc
+.end

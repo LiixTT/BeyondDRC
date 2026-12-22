@@ -1,0 +1,25 @@
+metric,scope,direction,min_limit,max_limit,unit,description
+gain_10hz_core_db,all_3_pvt_core_vcm,min,90.0,,dB,Open-loop 10 Hz gain at VCM in {VDD/2}
+gain_10hz_near_rail_db,all_3_pvt_edge_vcm,min,85.0,,dB,"Open-loop 10 Hz gain at VCM in {0.1V, VDD-0.1V}"
+ugbw_hz,all_3_pvt_all_3_vcm,min,2000000.0,,Hz,Unity-gain bandwidth across all 3 PVT x 3 VCM points
+phase_margin_deg,all_3_pvt_core_1_vcm,min,60.0,,deg,Phase margin at VDD/2
+phase_margin_deg,all_3_pvt_near_rail_2_vcm,min,55.0,,deg,Phase margin at 0.10 V / VDD-0.10 V
+ugbw_max_min_ratio,all_3_pvt_all_3_vcm,max,,2.5,ratio,Maximum/minimum UGBW ratio across all 9 PVT/VCM points
+input_common_mode_low_v,all_3_pvt,max,,0.1,V,Lower input common-mode boundary for <=20 mV tracking error
+input_common_mode_high_headroom_v,all_3_pvt,max,,0.1,V,Upper input common-mode headroom VDD - V_ICMR_high for <=20 mV tracking error
+input_common_mode_span_v,all_3_pvt,min,1.5,,V,Input common-mode span V_ICMR_high - V_ICMR_low
+track_error_core_v,all_3_pvt,max,,0.001,V,"Unity-gain tracking error over [0.2V, VDD-0.2V]"
+track_error_band_v,all_3_pvt,max,,0.005,V,"Unity-gain tracking error over [0.1V, VDD-0.1V]"
+static_power_w,all_3_pvt,max,,0.0015,W,Static, independent discrete OP and full-sweep DC supply power including 20 uA reference branch
+slew_up_v_per_us,nominal_tt,min,1.5,,V/us,Rising unity-gain step slew rate (0.2V to VDD-0.2V)
+slew_down_v_per_us,nominal_tt,min,1.5,,V/us,Falling unity-gain step slew rate (VDD-0.2V to 0.2V)
+slew_asym_ratio,nominal_tt,max,,1.5,ratio,Bidirectional slew asymmetry |SR_up - SR_down| / (0.5*(SR_up + SR_down))
+settling_error_v,nominal_tt,max,,0.001,V,Settling error in final 100 ns of each 2 us step plateau
+input_noise_vrms,nominal_tt_mid_vcm,max,,0.000085,Vrms,Integrated unity-gain input-referred noise (10 Hz to 1 MHz)
+cmrr_1khz_db,nominal_tt_mid_vcm,min,90.0,,dB,Open-loop CMRR at 1 kHz (Rsig = 0)
+cmrr_1mhz_db,nominal_tt_mid_vcm,min,45.0,,dB,Open-loop CMRR at 1 MHz (Rsig = 0)
+cmrr_rsig_1mhz_db,nominal_tt_mid_vcm,min,40.0,,dB,Open-loop CMRR at 1 MHz with matched Rsig = 5 kOhm
+psrr_10hz_db,nominal_tt_mid_vcm,min,55.0,,dB,Open-loop VDD PSRR at 10 Hz
+psrr_1mhz_db,nominal_tt_mid_vcm,min,15.0,,dB,Open-loop VDD PSRR at 1 MHz
+fourier_thd_percent,nominal_tt_mid_vcm,max,,0.01,%,1 kHz 0.4 V-peak unity-gain sine Fourier THD at VCM = VDD/2
+thd_residual_fraction,nominal_tt_mid_vcm,max,,0.0025,ratio,1 kHz 0.4 V-peak unity-gain sine distortion residual fraction

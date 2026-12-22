@@ -1,0 +1,63 @@
+{
+  "task_id": "sky130-adb42-sar-adc-layout-v1",
+  "driver_sha256": "16b73fc2fdf084122b8e32c648aab4aa1b068e0b6f10de48c6848d24398363a4",
+  "selected_corners": [
+    {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "SS", "voltage_v": 1.8, "temperature_c": 27.0},
+    {"name": "FF", "voltage_v": 1.8, "temperature_c": 27.0}
+  ],
+  "limits_sha256": "aac2cbf4577b32a05988671195a3eb5a5340ba7ad969cee73898044c546a2467",
+  "conditions_sha256": "856d2bd75db8a9bca15be29f66c89385e26b2a2b04cf0205b2332aba225b4507",
+  "metric_rules": {
+    "electrical.input_offset_mv": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "comp_vos_abs_mv"]]},
+    "electrical.kickback_noise_mv": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "kickback_pp_mv"]]},
+    "electrical.memory_neg_diff_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "mem_neg_v"]]},
+    "electrical.memory_pos_diff_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "mem_pos_v"]]},
+    "electrical.power_uw": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "comp_power_uw"]]},
+    "electrical.precharge_residual_mv": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "precharge_res_mv"]]},
+    "electrical.regeneration_delay_ps": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "comp_tpd_ps"]]},
+    "electrical.vos_cm_drift_mv": {"corners": ["TT"], "scale": 1.0, "bindings": [["derived", "vos_cm_drift_mv"]]},
+    "electrical.vos_ps_drift_mv": {"corners": ["TT"], "scale": 1.0, "bindings": [["derived", "vos_ps_drift_mv"]]},
+    "limits:2:input_offset_abs_mv": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "comp_vos_abs_mv"]]},
+    "limits:3:regeneration_delay_ps": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "comp_tpd_ps"]]},
+    "limits:4:precharge_residual_mv": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "precharge_res_mv"]]},
+    "limits:5:memory_neg_diff_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "mem_neg_v"]]},
+    "limits:6:memory_pos_diff_v": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "mem_pos_v"]]},
+    "limits:7:kickback_pp_mv": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "kickback_pp_mv"]]},
+    "limits:8:dynamic_power_uw": {"corners": ["TT", "SS", "FF"], "scale": 1.0, "bindings": [["derived", "comp_power_uw"]]},
+    "limits:9:vos_cm_drift_mv": {"corners": ["TT"], "scale": 1.0, "bindings": [["derived", "vos_cm_drift_mv"]]},
+    "limits:10:vos_ps_drift_mv": {"corners": ["TT"], "scale": 1.0, "bindings": [["derived", "vos_ps_drift_mv"]]}
+  },
+  "measurement_dependencies": [
+    {
+      "metric": "vos_cm_drift_mv / vos_ps_drift_mv",
+      "anchor": "TT",
+      "native_cases": [["tt_1p80v_vcm1p00v_27c", "tt", 1.8, 1.0, 27], ["tt_1p62v_vcm0p81v_27c", "tt", 1.62, 0.81, 27]],
+      "reason": "Native VCM/supply differential measurement; separate from anchor count"
+    }
+  ],
+  "with_skewed": {
+    "selected_corners": [
+      {"name": "TT", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SF", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "FS", "voltage_v": 1.8, "temperature_c": 27.0},
+      {"name": "SS", "voltage_v": 1.8, "temperature_c": 27.0}
+    ],
+    "metric_rules": {
+      "electrical.input_offset_mv": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "comp_vos_abs_mv"]]},
+      "electrical.kickback_noise_mv": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "kickback_pp_mv"]]},
+      "electrical.memory_neg_diff_v": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "mem_neg_v"]]},
+      "electrical.memory_pos_diff_v": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "mem_pos_v"]]},
+      "electrical.power_uw": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "comp_power_uw"]]},
+      "electrical.precharge_residual_mv": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "precharge_res_mv"]]},
+      "electrical.regeneration_delay_ps": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "comp_tpd_ps"]]},
+      "limits:2:input_offset_abs_mv": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "comp_vos_abs_mv"]]},
+      "limits:3:regeneration_delay_ps": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "comp_tpd_ps"]]},
+      "limits:4:precharge_residual_mv": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "precharge_res_mv"]]},
+      "limits:5:memory_neg_diff_v": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "mem_neg_v"]]},
+      "limits:6:memory_pos_diff_v": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "mem_pos_v"]]},
+      "limits:7:kickback_pp_mv": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "kickback_pp_mv"]]},
+      "limits:8:dynamic_power_uw": {"corners": ["TT", "SF", "FS", "SS"], "scale": 1.0, "bindings": [["derived", "comp_power_uw"]]}
+    }
+  }
+}
