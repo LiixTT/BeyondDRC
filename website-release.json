@@ -1,5 +1,5 @@
 {
-  "release": "86480f76fcfe5871",
+  "release": "d3d91a34cad73ba7",
   "built_for": "LiixTT/BeyondDRC GitHub Pages",
   "files": {
     ".nojekyll": {
@@ -32,11 +32,11 @@
     },
     "docs/site/bundle.js": {
       "bytes": 680,
-      "sha256": "b3f33b8b9c6dfdcc4858328f718513e2126adc45304f72e7b11fd68a5198afd2"
+      "sha256": "127436d12e5093441dc96d678ffbb0829511abc8451016cdbb872a29455b90ea"
     },
     "docs/site/candidate-viewer.js": {
-      "bytes": 12762,
-      "sha256": "2910474426e8dc9a95713c10a9f63e4a431442dc45624ec2e99be7d5990e630a"
+      "bytes": 13279,
+      "sha256": "999c4c844b56de87b30917849e392123b1521c9d3b1f133a5311214fc8b14816"
     },
     "docs/site/candidates/sky130-adb02-programmable-current-mirror-layout-v1-0.51d7d86825e857e7.js": {
       "bytes": 1000196,
@@ -263,8 +263,8 @@
       "sha256": "ba77e626f64b0330dbe38647d4ae7241391dde7479d8ff1192fb666070bc7c92"
     },
     "docs/site/candidates.css": {
-      "bytes": 639,
-      "sha256": "21ae033504be1451607c1a5c0ef519088e8fa4d452303495518ec01b60510eef"
+      "bytes": 928,
+      "sha256": "b23117b2b156e1de555ceeae717b7779771349146198d6f8f0397c4d9d3be616"
     },
     "docs/site/candidates.js": {
       "bytes": 169399,
@@ -3503,8 +3503,8 @@
       "sha256": "0f9953365e0303d399b7b5fba5f9d64bba436d7d7d426311369f0fbda9a76c21"
     },
     "docs/site/rnl/manifest.json": {
-      "bytes": 50703,
-      "sha256": "ed8e9b888547ec71bf24741caca572c096fd9533d50f4c6ef0a3a13dd1dc6326"
+      "bytes": 50517,
+      "sha256": "d1e9a062de73c7ea1d34ae7305d8d5173d28c781a50068789e7017094720ac2b"
     },
     "docs/site/rnl/sky130-adb02-programmable-current-mirror-layout-v1.a109ee8552c1f08a.js": {
       "bytes": 251123,
@@ -3518,17 +3518,17 @@
       "bytes": 58399,
       "sha256": "95f5e4a370a17b2d23a7cdebefafef3e6acdec7ea0fcc956771982eb1899136a"
     },
-    "docs/site/rnl/sky130-adb06-ring-amp8-layout-v1.2565d454541b35da.js": {
-      "bytes": 990879,
-      "sha256": "2565d454541b35da1bcbf5681d05a8239d4b6f9d392ce5525635b88d98a0faea"
+    "docs/site/rnl/sky130-adb06-ring-amp8-layout-v1.d916da832072adcb.js": {
+      "bytes": 417325,
+      "sha256": "d916da832072adcb9df141374334994a60b4d702bbdf503978e56d2075f31e3f"
     },
     "docs/site/rnl/sky130-adb07-ldo-ota5-layout-v1.be26061ba0b69eb0.js": {
       "bytes": 60248,
       "sha256": "be26061ba0b69eb0b944aeb99c14d86a795a9468fc8c5493991af5c0a57b70c9"
     },
-    "docs/site/rnl/sky130-adb08-buf-ppsf-bs-layout-v1.f6f5d3f6811f0fc6.js": {
-      "bytes": 2189557,
-      "sha256": "f6f5d3f6811f0fc63786a5133e8c1f9b8c80395ddd87d9b454eddc55190688cb"
+    "docs/site/rnl/sky130-adb08-buf-ppsf-bs-layout-v1.cfc25a52268429f1.js": {
+      "bytes": 629024,
+      "sha256": "cfc25a52268429f12df8c580903d75b73559a6c865d3f496586761c550c2e0cd"
     },
     "docs/site/rnl/sky130-adb09-cml-div2-layout-v1.4587363eeb9251de.js": {
       "bytes": 138078,
@@ -3598,9 +3598,9 @@
       "bytes": 133302,
       "sha256": "54ef8cbe04377298944ce0b9dec9a168684bd5ec7f9a818f7c386316674fc75e"
     },
-    "docs/site/rnl/sky130-adb39-low-power-line-driver-layout-v1.f0411e58d0d93de8.js": {
-      "bytes": 330751,
-      "sha256": "f0411e58d0d93de8074933928925ade7292b9ca3598cf3ae8219760b698168ee"
+    "docs/site/rnl/sky130-adb39-low-power-line-driver-layout-v1.d25634e1c3db1d9d.js": {
+      "bytes": 188910,
+      "sha256": "d25634e1c3db1d9d6656bdaa95f011dbca6092a6e48bc793349cc77c03404500"
     },
     "docs/site/rnl/sky130-adb41-two-stage-miller-opamp-layout-v1.a2bd7550daea4934.js": {
       "bytes": 106679,
@@ -3627,8 +3627,8 @@
       "sha256": "03914fbf4bdad1d3f39f94c15d23d424ed9714d0642b00f8ae0492ae231ff61f"
     },
     "docs/site/rnl-viewer.js": {
-      "bytes": 41003,
-      "sha256": "53f876c4010de3bc6e1cb503e971ba0d5de1670e82ad0df6d2515d7b1946504b"
+      "bytes": 41617,
+      "sha256": "9f8780f5480168baa168fc365e4131ce4b32fed67869dcee26dec6db68bb8393"
     },
     "docs/site/site-shell.css": {
       "bytes": 8150,
@@ -3648,7 +3648,7 @@
     },
     "index.html": {
       "bytes": 53763,
-      "sha256": "bb2fc96e7946dc146f62e0df60acff8f7324cd20ec1bd07acb72870dac5a8f88"
+      "sha256": "778c8954ebae622cb97b52677e69ce04e857b9424c3444dd247bd19642542f3c"
     },
     "tables/index.bin": {
       "bytes": 24216,

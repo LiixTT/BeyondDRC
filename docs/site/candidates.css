@@ -5,3 +5,6 @@
 .candidate-detail details:not(.rnl-more) {margin-top:18px}
 .candidate-detail details:not(.rnl-more) > summary {cursor:pointer;color:var(--ink-2)}
 .candidate-meta {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.task-row .ts img.card-thumb {width:100%;height:170px;object-fit:contain;display:block;background:#000}
+.task-row .tl {display:grid;place-items:center}
+.task-row .tl img.card-thumb {width:100%;height:100%;min-height:200px;max-height:220px;object-fit:contain;display:block;background:#000}

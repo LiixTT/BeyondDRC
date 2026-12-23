@@ -75,11 +75,21 @@ function layout(task,geometry){
  }
  return layoutFromGeometry({...task,geometry},task.reference_area_um2);
 }
-function row(t){t=displayTask(t);return `<a class="task-row candidate-card" href="#/candidate/${escape(t.id)}">
- <div class="ts" aria-hidden="true">${t.netlist?window.ALB_RNL_VIEWER.rnlThumbnail(t,{dark:true}):'<div class="candidate-blank">Schematic preview unavailable<br>Netlist available in details</div>'}</div>
+function row(t){t=displayTask(t);
+ const cp=window.ALB_COMPARE_PREVIEWS?.entries||{};
+ const rnlThumb=cp['rnl:'+t.id]?.thumbnail;
+ const refThumb=t.geometry_status==='available'?cp['ref:'+t.id]?.thumbnail:null;
+ const schemHtml=rnlThumb
+  ?`<img class="card-thumb" src="${escape(rnlThumb)}" alt="" loading="lazy" decoding="async">`
+  :(t.netlist?window.ALB_RNL_VIEWER.rnlThumbnail(t,{dark:true}):'<div class="candidate-blank">Schematic preview unavailable<br>Netlist available in details</div>');
+ const layoutHtml=refThumb
+  ?`<div class="tl"><img class="card-thumb" src="${escape(refThumb)}" alt="Reference layout of ${escape(t.name)}" loading="lazy" decoding="async"></div>`
+  :`<div class="tl" data-candidate-geometry="${escape(t.id)}">${t.geometry_status==='available'?'<canvas aria-label="reference layout"></canvas>':'<div class="candidate-blank">Reference GDS not provided</div>'}</div>`;
+ return `<a class="task-row candidate-card" href="#/candidate/${escape(t.id)}">
+ <div class="ts" aria-hidden="true">${schemHtml}</div>
  <div class="tm"><div class="meta"><span class="st st-pass">Frozen evaluation · Ready</span><span class="chip">Commit ${escape(t.frozen_source.commit.slice(0,8))}</span><span class="chip">v${escape(t.version)}</span></div><h3>${escape(t.name)}</h3><p>${escape(t.description)}</p>
  <div class="kv"><div><b>${number(t.rnl?.leaf_devices??t.rnl?.devices)}</b>${t.rnl?.hierarchy_levels?'Leaf devices':'Netlist devices'}</div><div><b>${number(t.ports.length)}</b>Ports</div><div><b>${number(t.reference_area_um2)} µm²</b>Package reference area</div><div><b>${t.geometry_status==='available'?'Available':'Not provided'}</b>Reference GDS</div></div></div>
- <div class="tl" data-candidate-geometry="${escape(t.id)}">${t.geometry_status==='available'?'<canvas aria-label="reference layout"></canvas>':'<div class="candidate-blank">Reference GDS not provided</div>'}</div></a>`;}
+ ${layoutHtml}</a>`;}
 function section({embedded=false,limit=Infinity}={}){
  const visible=orderedTasks().slice(0,limit);
  if(!candidates.length)return '';
