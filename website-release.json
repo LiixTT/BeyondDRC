@@ -1,5 +1,5 @@
 {
-  "release": "245289e61433af39",
+  "release": "50c18a0e114f16e2",
   "built_for": "LiixTT/BeyondDRC GitHub Pages",
   "files": [
     {
@@ -34,12 +34,12 @@
     },
     {
       "path": "docs/site/app.js",
-      "sha256": "08717071a343b75a9a3a8cb81c37c381b7ddf4848b0fe85d4ce3c1cf509c6726",
-      "bytes": 176835
+      "sha256": "f557c5c2974dc704be319ecc03d088bf213f8fc1d22206a87cb941524582f1f8",
+      "bytes": 176909
     },
     {
       "path": "docs/site/bundle.js",
-      "sha256": "88c2b44db7bc48dba5ad3c88baaa70bc6e9bd29586bb50fd0fb42017971adec9",
+      "sha256": "ede2d25d73844ecd90fde446c8f3239254a5e2ee25be30f296cf85d4a0891a87",
       "bytes": 680
     },
     {
@@ -4559,8 +4559,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "7b992f1d646a5f0a21c8c33056d3b163707d72469c2412cd6cadb35c9ff70553",
-      "bytes": 53448
+      "sha256": "77fc0ac9c9109a5b8873fbae709f31bef74e91a60e4488376a593af7923bdc31",
+      "bytes": 53763
     },
     {
       "path": "tables/index.bin",
