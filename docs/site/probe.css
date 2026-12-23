@@ -59,8 +59,8 @@
   height:26px;min-height:26px;max-height:26px;
   white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:5px 10px;
 }
-.rnl-compact .rnl-more {position:relative;flex:none}
-.rnl-compact .rnl-more>summary {cursor:pointer;list-style:none;user-select:none}
+.rnl-compact .rnl-more {position:relative;flex:none;margin:0;display:inline-flex;align-items:center}
+.rnl-compact .rnl-more>summary {margin:0;cursor:pointer;list-style:none;user-select:none}
 .rnl-compact .rnl-more>summary::-webkit-details-marker {display:none}
 .rnl-compact .rnl-menu {
   position:absolute;right:0;top:calc(100% + 8px);z-index:10;

@@ -2,6 +2,6 @@
 .candidate-rows {margin-top:20px}
 .candidate-blank {display:grid;place-content:center;min-height:200px;height:100%;padding:20px;text-align:center;background:#000;color:#a8b1c0;font-size:13px}
 .candidate-source {white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.7 var(--mono);max-height:640px;overflow:auto;margin-top:16px}
-.candidate-detail details {margin-top:18px}
-.candidate-detail summary {cursor:pointer;color:var(--ink-2)}
+.candidate-detail details:not(.rnl-more) {margin-top:18px}
+.candidate-detail details:not(.rnl-more) > summary {cursor:pointer;color:var(--ink-2)}
 .candidate-meta {display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0}
