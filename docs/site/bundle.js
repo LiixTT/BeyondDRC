@@ -11,7 +11,7 @@ for (const file of [
   'candidate-viewer.js?v=2910474426e8',
   'motion.js?v=21cc95c47527',
   'stage2-per-layout.js?v=beyonddrc-v85',
-  'app.js?v=08717071a343',
+  'app.js?v=f557c5c2974d',
 ]) {
   const script = document.createElement('script');
   script.async = false;
