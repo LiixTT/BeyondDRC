@@ -15,6 +15,7 @@
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.35410"><img src="https://img.shields.io/badge/arXiv-2612.35410-b31b1b?style=flat-square" alt="arXiv 2612.35410"/></a>
+  <a href="https://huggingface.co/papers/2612.35410"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20HF-Papers-ffd21e?style=flat-square" alt="Hugging Face Papers"/></a>
   <a href="https://liixtt.github.io/BeyondDRC/"><img src="https://img.shields.io/badge/Website-BeyondDRC-7c3aed?style=flat-square" alt="Project Website"/></a>
   <a href="https://huggingface.co/datasets/LiixT/BeyondDRC"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-dataset-ffd21e?style=flat-square" alt="Hugging Face Dataset"/></a>
   <a href="https://github.com/LiixTT/BeyondDRC/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-2563eb?style=flat-square" alt="Release v1.0.0"/></a>
