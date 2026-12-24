@@ -1,4 +1,4 @@
-FROM ghcr.io/liixtt/beyonddrc:1.0.0@sha256:91b1b55fbcf30e113710ab051868c6d327c6218f0d079ef0448a30c5b93202c4
+FROM ghcr.io/liixtt/beyonddrc:1.0.0-multiarch@sha256:583f4e62b1f562d0d6533f1458c5b21f9ab0f0124cbaad758cc4c8dccc150019
 ENTRYPOINT []
 USER root
 WORKDIR /opt/beyonddrc

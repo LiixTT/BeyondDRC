@@ -13,7 +13,7 @@ sys.path.insert(0, str(TASKS.parent / "verifier/runtime"))
 from beyonddrc_stage2 import scoring
 
 PROTOCOL = "beyonddrc.frozen_pool.v1"
-POOL_SHA = "21dabb45e561ce5809810f5ab0b53cee8a2de0a9728f8ae223d8fff72fad2895"
+POOL_SHA = "9ebbe1be01d5baf319bc6e011abc6dd4608222ffa14434245565ca23fe5b7bae"
 
 
 def sha(path):
