@@ -49,6 +49,8 @@ class ResourcePolicy(unittest.TestCase):
         inputs = [(next(tasks.glob("sky130-adb20-*/tests")), "/task-input")]
         log = io.StringIO()
         with redirect_stderr(log):
+            policy.warn_for_task(inputs, 8192)
+            policy.warn_for_task(inputs, 32767)
             policy.warn_for_task(inputs, 32768)
             policy.warn_for_task(inputs, 65536)
             policy.warn_for_task(inputs, 163840)

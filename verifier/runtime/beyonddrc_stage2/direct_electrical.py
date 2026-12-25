@@ -5424,7 +5424,7 @@ def _run_yield_lifetime_corners(
     from beyonddrc_stage2.native_adapter_runtime import _cleanup_raw_files
     from beyonddrc_stage2.sim_runtime import current_sim_slot_pool, ordered_map
     from beyonddrc_stage2.native_current_envelope import (
-        collect, instrument_em_terminals,
+        collect, instrument_em_terminals, PackedACDiagnostic,
     )
     from beyonddrc_stage2.native_operating_capture import checksum
     from beyonddrc_stage2.physical_stress_probes import analyze_single_via_fault_tolerance, local_max_metal_density
@@ -5541,7 +5541,7 @@ def _run_yield_lifetime_corners(
             corner_capture, sampler_window=sampler, pex_info=info,
             branch_geometry=current_context.get('pex_branch_geometry'),
             terminal_sensors=terminal_sensors, mesh_context=mesh_context,
-            max_workers=workers, slot_pool=current_sim_slot_pool(),
+            max_workers=workers, slot_pool=current_sim_slot_pool(), pack_ac=True,
         )
         return corner_rows, c_cur
 
@@ -5738,7 +5738,11 @@ def _run_yield_lifetime_corners(
     currents['terminal_binding_unresolved'] = mesh_context.get('physical_binding', {}).get('unbound', {})
     if mesh_context.get('binding_error'):
         currents['terminal_binding_error'] = mesh_context['binding_error']
-    write_json(folder / 'alb_native_currents.json', currents, overwrite=True)
+    write_json(folder / 'alb_native_currents.json', currents, overwrite=True,
+               stream_default=PackedACDiagnostic.decode)
+    # Report-only AC records are never used by the DC/RMS margin reduction.
+    all_ac_diag.clear()
+    all_phys_ac_diag.clear()
     if all_cleaned:
         write_json(folder / 'alb_raw_cleanup_manifest.json', {
             'retained': False, 'cleaned_count': len(all_cleaned), 'freed_bytes': total_freed, 'files': all_cleaned,

@@ -162,7 +162,7 @@ def attempt(a, plan, path, mounts, bind, entry, argv):
 
 
 def warn_for_task(inputs, initial_mib):
-    if initial_mib >= 96 * 1024:
+    if initial_mib >= 32 * 1024:
         return
     for src, dst in inputs:
         if dst != "/task-input":
@@ -174,10 +174,9 @@ def warn_for_task(inputs, initial_mib):
             # The verifier is responsible for validating malformed task inputs.
             continue
         if isinstance(data, dict) and str(data.get("task_id")).startswith("sky130-adb20-"):
-            print("Warning: ADB20 reference GDS exhausted both 32 and 64 GiB during EM. "
-                  "Fewer workers alone may not suffice. On a large host, try "
-                  "--memory 160g --workers 4. Continuing with the configured limits.",
-                  file=sys.stderr)
+            print("Warning: ADB20 can require substantial memory and scratch storage. "
+                  "The AMD64 reference run completed with --memory 32g --workers 4. "
+                  "Continuing with the configured limits.", file=sys.stderr)
 
 
 def run(a, out, inputs, bind, entry, argv):

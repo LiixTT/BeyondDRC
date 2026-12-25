@@ -4,7 +4,7 @@
   "circuit": "adb22",
   "reference": "human_solution",
   "gds_sha256": "c0a0411e738265f35340aa0432f486980c814f06573aec61528f25fd02197aea",
-  "contract_sha256": "992715121233ef0cf24620e936eb2429ae932df80834e8956b9b3cb98be9e3c1",
+  "contract_sha256": "5566db54e537e6074bafe77a9a48e9828ef2c1830aa5dfe5a6cfc7d3aa802a12",
   "corners": [
     "TT",
     "SS",

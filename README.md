@@ -83,7 +83,7 @@ Requires Docker on Linux x86_64 (AMD64), Linux ARM64 or a Mac with Docker Deskto
 
 ```bash
 docker pull ghcr.io/liixtt/beyonddrc:1.0.0-multiarch@sha256:583f4e62b1f562d0d6533f1458c5b21f9ab0f0124cbaad758cc4c8dccc150019
-docker pull ghcr.io/liixtt/beyonddrc:verifier-1.1.1-multiarch@sha256:cd2c4f02acc8f7914f32586403cecf3db322dd2c2a28aa6ce101ec47217805ee
+docker pull ghcr.io/liixtt/beyonddrc:verifier-1.1.2-multiarch@sha256:79049eef6eec07dcecbfb3be601bff07de2a32aebfc8a4135aef7e458e1e70b3
 ```
 
 Both images are available in the [public container registry](https://github.com/users/LiixTT/packages/container/package/beyonddrc). The shared verifier contains the evaluation engine. Each task carries its own netlist, testbenches, circuit adapter and baselines under `tests/`. See [rebuild and reproduction instructions](verifier/README.md).
