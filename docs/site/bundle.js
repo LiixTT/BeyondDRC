@@ -1,9 +1,9 @@
 // Load the static snapshots and their viewers in dependency order.
 for (const file of [
   'task-names.js?v=a9faeb7b1a53',
-  'candidates.js?v=26f00a3d866c',
+  'candidates.js?v=9314a3096ae3',
   'current-analog-evaluation.js?v=892bf920caba',
-  'package-index.js?v=c04504b531fc',
+  'package-index.js?v=a2c4156ffe69',
   'compare-previews.js?v=68ed6693a62a',
   'rnl-viewer.js?v=9f8780f54801',
   'probe-viewer.js?v=7a2e17acde18',
