@@ -114,6 +114,17 @@ class ResourcePolicy(unittest.TestCase):
                 self.invoke(options(), "")
 
     @patch.object(policy, "docker", return_value=SimpleNamespace(returncode=0, stdout=f"16 {96<<30}"))
+    def test_existing_attempt_log_is_preserved(self, docker):
+        self.out.mkdir()
+        log = self.out / "stage2-attempt-1.log"
+        log.write_text("original")
+        with patch.object(policy, "attempt") as run:
+            with self.assertRaisesRegex(ValueError, "fresh directory"):
+                self.invoke(options(), "")
+            run.assert_not_called()
+        self.assertEqual(log.read_text(), "original")
+
+    @patch.object(policy, "docker", return_value=SimpleNamespace(returncode=0, stdout=f"16 {96<<30}"))
     def test_disk_and_input_guard(self, docker):
         with self.assertRaisesRegex(ValueError, "disk below reserve"):
             self.invoke(options("--min-free-gib", "999999999"), "")

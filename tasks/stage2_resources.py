@@ -130,7 +130,12 @@ def attempt(a, plan, path, mounts, bind, entry, argv):
                 "--", *argv, "--workers", str(workers)])
     start = time.monotonic()
     timeout = False
-    proc = subprocess.Popen(cmd)
+    # Keep the per-layout measurements out of the run-level score display.
+    if getattr(a, "run", None):
+        with (path / "stdout.log").open("x") as log:
+            proc = subprocess.Popen(cmd, stdout=log)
+    else:
+        proc = subprocess.Popen(cmd)
     try:
         try:
             proc.wait(timeout=a.timeout)
@@ -188,7 +193,7 @@ def run(a, out, inputs, bind, entry, argv):
     out.mkdir(parents=True, exist_ok=True)
     report = out / "stage2_resources.json"
     if any((out / f).exists() or (out / f).is_symlink() for f in (*OUTPUTS, report.name)) or any(
-            out.glob("attempt-*-*_work")):
+            out.glob("attempt-*-*_work")) or any(out.glob("stage2-attempt-*.log")):
         raise ValueError("Output already contains a Stage 2 run. Use a fresh directory.")
     print(f"Docker: {cores} CPUs, {capacity/GIB:.1f} GiB. Output disk free: "
           f"{shutil.disk_usage(out).free/GIB:.1f} GiB.", file=sys.stderr)
@@ -223,6 +228,8 @@ def run(a, out, inputs, bind, entry, argv):
                 write_json(report, dict(status="interrupted", attempts=history, image=a.image))
                 raise
             finally:
+                if (path / "stdout.log").exists():
+                    (path / "stdout.log").replace(out / f"stage2-attempt-{number}.log")
                 # A failed --keep-work run can leave root-owned solver directories.
                 # Move them as a unit so an unprivileged host can retry or exit.
                 if not result or result["status"] != "finished":
