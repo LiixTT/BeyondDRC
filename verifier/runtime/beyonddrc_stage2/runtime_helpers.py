@@ -146,16 +146,20 @@ def sanitize_record(record):
     return cleaned, sanitized
 
 
-def write_json(path, value, *, overwrite=False):
-    """Serialize strictly in memory, write to sibling .tmp, fsync, and commit atomically."""
+def write_json(path, value, *, overwrite=False, stream_default=None):
+    """Serialize strictly to a sibling temporary file, fsync, and commit atomically."""
     target = Path(path)
     if not overwrite and target.exists():
         raise FileExistsError(f"Refusing to overwrite existing JSON file: {target}")
-    payload = json.dumps(value, indent=2, allow_nan=False) + "\n"
     tmp = target.with_name(f".{target.name}.{os.getpid()}.{uuid.uuid4().hex}.tmp")
     try:
         with tmp.open("w", encoding="utf-8") as stream:
-            stream.write(payload)
+            if stream_default is None:
+                stream.write(json.dumps(value, indent=2, allow_nan=False) + "\n")
+            else:
+                # Leave large evidence on disk and decode one diagnostic at a time.
+                json.dump(value, stream, indent=2, allow_nan=False, default=stream_default)
+                stream.write("\n")
             stream.flush()
             os.fsync(stream.fileno())
         os.replace(tmp, target)

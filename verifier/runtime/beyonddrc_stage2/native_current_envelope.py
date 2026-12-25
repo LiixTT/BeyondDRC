@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 import re
 import threading
+import zlib
 
 _LOCK_INIT = threading.Lock()
 
@@ -1024,10 +1025,26 @@ def _em_sensors_from_dut_text(dut_text: str) -> dict[str, dict]:
     return sensors_by_id
 
 
+class PackedACDiagnostic:
+    """Losslessly retain one report-only frequency record until evidence export."""
+
+    __slots__ = ("payload",)
+
+    def __init__(self, record):
+        # Records contain only JSON data. Validate non-finite values before packing.
+        self.payload = zlib.compress(json.dumps(record, allow_nan=False, separators=(",", ":")).encode("ascii"), 1)
+
+    @staticmethod
+    def decode(value):
+        if not isinstance(value, PackedACDiagnostic):
+            raise TypeError(f"Unsupported EM evidence type: {type(value).__name__}")
+        return json.loads(zlib.decompress(value.payload))
+
+
 def collect(capture, *, sampler_window=None, pex_info=None, branch_geometry=None,
-            terminal_sensors=(), mesh_context=None, max_workers=None, slot_pool=None):
+            terminal_sensors=(), mesh_context=None, max_workers=None, slot_pool=None, pack_ac=False):
     from beyonddrc_stage2.native_raw import window_average, validate_auxiliary_op
-    from beyonddrc_stage2.native_current_capture import read_current_plots
+    from beyonddrc_stage2.native_current_capture import iter_current_plots, read_current_plots
     from beyonddrc_stage2.postlayout_em_ir import window_rms, kirchhoff_branch_em, kirchhoff_branch_em_ac_batch
     from beyonddrc_stage2.external_probe_common import classify_ac_excitation
 
@@ -1147,23 +1164,40 @@ def collect(capture, *, sampler_window=None, pex_info=None, branch_geometry=None
         local_mesh = []
         local_ac = []
         local_phys_ac = []
-        with _slot_ctx():
-            try:
-                plots=read_current_plots(name, as_numpy=True)
-            except TypeError:
-                plots=read_current_plots(name)
-            if name in instrument.get('auxiliary_op_logs',{}):
-                validate_auxiliary_op(instrument['auxiliary_op_logs'][name],plots)
-        if not plots:raise ValueError('No real OP/DC/transient current observation')
-        for plot_index,plot in enumerate(plots):
+        # Large AC decks append many plots to a single raw file. Read them in
+        # order, releasing the simulation slot before processing each plot.
+        auxiliary = instrument.get('auxiliary_op_logs', {})
+        streaming = pack_ac and name in instrument.get('ac_captures', ()) and name not in auxiliary
+        bias_plots = None
+        if streaming:
+            plots = iter_current_plots(name, as_numpy=True)
+        else:
+            with _slot_ctx():
+                try:
+                    plots = read_current_plots(name, as_numpy=True)
+                except TypeError:
+                    plots = read_current_plots(name)
+                if name in auxiliary:
+                    validate_auxiliary_op(auxiliary[name], plots)
+        plot_iter = iter(plots)
+        plot_count = 0
+        while True:
+            with _slot_ctx():
+                plot = next(plot_iter, None)
+            if plot is None:
+                break
+            plot_index = plot_count
+            plot_count += 1
             vectors=plot['vectors'];traces={};bias_vectors=None
             bias_path=None
             with _slot_ctx():
                 if plot.get('complex'):
                     bias_path=instrument.get('ac_bias_captures',{}).get(name)
                     if bias_path is not None:
-                        bias_plots=read_current_plots(bias_path)
-                        if len(bias_plots)!=len(plots): raise ValueError('AC/bias plot count mismatch')
+                        if bias_plots is None:
+                            bias_plots = read_current_plots(bias_path)
+                        if plot_index >= len(bias_plots):
+                            raise ValueError('AC/bias plot count mismatch')
                         bias=bias_plots[plot_index]
                         if bias.get('complex') or bias['point_count']!=1 or 'operating point' not in bias['name'].lower():
                             raise ValueError('AC bias must be same-case native OP')
@@ -1266,11 +1300,14 @@ def collect(capture, *, sampler_window=None, pex_info=None, branch_geometry=None
                                 'currents_rms_a':{p:math.hypot(abs(traces[instance,p][index])*inv_sqrt2, p_dc[p]) for p in ordered_ports}}
                             if pex_info is not None:
                                 diagnostic['kirchhoff'] = batch_b_res_by_inst[instance][index]
+                            if pack_ac:
+                                diagnostic = PackedACDiagnostic(diagnostic)
                             order = (deck_index, file_index, plot_index, key)
                             if is_phys:
                                 local_phys_ac.append((order, key, diagnostic))
                             else:
                                 local_ac.append((order, key, diagnostic))
+                    del batch_b_res_by_inst
                 continue
 
             if plot['scale']=='time':
@@ -1348,7 +1385,10 @@ def collect(capture, *, sampler_window=None, pex_info=None, branch_geometry=None
                             local_mesh.append((order, key, m_res))
                         if b_res is not None:
                             local_branch.append((order, key, b_res))
-        del plots
+        if not plot_count:
+            raise ValueError('No real OP/DC/transient current observation')
+        if bias_plots is not None and len(bias_plots) != plot_count:
+            raise ValueError('AC/bias plot count mismatch')
         return local_receipts, local_rms, local_branch, local_mesh, local_ac, local_phys_ac
 
     # Phase 2: Bounded parallel execution (across files when multiple files exist,
