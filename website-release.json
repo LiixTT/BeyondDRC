@@ -1,5 +1,5 @@
 {
-  "release": "d0c4371fcea0ed9f",
+  "release": "8a47d049c66db619",
   "built_for": "LiixTT/BeyondDRC GitHub Pages",
   "files": {
     ".nojekyll": {
@@ -32,7 +32,7 @@
     },
     "docs/site/bundle.js": {
       "bytes": 680,
-      "sha256": "1cd177a1e501310941168b7bccb835f863f8f00377337e1a120bf59bbe206ffd"
+      "sha256": "245de19988c9282067705b9972575c7df67cb0dd16f28d3b0f6cb662b1df15c2"
     },
     "docs/site/candidate-viewer.js": {
       "bytes": 13279,
@@ -44,7 +44,7 @@
     },
     "docs/site/candidates.js": {
       "bytes": 169399,
-      "sha256": "26f00a3d866c38de6bc4ac8514630e0a0225d78717f8b958b0b2b4e65d8a5800"
+      "sha256": "9314a3096ae370d7502ea04c88aa6dba320dec24bf4d692f64ba4dc7d0b1b1d6"
     },
     "docs/site/candidates/sky130-adb02-programmable-current-mirror-layout-v1-0.51d7d86825e857e7.js": {
       "bytes": 1000196,
@@ -2644,131 +2644,131 @@
     },
     "docs/site/package-index.js": {
       "bytes": 17381,
-      "sha256": "c04504b531fc7b1ce10d2b159675f4db92de787f15e124b4239848d7bb6e1658"
+      "sha256": "a2c4156ffe692128810bdd60927733be0c19bd66c7061ec102f5a813a85e5639"
     },
     "docs/site/package-viewer.js": {
       "bytes": 4242,
       "sha256": "9602a9e1b0a00979808094bdf447426ed028e7ee11e139e69bc7055f49a605a4"
     },
-    "docs/site/packages/sky130-adb02-programmable-current-mirror-layout-v1.e88177acf05a9b3a.js": {
+    "docs/site/packages/sky130-adb02-programmable-current-mirror-layout-v1.4162016db9917fee.js": {
       "bytes": 11673,
-      "sha256": "a9bcff9d2fcd9c42f0b4fa46546e33c17a37926e0b8b790b7e15fbb1492f1522"
+      "sha256": "8f5f21df14de2f502af4c8729e961d0339416e2ae8fe2b9496be483be0de892e"
     },
-    "docs/site/packages/sky130-adb03-gmr-degen-layout-v1.e7d5f2a56e5f8d5f.js": {
+    "docs/site/packages/sky130-adb03-gmr-degen-layout-v1.ef28e5c58fafecaa.js": {
       "bytes": 6957,
-      "sha256": "a1b1315a5966eea4b3be3bf5cd5328ee694133c5202a2574c2727287d53d945c"
+      "sha256": "e8bca04ef7b05f9812c19efb1c7016911c13d42c7edce72bdf2ab3eba7a8c52f"
     },
-    "docs/site/packages/sky130-adb04-gmr-degenerated-diff-layout-v1.d4f75fc0d920a0aa.js": {
+    "docs/site/packages/sky130-adb04-gmr-degenerated-diff-layout-v1.52cd3bd8dc2792f5.js": {
       "bytes": 6394,
-      "sha256": "9987a81e928ab9e1b33d2a6d44103835df74fd614d0ed76bb5bee60c0cae4928"
+      "sha256": "c92ef07ec658322892ecc41fe8a33a1fc58b8b621606f2a48fa3c6ccd73619e4"
     },
-    "docs/site/packages/sky130-adb06-ring-amp8-layout-v1.9d04cad0138329f6.js": {
+    "docs/site/packages/sky130-adb06-ring-amp8-layout-v1.bdf241177588558f.js": {
       "bytes": 8414,
-      "sha256": "233012b07367596a6de7a1bd39ab6983c5fec3b2f87f5c44c7811ecd524ef98a"
+      "sha256": "8a6f0f3b57c7ed3a24eda540016b760069e8ab760680fabf404c96d073c7a19a"
     },
-    "docs/site/packages/sky130-adb07-ldo-ota5-layout-v1.abce0ab43a5a26d1.js": {
+    "docs/site/packages/sky130-adb07-ldo-ota5-layout-v1.d915c40dae536fad.js": {
       "bytes": 8843,
-      "sha256": "77df4680740b7b411fa96d69df3545e0f3d33778fd69e65943e17cf0da70e0ad"
+      "sha256": "4b8022fda28bac46c673c53eec38c3e1960042e2a857b65c812d4690a454b810"
     },
-    "docs/site/packages/sky130-adb08-buf-ppsf-bs-layout-v1.11c4d4f9d17123b7.js": {
+    "docs/site/packages/sky130-adb08-buf-ppsf-bs-layout-v1.2a54c6bb40cfd1c5.js": {
       "bytes": 5150,
-      "sha256": "668b0fb6c767d188113544392aa31236a4902e3c4678cd64a025069674214e2c"
+      "sha256": "2b5d06ea4aa45f1f64eda383f79c12f057cb035ec2783cf1277526ffb3fb1c6e"
     },
-    "docs/site/packages/sky130-adb09-cml-div2-layout-v1.ba54b0fb6d9fe0c8.js": {
+    "docs/site/packages/sky130-adb09-cml-div2-layout-v1.75b3018af9d27fc6.js": {
       "bytes": 7983,
-      "sha256": "7bfbe0e72b21937e7b1886595bb8a3456e9c685b2da897fc61c0ca1214d03439"
+      "sha256": "254327c6a6b6170a9ebe1db1d0192dfd068815b98f8f8ca489e5d9938c24085a"
     },
-    "docs/site/packages/sky130-adb13-cgm-amp-layout-v1.0f5601c8e82294d3.js": {
+    "docs/site/packages/sky130-adb13-cgm-amp-layout-v1.1ff6817d504857f4.js": {
       "bytes": 7469,
-      "sha256": "cf36b9ae442c22eb4a9cbba99f2f480e69f1814d5678aaab5d4b643304221e4b"
+      "sha256": "ad86ca14fb7b296d78a2f135e42e76291649ef8b97d1138b61ed514104971fec"
     },
-    "docs/site/packages/sky130-adb14-low-power-oscillator-2mhz-layout-v1.950de7471c33c8b2.js": {
+    "docs/site/packages/sky130-adb14-low-power-oscillator-2mhz-layout-v1.8cff2a271cc918d8.js": {
       "bytes": 6469,
-      "sha256": "ba6aa830ec052dd5209a200ee32a3f0f6e8aa01fe408206ecb4f77cdec403ae4"
+      "sha256": "9605327a39a5d10486e61abac78022d5caf789e68f8b88754a275b7c2b3538ff"
     },
-    "docs/site/packages/sky130-adb15-unregulated-charge-pump-layout-v1.d084ce3966e645c7.js": {
+    "docs/site/packages/sky130-adb15-unregulated-charge-pump-layout-v1.b09dc8d8a422ccfe.js": {
       "bytes": 6889,
-      "sha256": "3db75c3423ebe388a06e4a0badc42fd52c96ac7c605daebb8d7e6e2f14626ec6"
+      "sha256": "9d3865a8deb83a3a7677b5eb089496468b9ed06fd86d4643f809a57945554773"
     },
-    "docs/site/packages/sky130-adb16-two-stage-miller-opamp-layout-v1.de2f941599006eda.js": {
+    "docs/site/packages/sky130-adb16-two-stage-miller-opamp-layout-v1.f1492cca07059c57.js": {
       "bytes": 6265,
-      "sha256": "4f650516abebfd60cf73d26dc811dbf3e67506e5c0c2cc87c1704f3b8aa0a050"
+      "sha256": "57dbf9c9b75248f22382be3833ea24150a9b69a421b9e08635c2c12134dcfba2"
     },
-    "docs/site/packages/sky130-adb20-analog-input-mux-8to1-layout-v1.5a9a7261d69703f3.js": {
+    "docs/site/packages/sky130-adb20-analog-input-mux-8to1-layout-v1.87f6443df75deb54.js": {
       "bytes": 6717,
-      "sha256": "dde074b3796719d618a671a6465b8759189de6e93eb1545da358dc69781abc40"
+      "sha256": "3c555a9f9e1a6448c4ab4f69b52a334072310c8771a3bbe0b3dd1b8e9ee3e21f"
     },
-    "docs/site/packages/sky130-adb21-high-psrr-bandgap-layout-v1.1cbcdff61aeecd2a.js": {
+    "docs/site/packages/sky130-adb21-high-psrr-bandgap-layout-v1.34ac2622c606f9b0.js": {
       "bytes": 7515,
-      "sha256": "a57d5ab7fa3823eae321b0623446b1c9255df6277ea6c0e5bec4baa832b2afef"
+      "sha256": "926219bbfe4b01e8022c6eb98238fbc440d2512ef1958f2124c502e0988e0d12"
     },
-    "docs/site/packages/sky130-adb22-l0-bootstrap-gate-driver-layout-v1.b45249d44525d2e0.js": {
+    "docs/site/packages/sky130-adb22-l0-bootstrap-gate-driver-layout-v1.6bbfbcd4e81986d0.js": {
       "bytes": 7376,
-      "sha256": "8a27a7e247c2cbd50665b769b5cd331c571ded4b32147bb78c0f7480a969b120"
+      "sha256": "613b5c32edeac5f5b1a928b8cc180481c7d6b129def8bc529f7c64be33b26dc4"
     },
-    "docs/site/packages/sky130-adb23-switched-resistor-dac-5bit-layout-v1.22f1297e1c70f794.js": {
+    "docs/site/packages/sky130-adb23-switched-resistor-dac-5bit-layout-v1.e95d9679a5508215.js": {
       "bytes": 7267,
-      "sha256": "7f4746535e2582e20d8a6d2d5cb601d96c3d655947eb32cfd5a040b383bf4dc1"
+      "sha256": "2b5587744c94b8f93e59a21dc0032f1199d0cdcd24c216c23341f4749a64ba52"
     },
-    "docs/site/packages/sky130-adb24-current-starved-ring-vco-layout-v1.99e81dbb3c7b012a.js": {
+    "docs/site/packages/sky130-adb24-current-starved-ring-vco-layout-v1.3639951755f56c17.js": {
       "bytes": 7081,
-      "sha256": "04284ab6131f93086a1b4840380ff540f2c3c5239143d3c0fccc5b7331b01d93"
+      "sha256": "f35dfc4e07fcf07f4aec2d40fb5691c0ecbbeac1638f8331f9f07ed18c9b89ad"
     },
-    "docs/site/packages/sky130-adb25-complementary-folded-cascode-ab-opamp-layout-v1.9076ccfeb0a53240.js": {
+    "docs/site/packages/sky130-adb25-complementary-folded-cascode-ab-opamp-layout-v1.c3375d46c3528aeb.js": {
       "bytes": 9708,
-      "sha256": "181e024b76b860f6d70130c48927238a7162c210b0df6f5927eb966c3e691c09"
+      "sha256": "02f84cdea39f87cf5bfb6a5868fc97b583077cf00ae41f162a377737134c2d22"
     },
-    "docs/site/packages/sky130-adb29-ahuja-compensated-ota-layout-v1.6347d14b5f431331.js": {
+    "docs/site/packages/sky130-adb29-ahuja-compensated-ota-layout-v1.3eb20386f044fd71.js": {
       "bytes": 6978,
-      "sha256": "d58d6ecff315172db827c22f10d28db76ab4b1e27578b8f81dbdedc569ec0a3f"
+      "sha256": "c1c9e45e94e72742e570ca7e86877be8bc57ff5f55b2fb7e6759a08b9fc96a0d"
     },
-    "docs/site/packages/sky130-adb30-gilbert-mixer-layout-v1.81874a4bd333a257.js": {
+    "docs/site/packages/sky130-adb30-gilbert-mixer-layout-v1.2bead4b48f7d60a6.js": {
       "bytes": 7791,
-      "sha256": "e46b0dd31510499c7dbc657aed66743533ee56392e79652d829317c2971556a1"
+      "sha256": "2f16b28ac7bf344fb8c433ab67a481c4c0e6695eb078b5e03576bdfecd7a0f4a"
     },
-    "docs/site/packages/sky130-adb31-bottom-plate-sampler-layout-v1.fff178f6eab8d22c.js": {
+    "docs/site/packages/sky130-adb31-bottom-plate-sampler-layout-v1.ce1c086ec75c6728.js": {
       "bytes": 8291,
-      "sha256": "7e8a256568d6e48f546508f96b81e8c1baa299b179c92bda13af1e1bd7b90385"
+      "sha256": "b6dc29b88de07653e92b8feed72255b140826b602f35f4ae3adfa4c67ec0dee5"
     },
-    "docs/site/packages/sky130-adb33-sampling-feedback-ota-layout-v1.e6565d5d55937dca.js": {
+    "docs/site/packages/sky130-adb33-sampling-feedback-ota-layout-v1.8365ee3c5635f4b9.js": {
       "bytes": 5357,
-      "sha256": "f8583de27e35410a178d72ae263475d272136a8fcd2a79e0b5ae9325d19e94a2"
+      "sha256": "9ed6aa1b15dcfac8c36b7cc684869c0bb880244450b68531b1d404f201cdf997"
     },
-    "docs/site/packages/sky130-adb36-telescopic-cascode-ota-layout-v1.04e54da667447d09.js": {
+    "docs/site/packages/sky130-adb36-telescopic-cascode-ota-layout-v1.85d7ddd07c9408cf.js": {
       "bytes": 7014,
-      "sha256": "ac1e564ce7eca2984a9235e4600d50e56427a5d154327344b0c1389090bb5fbc"
+      "sha256": "27d0fafdca3e68ed84a96513166dc1b2de44ab21d4f5645ac85d465e3030864d"
     },
-    "docs/site/packages/sky130-adb37-three-stage-nmc-ota-layout-v1.14e65dbecd1a8418.js": {
+    "docs/site/packages/sky130-adb37-three-stage-nmc-ota-layout-v1.aa5d586107ef8c2d.js": {
       "bytes": 6737,
-      "sha256": "aa7c626d9dbc3b143a20f5e7c23fc2ace11267b525d2ef1312046168a2998e59"
+      "sha256": "4de36ac78891374f07e43196fab4fe32d1c1f4b7f35b066ca0f400b839550472"
     },
-    "docs/site/packages/sky130-adb39-low-power-line-driver-layout-v1.8b43a3a8cf8df961.js": {
+    "docs/site/packages/sky130-adb39-low-power-line-driver-layout-v1.9c0dce1c7959e9be.js": {
       "bytes": 6786,
-      "sha256": "0d9323cf71dc6eb771242fcc7cd62f97197d74537c24fe4603c262614254e5c6"
+      "sha256": "4f2d6457be313419a4d8a1b5a2fc58a4526f48195690d23975ffffa2314ef457"
     },
-    "docs/site/packages/sky130-adb41-two-stage-miller-opamp-layout-v1.fb4b5c4097591be7.js": {
+    "docs/site/packages/sky130-adb41-two-stage-miller-opamp-layout-v1.d365bfa3602dc1ab.js": {
       "bytes": 6441,
-      "sha256": "1f0d2e7be78651a928f652e4783cc71ab86aa98e809bc584a9ad249349e99f3b"
+      "sha256": "14b003c3e47cd4e843187439aed28bf306d763f1436d5005559424c5261e34d9"
     },
-    "docs/site/packages/sky130-adb42-sar-adc-layout-v1.93597b0adcda67f5.js": {
+    "docs/site/packages/sky130-adb42-sar-adc-layout-v1.df22b305167bdc7c.js": {
       "bytes": 7467,
-      "sha256": "33f6576f3757c83f4b4cb6ba34afc17448e33e3dfedf854d45d42418a5ceba4f"
+      "sha256": "8ce64060996938d7745614df01794e1fde81414857d1b79fcaa4474e7cc1a592"
     },
-    "docs/site/packages/sky130-adb44-ota-5t-layout-v1.0af4f556ed76ab65.js": {
+    "docs/site/packages/sky130-adb44-ota-5t-layout-v1.98af6f5931e16e38.js": {
       "bytes": 6071,
-      "sha256": "684ad55bc82af0dbdd708971f713508ede2f2f3e033ff61bb3d314905c08f125"
+      "sha256": "24e4e91e1976fec6efc2f112f2b2f9277221d01964845d5d2935698945f3f175"
     },
-    "docs/site/packages/sky130-adb45-divide-by-2-layout-v1.537a6c23204dcf86.js": {
+    "docs/site/packages/sky130-adb45-divide-by-2-layout-v1.3e5c0e0b13030be6.js": {
       "bytes": 6915,
-      "sha256": "ae92be4ca2d807a5554a2bba72c54b082189a9cd6922729907202a21512db178"
+      "sha256": "ab6371982801b243384e905826e01868ae870d31c8f8eab3d7c2ffc3b6c7d1b6"
     },
-    "docs/site/packages/sky130-adb47-pll-charge-pump-layout-v1.0e9e167dd42c276a.js": {
+    "docs/site/packages/sky130-adb47-pll-charge-pump-layout-v1.3a168137229ad2b0.js": {
       "bytes": 7090,
-      "sha256": "6e489de389382e95487a45ceeb0c65e4e82a863b09499347e2e1a812e5eae40e"
+      "sha256": "4961a097ed8e839d80d72cacd7c9262ee09a318279fa55a691340efccaa37002"
     },
-    "docs/site/packages/sky130-adb50-folded-cascode-ota-layout-v1.6ca92b19414db5a9.js": {
+    "docs/site/packages/sky130-adb50-folded-cascode-ota-layout-v1.afc992d8e5dc3afe.js": {
       "bytes": 5073,
-      "sha256": "3f9a3bb9869f068e7ff2bbc121273eb3f4062b02b6575630df1e607bc072fddd"
+      "sha256": "62a1443c0884474a5f07c33be6d98c0b869cd4ed07239b271a08ea819e042f94"
     },
     "docs/site/probe-viewer.js": {
       "bytes": 145936,
@@ -3648,7 +3648,7 @@
     },
     "index.html": {
       "bytes": 53763,
-      "sha256": "8037c8cd194fda84a1e9d74d2b075ac97b20a5c7360fd15caaa8dc41fc21f5e8"
+      "sha256": "9f9db1df5d9846bea6dfe60cce647bc55f2c6c66cdd6b2c91e8f659720033016"
     },
     "tables/index.bin": {
       "bytes": 24216,
